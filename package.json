@@ -1,0 +1,14 @@
+{
+  "name": "sameer-akhtar-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Sameer Akhtar — with a mini-arcade + server-backed leaderboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Sameer Akhtar",
+  "license": "MIT"
+}

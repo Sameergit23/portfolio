@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Sameer Akhtar</title>
+  <meta name="description" content="About Sameer Akhtar — full-stack web developer, BCA student at SAGE University, Indore." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23141210'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23FF4A1C'/%3E%3C/svg%3E" />
+
+  <link rel="canonical" href="https://sameerakhtar.vercel.app/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About — Sameer Akhtar" />
+  <meta property="og:description" content="Full-stack web developer and BCA student at SAGE University, Indore." />
+  <meta property="og:image" content="https://sameerakhtar.vercel.app/assets/avatar.jpeg" />
+  <meta property="og:url" content="https://sameerakhtar.vercel.app/about.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About — Sameer Akhtar" />
+  <meta name="twitter:description" content="Full-stack web developer and BCA student at SAGE University, Indore." />
+  <meta name="twitter:image" content="https://sameerakhtar.vercel.app/assets/avatar.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand"><span class="blip"></span>SAMEER AKHTAR</a>
+    <button class="menu-btn" data-menu-open aria-label="Open menu">
+      Menu <span class="bars"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <nav class="overlay" aria-hidden="true">
+    <div class="overlay-top">
+      <a href="index.html" class="brand"><span class="blip"></span>SAMEER AKHTAR</a>
+      <button class="overlay-close" data-menu-close aria-label="Close menu">Close ✕</button>
+    </div>
+    <div class="wrap">
+      <ul class="menu-nav">
+        <li><a href="index.html"><span class="idx">01</span>Home</a></li>
+        <li><a href="work.html"><span class="idx">02</span>Work</a></li>
+        <li><a href="about.html" class="current"><span class="idx">03</span>About</a></li>
+        <li><a href="gallery.html"><span class="idx">04</span>Gallery</a></li>
+        <li><a href="contact.html"><span class="idx">05</span>Contact</a></li>
+      </ul>
+    </div>
+    <div class="overlay-foot">
+      <span class="label">Let's connect</span>
+      <div class="socials">
+        <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+        <a href="https://github.com/Sameergit23" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/saim23/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:sameerakhtarme@gmail.com">Email</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- page hero -->
+  <section class="page-hero wrap">
+    <div class="crumbs">
+      <a href="index.html" class="label">Home</a>
+      <span class="label">/</span>
+      <span class="label" style="color:var(--accent);">About</span>
+    </div>
+    <h1>
+      <span class="mask"><span>ABOUT</span></span>
+      <span class="mask"><span class="outline">ME<em style="color:var(--accent);font-style:normal;">.</em></span></span>
+    </h1>
+  </section>
+
+  <!-- bio + portrait -->
+  <section class="wrap">
+    <div class="about-grid">
+      <div>
+        <p class="about-lead reveal">
+          I'm <span class="accent">Sameer</span> — a dynamic web developer from Indore, India,
+          who builds things that feel as good as they look.
+        </p>
+        <div class="about-body reveal d1" style="margin-top:2rem;">
+          <p>
+            I've delivered real client work on Upwork — from a responsive dentist website for an
+            international client to a full nursing-home management system. I care about clean
+            REST APIs, solid JavaScript, and smooth collaboration from kickoff to launch.
+          </p>
+          <p>
+            On my own time I build ambitious full-stack products: <strong>Hey</strong>, a
+            real-time messaging app with voice &amp; video calls, and <strong>NexusAI</strong>,
+            a platform that routes each request to the best-suited AI model. I'm comfortable
+            across the stack and pick up new tools fast.
+          </p>
+          <p>
+            I'm currently pursuing a BCA at SAGE University (expected 2027), and I'm always
+            shipping side projects to sharpen my craft.
+          </p>
+        </div>
+        <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;" class="reveal d2">
+          <a href="work.html" class="btn">See my work</a>
+          <a href="assets/Sameer-Akhtar-CV.pdf" class="btn solid" download>Download CV ↓</a>
+          <a href="contact.html" class="btn">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- portrait -->
+      <div class="portrait portrait--photo reveal d1">
+        <img src="assets/avatar.jpeg" alt="Sameer Akhtar" width="768" height="1344" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">What I<br>work with</h2>
+      <span class="label reveal d1">Toolkit</span>
+    </div>
+
+    <div class="skills">
+      <div class="skill-cell reveal">
+        <span class="n">01</span>
+        <h3>Languages</h3>
+        <div class="tags"><i>JavaScript</i><i>Java</i><i>HTML</i><i>CSS</i></div>
+      </div>
+      <div class="skill-cell reveal d1">
+        <span class="n">02</span>
+        <h3>Frontend</h3>
+        <div class="tags"><i>React</i><i>Responsive UI</i><i>DOM</i></div>
+      </div>
+      <div class="skill-cell reveal d2">
+        <span class="n">03</span>
+        <h3>Backend</h3>
+        <div class="tags"><i>Node.js</i><i>Express.js</i><i>REST APIs</i><i>Socket.IO</i></div>
+      </div>
+      <div class="skill-cell reveal">
+        <span class="n">04</span>
+        <h3>Concepts</h3>
+        <div class="tags"><i>API Design</i><i>Real-Time</i><i>System Development</i><i>Auth</i></div>
+      </div>
+      <div class="skill-cell reveal d1">
+        <span class="n">05</span>
+        <h3>Tools</h3>
+        <div class="tags"><i>Git</i><i>Version Control</i><i>VS Code</i></div>
+      </div>
+      <div class="skill-cell reveal d2">
+        <span class="n">06</span>
+        <h3>Languages I speak</h3>
+        <div class="tags"><i>Hindi (C2)</i><i>English (C1)</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- experience + education -->
+  <section class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Experience &amp;<br>education</h2>
+      <span class="label reveal d1">The path so far</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="yr">2024</span>
+        <div>
+          <h3>Web Developer</h3>
+          <p class="role">Freelance client work — a dentist website (international client) and a
+            nursing-home management system. REST APIs, responsive UIs, version control.</p>
+        </div>
+        <span class="place">Upwork</span>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2024 — 2027</span>
+        <div>
+          <h3>BCA — Bachelor of Computer Applications</h3>
+          <p class="role">Currently pursuing · Expected 01/2027.</p>
+        </div>
+        <span class="place">SAGE University</span>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2024</span>
+        <div>
+          <h3>Class XII</h3>
+          <p class="role">Higher secondary · GPA 63.8.</p>
+        </div>
+        <span class="place">U.U.M. Vidyalaya, Khuriyal</span>
+      </div>
+      <div class="tl-item reveal">
+        <span class="yr">2022</span>
+        <div>
+          <h3>Class X</h3>
+          <p class="role">Secondary · GPA 61.6.</p>
+        </div>
+        <span class="place">U.U.M. Vidyalaya, Khuriyal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- certifications & highlights -->
+  <section class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Certs &amp;<br>highlights</h2>
+      <span class="label reveal d1">Beyond the code</span>
+    </div>
+    <div class="skills">
+      <div class="skill-cell reveal">
+        <span class="n">Cert</span>
+        <h3>Java — HackerRank</h3>
+        <div class="tags"><i>2025</i><i>Java</i></div>
+      </div>
+      <div class="skill-cell reveal d1">
+        <span class="n">Cert</span>
+        <h3>IC Regional Meet 2025</h3>
+        <div class="tags"><i>Mots Innovation Cell, AICTE</i><i>Leadership</i><i>Teamwork</i></div>
+      </div>
+      <div class="skill-cell reveal d2">
+        <span class="n">Lead</span>
+        <h3>Code of Conduct In-charge</h3>
+        <div class="tags"><i>200+ participants</i><i>Coordination</i></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="label" style="color:rgba(236,232,225,0.5);margin-bottom:1.5rem;">Let's build something</p>
+      <p class="foot-big">Like what<br>you see? <a href="contact.html">Say hello →</a></p>
+      <div class="foot-grid">
+        <div>
+          <h4>Menu</h4>
+          <a href="index.html">Home</a><a href="work.html">Work</a>
+          <a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Social</h4>
+          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://github.com/Sameergit23" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/saim23/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:sameerakhtarme@gmail.com">sameerakhtarme@gmail.com</a>
+          <p>Indore, India</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year></span> Sameer Akhtar. All rights reserved.</span>
+        <span>Built with HTML · CSS · JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

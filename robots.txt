@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sameerakhtar.vercel.app/sitemap.xml

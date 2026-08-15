@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play — Sameer Akhtar</title>
+  <meta name="description" content="Take a break — silly little games with a live leaderboard." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23141210'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23FF4A1C'/%3E%3C/svg%3E" />
+
+  <link rel="canonical" href="https://sameerakhtar.vercel.app/play.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Play — Sameer Akhtar" />
+  <meta property="og:description" content="Silly little games with a live leaderboard." />
+  <meta property="og:image" content="https://sameerakhtar.vercel.app/assets/avatar.jpeg" />
+  <meta property="og:url" content="https://sameerakhtar.vercel.app/play.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Play — Sameer Akhtar" />
+  <meta name="twitter:description" content="Silly little games with a live leaderboard." />
+  <meta name="twitter:image" content="https://sameerakhtar.vercel.app/assets/avatar.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand"><span class="blip"></span>SAMEER AKHTAR</a>
+    <button class="menu-btn" data-menu-open aria-label="Open menu">
+      Menu <span class="bars"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <nav class="overlay" aria-hidden="true">
+    <div class="overlay-top">
+      <a href="index.html" class="brand"><span class="blip"></span>SAMEER AKHTAR</a>
+      <button class="overlay-close" data-menu-close aria-label="Close menu">Close ✕</button>
+    </div>
+    <div class="wrap">
+      <ul class="menu-nav">
+        <li><a href="index.html"><span class="idx">01</span>Home</a></li>
+        <li><a href="work.html"><span class="idx">02</span>Work</a></li>
+        <li><a href="about.html"><span class="idx">03</span>About</a></li>
+        <li><a href="gallery.html"><span class="idx">04</span>Gallery</a></li>
+        <li><a href="contact.html"><span class="idx">05</span>Contact</a></li>
+      </ul>
+    </div>
+    <div class="overlay-foot">
+      <span class="label">Let's connect</span>
+      <div class="socials">
+        <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+        <a href="https://github.com/Sameergit23" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/saim23/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:sameerakhtarme@gmail.com">Email</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- hero -->
+  <section class="page-hero wrap">
+    <div class="crumbs">
+      <a href="index.html" class="label">Home</a>
+      <span class="label">/</span>
+      <span class="label" style="color:var(--accent);">Play</span>
+    </div>
+    <h1>
+      <span class="mask"><span>PLAY</span></span>
+      <span class="mask"><span class="outline">TIME<em style="color:var(--accent);font-style:normal;">.</em></span></span>
+    </h1>
+    <p class="hero__intro reveal d1" style="margin-top:1.5rem;">
+      You made it this far — have some fun. Two silly little games, one live leaderboard.
+      Scores are saved on a real server, so beat me if you can. 😏
+    </p>
+  </section>
+
+  <!-- arcade -->
+  <section class="wrap section">
+    <!-- game picker (cards) -->
+    <div class="arcade-menu" id="arcadeMenu"></div>
+
+    <!-- game view — hidden until you pick a game -->
+    <div class="game-view" id="gameView" hidden>
+      <button class="arcade-back" id="arcadeBack">← All games</button>
+
+      <div class="play-layout">
+        <div class="play-main">
+          <div class="game-head">
+            <div>
+              <h2 class="game-title"></h2>
+              <p class="game-desc"></p>
+            </div>
+            <div class="game-stats">
+              <span class="stat"><span class="stat-k">Time</span><span class="stat-v game-timer">—</span></span>
+              <span class="stat"><span class="stat-k">Score</span><span class="stat-v game-score">0</span></span>
+            </div>
+          </div>
+
+          <div id="gameStage" class="game-stage"></div>
+
+          <div class="game-actions">
+            <button class="btn solid game-start">Start ▶</button>
+            <div class="submit-row" hidden>
+              <input id="playerName" class="name-input" maxlength="18" placeholder="Your name" autocomplete="off" />
+              <button class="btn game-submit">Submit score ↑</button>
+            </div>
+            <p class="game-msg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <aside class="play-board">
+          <div class="board-head">
+            <h3>Leaderboard</h3>
+            <span class="label board-game"></span>
+          </div>
+          <ol class="board-list" id="boardList"></ol>
+          <p class="board-note label">Top 10 · saved on the server</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="label" style="color:rgba(236,232,225,0.5);margin-bottom:1.5rem;">Back to business?</p>
+      <p class="foot-big">Let's build<br><a href="contact.html">something →</a></p>
+      <div class="foot-grid">
+        <div>
+          <h4>Menu</h4>
+          <a href="index.html">Home</a><a href="work.html">Work</a>
+          <a href="about.html">About</a><a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Social</h4>
+          <a href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://github.com/Sameergit23" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/saim23/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:sameerakhtarme@gmail.com">sameerakhtarme@gmail.com</a>
+          <p>Indore, India</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span data-year></span> Sameer Akhtar. All rights reserved.</span>
+        <span>Built with HTML · CSS · JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

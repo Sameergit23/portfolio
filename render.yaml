@@ -1,0 +1,12 @@
+# Render.com deploy config — https://render.com
+# Render reads this automatically when you connect the repo.
+services:
+  - type: web
+    name: sameer-akhtar-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
