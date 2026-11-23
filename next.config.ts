@@ -1,7 +1,16 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
+// Résumé links download public/resume.pdf once it's there; until then they lead to /contact
+// instead of a broken download (site.resume in src/content/site.ts). Checked at build time.
+const resumeAvailable = existsSync(path.join(process.cwd(), "public", "resume.pdf"));
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: { RESUME_AVAILABLE: String(resumeAvailable) },
+  // next/image serves AVIF where the browser supports it, then WebP, then the original.
+  images: { formats: ["image/avif", "image/webp"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -10,8 +19,30 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // Plain Markdown imports as a string, bundled at build time: the "Ask about me" chat's
+      // facts (src/content/about-me.md). MDX files go through @next/mdx instead.
+      "*.md": {
+        type: "text",
+      },
     },
   },
 };
 
-export default nextConfig;
+// Case studies (src/content/work) and posts (src/content/blog) are MDX files imported as
+// modules, not routed as pages. Each exports its YAML frontmatter as `frontmatter` and its
+// `readingTime` in minutes; fenced code is highlighted at build time. Turbopack needs plugins
+// named by string: a package name, or an absolute path for the project's own plugins.
+const ownPlugin = (file: string) => path.join(process.cwd(), "src/lib/mdx", file);
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [
+      "remark-frontmatter",
+      ["remark-mdx-frontmatter", { name: "frontmatter" }],
+      ownPlugin("remark-reading-time.mjs"),
+    ],
+    rehypePlugins: [ownPlugin("rehype-code.mjs")],
+  },
+});
+
+export default withMDX(nextConfig);
