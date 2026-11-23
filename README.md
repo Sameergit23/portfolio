@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sameer Akhtar — portfolio
 
-## Getting Started
+The portfolio of Sameer Akhtar, a full-stack developer from Indore, India: case studies, services, a blog ("Notes") and a contact form, in an International Typographic Style (Swiss grid) design. Live at **https://sameerakhtar.com**.
 
-First, run the development server:
+- **Design spec:** [DESIGN.md](DESIGN.md) — colours, type, grid, components, motion.
+- **Working rules:** [CLAUDE.md](CLAUDE.md) — tokens only, 390/768/1440 px, accessibility, no invented facts (unknown content is a `[FILL]` placeholder).
+
+## Tech stack
+
+| Area | What it uses |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript |
+| Styling | Tailwind CSS v4 with design tokens in `src/app/globals.css`; light and dark themes via next-themes |
+| Fonts | Inter Tight, Inter and JetBrains Mono, self-hosted by `next/font` |
+| Content | MDX (`@next/mdx`) for case studies and posts; code highlighted at build time with Shiki (rehype-pretty-code) |
+| Motion | Motion (heading reveals, grid lines, menu, page transitions) with CSS fallbacks; reduced motion respected |
+| Contact form | Server Action with zod validation, a honeypot, a rate limit and delivery by Resend |
+| Extras | GitHub contribution grid (GraphQL), ⌘K command palette (cmdk), "Ask about me" AI chat (Vercel AI SDK, any OpenAI-compatible provider) |
+| SEO | Per-page metadata and canonical URLs, Open Graph images and icons drawn with `next/og`, sitemap, robots.txt, RSS feed, Person JSON-LD |
+| Analytics | Vercel Web Analytics and Speed Insights on Vercel, or Umami — all cookieless |
+
+## Run it locally
+
+Needs Node.js 20.9 or newer (developed on Node 24).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: every variable is optional while developing
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To try the production build: `npm run build && npm run start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload. Draft blog posts show here only. |
+| `npm run build` / `npm run start` | Production build, then serve it on port 3000. |
+| `npm run lint` | ESLint (run `npx tsc --noEmit` for a type check). |
+| `npm run check:contrast` | Checks every text/background colour pair in both themes meets WCAG contrast. |
+| `npm run check:links -- <url>` | Crawls a running site and reports broken internal links and `#fragments`. |
+| `npm run check:chat -- <url>` | Asks the AI chat five test questions and checks the answers keep to its rules. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+```
+src/app/         routes: pages, /api/chat, sitemap, robots, RSS, share images, icons
+src/components/  UI, grouped by area (shell, home, case-study, blog, chat, command, …)
+src/content/     all copy and data — edit content here, not in components
+src/lib/         helpers: metadata, GitHub API, rate limits, motion tokens, MDX plugins
+public/          static files: resume.pdf, sameer.jpg, project images
+scripts/         the check:* scripts
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All text lives in `src/content`. Search for `[FILL` to find what still needs your words.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| To change | Edit |
+| --- | --- |
+| Name, email, domain, socials, location | `src/content/site.ts` |
+| Home copy and proof stats | `src/content/home.ts` |
+| About page | `src/content/about.ts`, `src/content/about/intro.mdx`, `src/content/about/outside-code.mdx` |
+| Services, process, pricing note | `src/content/services.ts` |
+| Contact page, budget ranges | `src/content/contact.ts` |
+| Testimonials (the Proof section hides while the list is empty) | `src/content/testimonials.ts` |
+| Core stack | `src/content/stack.ts` |
+| What the AI chat knows | `src/content/about-me.md` (lines still containing `[FILL]` are left out) |
 
-## Deploy on Vercel
+Files to add to `public/`: `resume.pdf` (until it exists, résumé links lead to /contact), `sameer.jpg` (About portrait, 4:5) and project images.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Add a project (case study)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Copy an existing file in `src/content/work/` to `src/content/work/<slug>.mdx`. The slug becomes the URL: `/work/<slug>`.
+2. Fill in the frontmatter: `title`, `oneLine`, `role`, `year`, `stack`, `tags`, `liveUrl`, `repoUrl` (`""` hides a link), `cover` (`{ src: "/work/<slug>/cover.png", alt: "…" }`; `src: ""` shows a placeholder) and `featured` (`true` puts it on Home).
+3. Keep the six `##` section headings (The problem, My approach, Architecture, Hard parts and how I solved them, Result, What I'd do differently); the page numbers them.
+4. Images: put them in `public/work/<slug>/` and use `<Figure src="/work/<slug>/name.png" alt="…" width={1600} height={1000} caption="…" />`.
+5. Import the file and add it to `sources` in `src/content/projects.ts`. The order there is the display order.
+
+The build checks the frontmatter and fails with the file and field named if something is wrong. The case study gets its share image, sitemap entry and command palette entry automatically.
+
+### Add a blog post
+
+1. Create `src/content/blog/<slug>.mdx` (URL: `/blog/<slug>`) with this frontmatter:
+   ```yaml
+   ---
+   title: "Post title"
+   description: "One sentence, shown under the title and in the RSS feed."
+   date: "2026-12-01"   # YYYY-MM-DD; posts are listed newest first
+   tags:
+     - "Next.js"
+   draft: true          # drafts show in npm run dev only; set false to publish
+   ---
+   ```
+2. Write the body in Markdown/MDX. Fenced code with a language (```ts) is highlighted; reading time is counted automatically. Images use `<Figure … />` as above (plain Markdown images aren't supported, so the page can reserve their space).
+3. Import the file and add it to `sources` in `src/content/posts.ts`.
+
+Once a post isn't a draft, it appears on /blog, in the RSS feed and sitemap, in the command palette, and as "Latest note" on Home.
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` locally, or set them in Vercel (Settings → Environment Variables). All are optional: each feature hides or falls back without its variable. Values read at build time need a redeploy after changing.
+
+| Variable | Used for | Read | Without it |
+| --- | --- | --- | --- |
+| `SITE_URL` | Only if the live address isn't `https://sameerakhtar.com` | Build | Uses `https://sameerakhtar.com` |
+| `NEXT_PUBLIC_BOOKING_URL` | "Book a call" links (Cal.com, Calendly…) | Build | The links are hidden |
+| `GITHUB_TOKEN` | Contribution grid on Home and About (a classic token with no scopes) | Build, then hourly | The Activity section is hidden |
+| `RESEND_API_KEY` | Contact form delivery | Each message | Messages are only logged; in production the form shows an error with the email address |
+| `CONTACT_TO_EMAIL` | Inbox that receives contact form messages | Each message | Same as above |
+| `CONTACT_FROM_EMAIL` | Sender, on a domain verified in Resend, e.g. `Portfolio <form@mail.sameerakhtar.com>` | Each message | Resend's test sender (delivers only to the Resend account's own email) |
+| `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` | "Ask about me" chat: any OpenAI-compatible API; use a fast chat model | Build (button) and each question | The chat and its palette action are hidden |
+| `UMAMI_WEBSITE_ID` | Umami analytics instead of Vercel's | Build | Vercel Analytics on Vercel, nothing elsewhere |
+| `UMAMI_SCRIPT_URL` | Self-hosted Umami only | Build | Umami Cloud |
+
+`VERCEL` and `NODE_ENV` are set automatically. Never commit `.env.local`: `.gitignore` excludes every `.env*` file except `.env.example`.
+
+## Deploying (Vercel)
+
+1. Import the GitHub repository in Vercel. The Next.js preset and default build settings work as they are (the app is at the repository root).
+2. Add the environment variables above for **Production** and **Preview**, then redeploy.
+3. Domains: `sameerakhtar.com` is the primary domain and `www.sameerakhtar.com` redirects to it, because canonical URLs, the sitemap and the feed use the address without `www` (`site.url` in `src/content/site.ts`). Add the DNS records exactly as Vercel shows them in Settings → Domains.
+4. Turn on Web Analytics and Speed Insights in the Vercel project; they load only on Vercel builds.
+5. After deploying, check the live site: `npm run check:links -- https://sameerakhtar.com` and `npm run check:chat -- https://sameerakhtar.com`.
+
+Notes:
+- The contact form (3 messages an hour per IP) and the chat (10 questions an hour per IP) keep their rate limits in memory, so each server instance counts separately. That's enough for a portfolio; move them to a shared store (e.g. Redis) if traffic grows.
+- Share images and icons are generated at build time from the brand fonts in `@fontsource/*`.
+- Under Cache Components, the first request to a page that doesn't exist can return 200 with a `noindex` "not found" page before later requests return 404. The content is never shown.
