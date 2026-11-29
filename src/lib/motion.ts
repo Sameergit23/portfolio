@@ -27,6 +27,8 @@ export const STAGGER = {
   line: 0.08,
   /** Menu links. */
   menuLink: 0.06,
+  /** Case study stack rows. CSS: --stagger-item. */
+  item: 0.06,
   /** Hero grid lines. */
   gridLine: 0.04,
   /** Proof stats. */
@@ -41,6 +43,10 @@ export const RISE = 24;
 
 /** Server-rendered starting style for items that fade and rise in, so they never flash first. */
 export const RISE_FROM: CSSProperties = { opacity: 0, transform: `translateY(${RISE}px)` };
+
+/** Starting styles for lines that draw in (RiseInView `data-motion="draw"`), from either end. */
+export const DRAW_FROM_LEFT: CSSProperties = { transform: "scaleX(0)", transformOrigin: "left" };
+export const DRAW_FROM_RIGHT: CSSProperties = { transform: "scaleX(0)", transformOrigin: "right" };
 
 /** Things reveal once they're 10% clear of the bottom of the viewport. */
 export const IN_VIEW_MARGIN = "0px 0px -10% 0px";

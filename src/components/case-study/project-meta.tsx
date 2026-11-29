@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Grid } from "@/components/ui/grid";
 import { TextLink } from "@/components/ui/text-link";
+import { StackList } from "@/components/case-study/stack-list";
 import { isFill } from "@/content/fill";
 import type { Project } from "@/content/projects";
 
@@ -28,11 +29,7 @@ export function ProjectMeta({ project }: { project: Project }) {
       <MetaItem term="Role">{project.role}</MetaItem>
       <MetaItem term="Year">{project.year}</MetaItem>
       <MetaItem term="Stack">
-        <ul>
-          {project.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <StackList items={project.stack} />
       </MetaItem>
       <MetaItem term="Links">
         {links.length === 0 ? (

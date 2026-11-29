@@ -186,6 +186,7 @@
     --duration-base: 600ms; /* DURATION.base */
     --duration-reduced: 150ms; /* DURATION.reduced */
     --stagger-line: 80ms; /* STAGGER.line */
+    --stagger-item: 60ms; /* STAGGER.item */
   }
 
   /* Reduced motion: hover colour changes shorten to 150ms; transforms are switched off where
@@ -233,6 +234,17 @@
 @utility animate-reveal-line {
   animation: reveal-line var(--duration-base) var(--ease-standard) both;
   animation-delay: calc(var(--line, 0) * var(--stagger-line));
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade-in var(--duration-reduced) var(--ease-standard) both;
+  }
+}
+
+/* Case study › Stack: each row rises in as the page paints, 60ms after the row above (StackList
+   sets --item: 0, 1, 2…). Reduced motion: a 150ms fade. */
+@utility animate-stack-item {
+  animation: rise-in var(--duration-base) var(--ease-standard) both;
+  animation-delay: calc(var(--item, 0) * var(--stagger-item));
 
   @media (prefers-reduced-motion: reduce) {
     animation: fade-in var(--duration-reduced) var(--ease-standard) both;
