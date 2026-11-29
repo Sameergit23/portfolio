@@ -1,56 +1,213 @@
 ---
 title: "ByteHUB"
-oneLine: "Training & internship platform for students"
-role: "Founder"
-year: "[FILL: year ByteHUB launched]"
+oneLine: "Training and internship platform for students in India"
+role: "Solo founder"
+year: "2026"
 stack:
-  - "[FILL: technologies ByteHUB is built with]"
+  - "Next.js"
+  - "TypeScript"
+  - "Express"
+  - "PostgreSQL"
+  - "Prisma"
+  - "Cashfree"
+  - "Supabase"
+  - "Render"
 tags:
   - "Founder"
   - "Live product"
 liveUrl: "https://bytehubnet.com"
-repoUrl: "[FILL: repository URL, or leave empty if it is private]"
+repoUrl: ""
 cover:
   src: ""
   alt: ""
 featured: true
 ---
 
-{/*
-  Facts only (CLAUDE.md). Replace every [FILL: …] note with your own words.
-  Keep the six "##" headings: the page numbers them 01–06.
-  Images: <Figure src="/work/bytehub/name.png" alt="…" width={1600} height={1000} caption="…" />
-*/}
+**At a glance**
+
+- ByteHUB trains students in India in live, mentor-led cohorts and gives those who finish first access to internships. It’s been live at [bytehubnet.com](https://bytehubnet.com) since November 2026.
+- I’m the solo founder. I built the website and API with Next.js, Express and PostgreSQL, with Cashfree for payments.
+- Applications are open, and the first cohort starts in mid-January 2027.
 
 ## The problem
 
-[FILL: what problem did students face before ByteHUB?]
+Students in India, especially in cities like Indore, finish their degree and hit the same wall: there’s no clear way into a first tech job.
+
+<Gap from="Degree" to="First job" />
+
+Three things keep that gap open:
+
+<Cards
+  items={[
+    {
+      title: "Theory, not projects",
+      text: "Most courses are theory or recorded videos. Students leave with a certificate and no real project to show.",
+    },
+    {
+      title: "The experience loop",
+      text: "Internships ask for experience, but you can’t get experience without an internship.",
+    },
+    {
+      title: "Unpaid or pay-to-apply",
+      text: "Many internships open to students are unpaid busywork, or charge a fee just to apply.",
+    },
+  ]}
+/>
+
+<Callout text="In my college, a three-month internship is a core subject in the third year. Without one, you fail the main exam." />
+
+Students in my year struggled to find one, and I was one of them. So I decided to build the bridge myself: one company for training and internships.
 
 ## My approach
 
-I founded ByteHUB as a training and internship platform for students, and it’s where I train and mentor students.
+I planned ByteHUB for six to seven months before writing any code. The plan came down to the three words in its tagline.
 
-[FILL: how ByteHUB works — what a student does on it, from training to internship]
+<Steps
+  steps={[
+    {
+      title: "Train",
+      text: "Live, mentor-led cohorts, each ending with a project students can show.",
+    },
+    {
+      title: "Intern",
+      text: "Students who finish get first access to internships, and applying is free.",
+    },
+    {
+      title: "Launch",
+      text: "Every finisher gets a certificate anyone can check online. Top performers also get goodies, a stipend and a printed certificate.",
+    },
+  ]}
+/>
+
+Ready-made tools each do one piece. Joining them would mean several logins for students and copying data by hand for me, so I built one platform instead.
+
+<Merge
+  from={["Course site", "Job board", "Form builder", "Payment link"]}
+  to="ByteHUB"
+  features={["Enrolment", "Payments", "Applications", "Certificates", "Offer letters"]}
+/>
+
+Four decisions shaped the build:
+
+<Cards
+  items={[
+    {
+      title: "Phones first",
+      text: "Most students go online on a phone, so I designed every page for small screens first.",
+    },
+    {
+      title: "Rupees through Cashfree",
+      text: "I chose Cashfree over Razorpay and Stripe for its fees at low volume and same-day settlement.",
+    },
+    {
+      title: "A budget of zero",
+      text: "The website and API run on Render’s free plan, with PostgreSQL and file storage on Supabase.",
+    },
+    {
+      title: "One team posts every role",
+      text: "I dropped company accounts early on. Companies send roles through a form, and the ByteHUB team posts them.",
+    },
+  ]}
+/>
+
+I built ByteHUB myself and used Claude and other AI tools for research and some help along the way.
 
 ## Architecture
 
 <Figure
-  label="Architecture diagram"
-  caption="[FILL: diagram of how ByteHUB is built — front end, back end, database and hosting]"
+  src="/images/work/bytehub/architecture.svg"
+  alt="Architecture diagram: students and the ByteHUB team use the Next.js website on Render, which passes /api requests to the Express API on Render. Students pay on Cashfree’s page, and Cashfree sends a signed payment update to the API. The API keeps data in PostgreSQL and résumés in storage on Supabase, and sends email through Resend."
+  width={1306}
+  height={319}
+  caption="The website and API run on Render; data and résumés live on Supabase; Cashfree takes payments and Resend sends email."
 />
 
-[FILL: walk through the diagram — the main parts of ByteHUB and how they connect]
+{/*
+  Architecture diagram source (Mermaid; black, white and #E4002B only). The Figure above shows
+  public/images/work/bytehub/architecture.svg, exported from this source with
+  @mermaid-js/mermaid-cli 12.2.0 (theme "base", look "classic", htmlLabels off, white background).
+  After changing the source, export it again and update width and height from the SVG's viewBox.
+
+flowchart LR
+  student["Student<br/>phone or laptop"] --> web["Website<br/>Next.js on Render"]
+  admin["ByteHUB team<br/>admin back office"] --> web
+  web -- "/api" --> api["API<br/>Express on Render"]
+  api --> db[("PostgreSQL<br/>Supabase")]
+  api --> files["Résumé storage<br/>Supabase"]
+  api --> mail["Email<br/>Resend"]
+  student -. "pays on Cashfree's page" .-> pay["Payments<br/>Cashfree"]
+  pay -- "signed payment update" --> api
+  classDef default fill:#FFFFFF,stroke:#000000,color:#000000
+  classDef accent fill:#E4002B,stroke:#E4002B,color:#FFFFFF
+  class api accent
+  linkStyle default stroke:#000000
+*/}
+
+1. A student signs up, verifies their email and picks a cohort.
+2. The API holds a seat with one database update that only succeeds while seats are left.
+3. The student pays in rupees on Cashfree’s page. Cashfree sends a signed update, and the API confirms the seat.
+4. When the cohort ends, the team marks it complete, and each student gets a certificate with a public check page.
+
+The website and API are separate services in one repository, and they share the same Zod checks. The website passes `/api` requests on to the API, so the browser only talks to bytehubnet.com.
+
+Payment statuses can only move forward, so a failed payment can never turn into a paid one. The admin back office has staff roles, two-factor sign-in, a secret address and an activity log.
 
 ## Hard parts and how I solved them
 
-[FILL: two or three hard problems you hit while building ByteHUB, and how you solved each one]
+<Challenge
+  title="Payments failed on phones"
+  problem="Payments worked on laptops but failed on phones."
+  cause="First, my Content-Security-Policy silently blocked the form Cashfree’s script submits, so its page never opened. Once I allowed it, phones still failed: on small screens, Cashfree shows a quick-pay sheet whose pop-ups phone browsers block."
+  fix="I allowed Cashfree’s two checkout addresses and opened its page in the same tab. Then one argument to checkout() turned the quick-pay sheet off, so phones get Cashfree’s full page."
+  lesson="Test every payment path on a real phone, not just a laptop."
+/>
+
+<Challenge
+  title="A test order reached the live checkout"
+  problem="Switching Cashfree from test keys to live keys broke the next internship-fee payment."
+  cause="To avoid duplicate orders, my code reused a student’s unpaid order from the last 15 minutes. That order was made with the test keys, so the live checkout rejected it."
+  fix="Every order now records its Cashfree mode, and only orders from the current mode are reused. Old checkout pages ask students to refresh, and other-mode orders close after an hour."
+  lesson="Any saved payment state must record which environment created it."
+/>
+
+<Challenge
+  title="My live database fell behind my code"
+  problem="Twice, the live database didn’t match the code. First, two of my students tried to book a seat at the same time, and neither got one."
+  cause="My early migrations predated the booking code, so the live database lacked three columns and several status values. On 14 Nov, an admin update also shipped before its migration and broke sign-in."
+  fix="On 11 Nov I wrote one catch-up migration and ran it in the Supabase SQL editor. On 14 Nov I rolled the update back, ran its migration, then shipped it again the same day."
+  lesson="Run the migration first, then ship the code that needs it."
+/>
 
 ## Result
 
-ByteHUB is live at [bytehubnet.com](https://bytehubnet.com).
+ByteHUB has been live at [bytehubnet.com](https://bytehubnet.com) since November 2026. Applications are open, and I’m reaching out to companies to line up the first partner internships.
 
-[FILL: results you can back with real numbers, such as students trained or internships completed]
+<Stats
+  items={[
+    { value: "Nov 2026", label: "Live at bytehubnet.com" },
+    { value: "Jan 2027", label: "First cohort starts, mid-January" },
+    { value: "5", label: "Programmes" },
+    { value: "4", label: "Mentors, including me" },
+  ]}
+/>
+
+What ByteHUB does today:
+
+<Checklist
+  items={[
+    "Live, mentor-led cohorts in Full-Stack, Backend with Node.js, Applied ML, Data Analytics and QA",
+    "Free internship applications in four steps, with résumé upload",
+    "Cashfree payments in rupees that work on phones",
+    "Certificates with a design for each track, checkable at a public link",
+    "An admin back office with staff roles, two-factor sign-in and an activity log",
+    "Waitlists for upcoming cohorts",
+  ]}
+/>
+
+ByteHUB shows I can take a product from plan to live payments on my own.
 
 ## What I’d do differently
 
-[FILL: what you would change if you built ByteHUB again]
+I’d pay for an always-on server from day one. Render’s free plan puts my API to sleep, so the first sign-in each day waits while it wakes. My site retries and shows a clear “waking up” message, but students still wait.
+
+I’d also move background jobs out of the API’s memory, so a restart can’t drop a queued email. Next, I’m preparing the first cohort for January and lining up the first partner companies.

@@ -15,7 +15,7 @@ export type CaseStudyFrontmatter = {
   liveUrl: string;
   /** "" when the code isn't public. */
   repoUrl: string;
-  /** Screenshot in public/, e.g. { src: "/work/bytehub/cover.png", alt: "…" }; src "" = placeholder. */
+  /** Screenshot in public/, e.g. { src: "/images/work/bytehub/cover.png", alt: "…" }; src "" = placeholder. */
   cover: { src: string; alt: string };
   featured: boolean;
 };

@@ -7,13 +7,17 @@ import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 type RiseInViewProps = {
   className?: string;
-  /** Items to animate carry `data-motion` and start from RISE_FROM (src/lib/motion.ts). */
+  /**
+   * Items to animate carry `data-motion` and start from RISE_FROM; lines carry
+   * `data-motion="draw"` and start from DRAW_FROM_LEFT or DRAW_FROM_RIGHT (src/lib/motion.ts).
+   */
   children: ReactNode;
 };
 
 /**
  * Fades its `data-motion` items in and rises them into place, 80ms apart, once, when the
- * group scrolls into view. With reduced motion they only fade, over 150ms. Values aren't
+ * group scrolls into view; `data-motion="draw"` lines draw across over 900ms at the same time.
+ * With reduced motion items only fade, over 150ms, and lines simply appear. Values aren't
  * counted up: the text arrives as written.
  */
 export function RiseInView({ className, children }: RiseInViewProps) {
@@ -29,8 +33,20 @@ export function RiseInView({ className, children }: RiseInViewProps) {
       () => {
         played.current = true;
         stop();
-        const items = group.querySelectorAll("[data-motion]");
-        if (prefersReducedMotion()) {
+        const all = Array.from(group.querySelectorAll<HTMLElement>("[data-motion]"));
+        const lines = all.filter((el) => el.dataset.motion === "draw");
+        const items = all.filter((el) => el.dataset.motion !== "draw");
+        const reduced = prefersReducedMotion();
+
+        if (lines.length > 0) {
+          animate(
+            lines,
+            { scaleX: [0, 1] },
+            reduced ? { duration: 0 } : { duration: DURATION.slow, ease: EASE },
+          );
+        }
+        if (items.length === 0) return;
+        if (reduced) {
           animate(items, { y: 0 }, { duration: 0 });
           animate(items, { opacity: [0, 1] }, { duration: DURATION.reduced, ease: EASE });
         } else {
