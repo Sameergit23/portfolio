@@ -10,9 +10,14 @@ export const about = {
     "Sameer Akhtar is a full-stack developer from Indore, India, a BCA student at SAGE University and the founder of ByteHUB.",
   /**
    * Shown once this file exists in public/; until then the page shows a "Photo" slot.
-   * The slot is 4:5, so use a portrait crop (for example 1200 × 1500 px). Rebuild after adding it.
+   * The slot is 4:5 and crops anything taller; `focus: "top"` keeps the top (the head) in
+   * frame. Rebuild after changing the file.
    */
-  portrait: { src: "/sameer.jpg", alt: "Portrait of Sameer Akhtar" },
+  portrait: {
+    src: "/sameer.jpg",
+    alt: "Illustrated portrait of Sameer Akhtar",
+    focus: "top" as "center" | "top",
+  },
 };
 
 /**

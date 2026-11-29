@@ -16,6 +16,8 @@ type ImageBoxProps = {
   sizes: string;
   /** Mono label inside the box until there's an image, e.g. "Photo". */
   placeholder: string;
+  /** Which part of the image the crop keeps: the middle (default) or the top, for a head and shoulders. */
+  focus?: "center" | "top";
   /** Load right away, for an image at the top of a page. */
   eager?: boolean;
   /** Zoom the contents to 1.03 while an ancestor `group` is hovered or holds keyboard focus. */
@@ -35,6 +37,7 @@ export function ImageBox({
   ratio,
   sizes,
   placeholder,
+  focus = "center",
   eager = false,
   zoomOnHover = false,
   children,
@@ -55,7 +58,7 @@ export function ImageBox({
           sizes={sizes}
           loading={eager ? "eager" : undefined}
           fetchPriority={eager ? "high" : undefined}
-          className={cn("object-cover", zoom)}
+          className={cn("object-cover", focus === "top" && "object-top", zoom)}
         />
       ) : (
         <span

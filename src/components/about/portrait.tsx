@@ -12,7 +12,7 @@ const SIZES = "(min-width: 1440px) 432px, (min-width: 1024px) 30vw, (min-width: 
  * rebuild after adding the photo; `next dev` picks it up on reload.
  */
 export function Portrait({ className }: { className?: string }) {
-  const { src, alt } = about.portrait;
+  const { src, alt, focus } = about.portrait;
   const hasPhoto = existsSync(join(process.cwd(), "public", src));
 
   return (
@@ -22,6 +22,7 @@ export function Portrait({ className }: { className?: string }) {
       ratio="4/5"
       sizes={SIZES}
       placeholder="Photo"
+      focus={focus}
       eager
       className={className}
     />
