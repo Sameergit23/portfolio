@@ -1,33 +1,92 @@
 ---
 title: "How I built Saim-AUS"
-description: "[FILL: one sentence on what this post covers, shown under the title and in the RSS feed]"
+description: "How I built Saim-AUS, an open-source authentication service, between 22 and 24 September 2026: the security rules, the architecture and the bugs only real HTTP revealed."
 # YYYY-MM-DD. Set it to the day you publish: posts are listed newest first.
-date: "2026-11-23"
+date: "2026-12-02"
 tags:
   - "Open source"
   - "Auth"
 # Drafts show in `npm run dev` only. Set to false to publish.
-draft: true
+draft: false
 ---
 
 {/*
-  Facts only (CLAUDE.md). Replace every [FILL: …] note with your own words.
-  Code: fenced blocks with a language (```ts) are highlighted.
-  Images: <Figure src="/blog/how-i-built-saim-aus/name.png" alt="…" width={1600} height={1000} caption="…" />
+  Facts come from docs/THE-MAKING-OF-SAIM-AUS.md and the code in github.com/Sameergit23/Saim-AUS.
+  The snippets are real, shortened only where they show "…".
 */}
 
 ## Why
 
-[FILL: why you built Saim-AUS — what was missing from the auth options you had, and who it is for.]
+Almost every app needs user accounts, and authentication is one of the easiest places to get something badly wrong. Weak password storage, broken sessions or missing access control can each expose every user. Most developers rebuild login for each project and repeat the same subtle mistakes.
+
+I wanted to solve it once. Saim-AUS is a free, open-source authentication and authorization service that any project can host and plug in. It’s headless: it has no screens, so your app supplies the UI.
 
 ## Architecture
 
-[FILL: how it fits together — the main parts, how a sign-in moves through them, and why you chose them.]
+I started with documents, not code: a requirements spec, a threat model and eight architecture decision records. One rule ran through all of them: never hand-roll security-critical code.
+
+The service has three layers. Fastify routes and guards handle HTTP. A core layer handles sign-in, tokens, roles and two-factor codes. A storage layer talks to PostgreSQL, or to an in-memory store for development and tests. The core doesn’t import Fastify or the database, so I can test it on its own.
+
+A sign-in moves through it like this:
+
+1. The password is checked against an Argon2id hash with a unique salt per user.
+2. If two-factor is on, the authenticator code is checked with otpauth.
+3. The service returns a 15-minute access token, a JWT signed with jose, and sets the refresh token in a `SameSite=Strict` cookie.
+4. Guards check the token’s permissions on every protected route, and deny by default.
+
+Refresh tokens are where auth gets subtle. Each refresh consumes the old token and issues a new one in the same family. If a consumed token ever comes back, someone copied it, so the whole family is revoked:
+
+```ts
+// src/core/authn/authService.ts (trimmed)
+async refresh(refreshToken, ctx) {
+  const now = clock.now();
+  const rec = await storage.refreshTokens.findByHash(hashToken(refreshToken));
+  if (!rec) throw Errors.invalidToken();
+
+  // Reuse detection: a consumed or revoked token being presented again means
+  // the token may have been stolen — revoke the whole family.
+  if (rec.consumedAt || rec.revokedAt) {
+    await storage.refreshTokens.revokeFamily(rec.familyId, now);
+    throw Errors.invalidToken();
+  }
+  // … expiry check, load the user, disabled-account check …
+
+  // Rotate: consume the presented token, issue a new one in the same family.
+  await storage.refreshTokens.markConsumed(rec.id, now);
+  return issueSession(user.id, ctx, rec.familyId);
+}
+```
+
+It ships as a Docker image. One Render blueprint creates the database, generates the secrets, runs the migrations and adds a health check.
 
 ## Hard parts
 
-[FILL: the two or three problems that took longest, and how you solved each one.]
+**Bugs my tests couldn’t see.** My in-memory tests passed, but real requests failed. Browsers often send `Content-Type: application/json` even when a POST like logout has no body. Fastify’s default parser rejected the empty body, and malformed JSON came back as a 500. I replaced the parser so an empty body means no body:
+
+```ts
+// src/api/server.ts (trimmed)
+app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) => {
+  const text = body as string;
+  if (text === undefined || text === null || text.trim() === '') {
+    done(null, undefined);
+    return;
+  }
+  try {
+    done(null, JSON.parse(text));
+  } catch {
+    // … reply 400 "Malformed JSON body." instead of a 500
+  }
+});
+```
+
+The lesson: run the real server early. In-memory tests skip the HTTP layer, and that’s where these bugs lived.
+
+**Coverage I could trust.** For auth, “it passes some tests” isn’t enough. I added a coverage gate that fails the build below 90%, then wrote tests for every flow. Token expiry runs on a fake clock, so time-based logic is predictable. The suite has 138 tests at about 98% coverage. A dependency scan also fails the build on known vulnerabilities, and that’s how I caught holes in Fastify v4 and moved to v5.
+
+**Two deploys that failed on Render.** Render builds in production mode, which skipped development dependencies, including tsx, the tool that runs the app. Then it misread my quoted start command as one program: `npm run migrate && npm start: not found`. I installed dev dependencies in the Docker build and moved the start command into a named script, `start:prod`.
 
 ## What's next
 
-[FILL: what you plan to add or change, and where people can follow along.]
+If I started again, I’d make two changes. I’d run the dependency scan from the very first commit, not only from the hardening phase. And I’d let CI create release tags from main, because my first v1.0.0 tag landed on an old commit from a stale copy of the project.
+
+The code, docs and decision records are on [GitHub](https://github.com/Sameergit23/Saim-AUS).
