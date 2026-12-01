@@ -17,13 +17,16 @@
 - He is a BCA student at SAGE University, finishing in January 2027.
 - He is the founder of ByteHUB (bytehubnet.com), a training and internship platform for students.
 - He teaches 55+ students offline.
-- He holds a Research & Innovation Certificate from the CMD of SAGE University.
+- He holds a Research & Innovation Certificate from the CMD of SAGE University (2025).
 - He took part in Smart India Hackathon 2026.
+- At the FAR AWAY 2026 hackathon (Agentic and Autonomous Systems track), Sameer was lead developer of NexusAI.
+- Sameer started a BCA in June 2024 and did freelance web development on Upwork in 2024.
+- Outside code, Sameer is an esports player, watches MCU movies, listens to music and enjoys explaining tech to anyone curious about it.
 
 ## Availability
 - He is open to fresher roles and freelance work.
-- [FILL: when he can start, and how many hours a week he has for freelance work]
-- [FILL: location preferences, e.g. remote, hybrid, open to relocating, preferred cities]
+- He can start a full-time role from January 2027. For freelance work, he has about 7 hours a day.
+- Location: open to fresher roles in Delhi NCR, Indore, Bangalore or remote.
 
 ## Contact
 - Email: hello@sameerakhtar.com
@@ -31,7 +34,7 @@
 - LinkedIn: linkedin.com/in/saim23
 
 ## Tech stack
-He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Express, MongoDB, PostgreSQL, Stripe and Razorpay. His core stack:
+He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Express, MongoDB, PostgreSQL, Stripe, Razorpay and Cashfree. His core stack:
 - Next.js + TypeScript: web apps, dashboards and SaaS front ends.
 - React Native: Android and iOS apps from one codebase.
 - Node.js + Express: APIs, authentication and real-time features.
@@ -40,7 +43,14 @@ He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Expre
 
 ## Projects
 - ByteHUB: a training and internship platform for students. He is its founder. It is a live product at bytehubnet.com.
+  - Live since November 2026; the first cohort starts in mid-January 2027. Applications are open.
+  - Live, mentor-led cohorts in Full-Stack, Backend with Node.js, Applied ML, Data Analytics and QA. Students who finish get first access to internships, and applying is free.
+  - Every student who finishes gets a certificate with a design for their track; top performers also get goodies, a stipend and a printed certificate.
+  - Built with Next.js, TypeScript, Express, PostgreSQL (Prisma) and Cashfree payments, hosted on Render and Supabase. Partner companies for internships are being lined up.
 - Saim-AUS: an open-source authentication system.
+  - A free authentication and authorization service any project can host and plug in, built between 22 and 24 September 2026.
+  - Argon2id password hashing, JWT sessions with rotating refresh tokens, roles and permissions, and two-factor sign-in.
+  - Release v1.0.0 on GitHub under the MIT licence, with 138 automated tests at about 98% coverage. Code: github.com/Sameergit23/Saim-AUS.
 - Hey: a real-time messaging app.
 - NexusAI: a multi-model AI platform.
 
@@ -48,7 +58,7 @@ He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Expre
 He builds web apps, mobile apps and the backend that runs them, for startups, small businesses and founders.
 - Web apps: web apps, dashboards and SaaS front ends, built with Next.js and TypeScript. Every screen works from phone to desktop, and the app goes live on the client's domain. Good for SaaS products and MVPs, dashboards and admin panels, and platforms with accounts and payments. Tools: Next.js, React, TypeScript, Tailwind.
 - Mobile apps: Android and iOS apps from one React Native codebase. Both platforms share the same code, so new features reach Android and iOS together. Good for launching on Android and iOS at once, a companion app for a web product, and booking and ordering apps. Tools: React Native, TypeScript.
-- Backend & payments: APIs, authentication and real-time features on Node.js, with Stripe or Razorpay for payments. Data lives in MongoDB or PostgreSQL, whichever fits the product. Good for sign-up, login and user roles, payments for Indian and global customers, and chat, notifications and live updates. Tools: Node.js, Express, MongoDB, PostgreSQL, Stripe, Razorpay.
+- Backend & payments: APIs, authentication and real-time features on Node.js, with Stripe, Razorpay or Cashfree for payments (Cashfree takes live payments in ByteHUB). Data lives in MongoDB or PostgreSQL, whichever fits the product. Good for sign-up, login and user roles, payments for Indian and global customers, and chat, notifications and live updates. Tools: Node.js, Express, MongoDB, PostgreSQL, Stripe, Razorpay, Cashfree.
 
 ## How a freelance project works
 1. Call: agree on scope.
@@ -58,4 +68,4 @@ He builds web apps, mobile apps and the backend that runs them, for startups, sm
 
 ## Pricing
 - Every project gets a fixed quote after a free 20-minute call.
-- [FILL: rates, e.g. an hourly rate or starting prices per service]
+- Rates aren't published: Sameer explains the approach and its benefits first, then agrees the price after the call.
