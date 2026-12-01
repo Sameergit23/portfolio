@@ -1,5 +1,3 @@
-import { FILL } from "./fill";
-
 /**
  * About page copy and data. Facts come from DESIGN.md › Who and what; anything unknown is a
  * [FILL]. The intro paragraphs and the Outside code text are prose, so they live in
@@ -36,17 +34,14 @@ export type TimelineEntry = {
   event: string;
 };
 
-/**
- * About › 01 Timeline, newest first. The rows follow the order the items were given in;
- * once the [FILL] years are in, check the order still holds.
- */
+/** About › 01 Timeline, newest first. */
 export const timeline: TimelineEntry[] = [
   { year: "Jan 2027", event: "Graduating with a BCA from SAGE University" },
   { year: "2026", event: "Smart India Hackathon 2026" },
-  { year: FILL, event: "Research & Innovation Certificate from the CMD of SAGE University" },
-  { year: FILL, event: "Founded ByteHUB" },
+  { year: "2026", event: "Founded ByteHUB" },
+  { year: "2025", event: "Research & Innovation Certificate from the CMD of SAGE University" },
   { year: "2024", event: "Freelance web development on Upwork" },
-  { year: FILL, event: "Started BCA at SAGE University" },
+  { year: "Jun 2024", event: "Started BCA at SAGE University" },
 ];
 
 export type RecognitionItem = {
@@ -59,5 +54,8 @@ export type RecognitionItem = {
 export const recognition: RecognitionItem[] = [
   { title: "Research & Innovation Certificate", detail: "From the CMD of SAGE University" },
   { title: "Smart India Hackathon 2026", detail: "Participant" },
-  { title: "Hackathon competitions", detail: "[FILL: the competitions’ names]" },
+  {
+    title: "FAR AWAY 2026",
+    detail: "Lead developer of NexusAI, Agentic and Autonomous Systems track",
+  },
 ];
