@@ -1,7 +1,7 @@
 // Shapes shared by the contact form (client) and its Server Action. No server code here.
 
 /** The form's inputs, by name. */
-export const contactFields = ["name", "email", "projectType", "budget", "message"] as const;
+export const contactFields = ["name", "email", "projectType", "message"] as const;
 
 export type ContactField = (typeof contactFields)[number];
 export type ContactValues = Record<ContactField, string>;
@@ -24,7 +24,6 @@ export const emptyContactValues: ContactValues = {
   name: "",
   email: "",
   projectType: "",
-  budget: "",
   message: "",
 };
 

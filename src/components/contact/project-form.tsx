@@ -5,7 +5,7 @@ import { sendContactMessage } from "@/app/contact/actions";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
-import { budgetRanges, contactPage, projectTypes } from "@/content/contact";
+import { contactPage, projectTypes } from "@/content/contact";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import {
@@ -136,9 +136,7 @@ export function ProjectForm({ labelledBy, className }: ProjectFormProps) {
       {state.status === "sent" ? (
         <div ref={resultRef} tabIndex={-1} className="focus:outline-hidden">
           <h3 className="type-h3">{contactPage.success.heading}</h3>
-          <p className="mt-4 type-body-lg">
-            {contactPage.success.text} {contactPage.success.note}
-          </p>
+          <p className="mt-4 type-body-lg">{contactPage.success.text}</p>
         </div>
       ) : (
         <form
@@ -184,14 +182,6 @@ export function ProjectForm({ labelledBy, className }: ProjectFormProps) {
                 defaultValue={values.projectType}
                 required
                 error={errors.projectType}
-              />
-            </Field>
-            <Field name="budget" label="Budget range" error={errors.budget}>
-              <Select
-                name="budget"
-                options={budgetRanges}
-                defaultValue={values.budget}
-                error={errors.budget}
               />
             </Field>
             <Field

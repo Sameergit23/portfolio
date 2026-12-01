@@ -61,7 +61,7 @@ All text lives in `src/content`. Search for `[FILL` to find what still needs you
 | Home copy and proof stats | `src/content/home.ts` |
 | About page | `src/content/about.ts`, `src/content/about/intro.mdx`, `src/content/about/outside-code.mdx` |
 | Services, process, pricing note | `src/content/services.ts` |
-| Contact page, budget ranges | `src/content/contact.ts` |
+| Contact page, form project types | `src/content/contact.ts` |
 | Testimonials (the Proof section hides while the list is empty) | `src/content/testimonials.ts` |
 | Core stack | `src/content/stack.ts` |
 | What the AI chat knows | `src/content/about-me.md` (lines still containing `[FILL]` are left out) |

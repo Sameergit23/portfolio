@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { budgetRanges, projectTypes } from "@/content/contact";
+import { projectTypes } from "@/content/contact";
 import { contactFields, type ContactErrors, type ContactValues } from "./form";
 
 const contactSchema = z.object({
@@ -16,9 +16,6 @@ const contactSchema = z.object({
     .max(254, "That email address is too long.")
     .pipe(z.email("Enter a valid email address, like name@example.com.")),
   projectType: z.enum(projectTypes, { error: "Choose a project type." }),
-  budget: z.union([z.literal(""), z.enum(budgetRanges)], {
-    error: "Choose a budget range from the list.",
-  }),
   message: z
     .string()
     .trim()

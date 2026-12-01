@@ -16,20 +16,11 @@ export const contactPage = {
   success: {
     heading: "Message sent",
     text: "Thanks — I’ll reply within 24 hours.",
-    note: "[FILL: change if needed]",
   },
 };
 
-/** The form's project types (required). The server only accepts these values. */
-export const projectTypes = ["Web app", "Mobile app", "Backend & payments", "Other"] as const;
-
 /**
- * The form's budget ranges (optional). Set your own ranges and currency, e.g. "Under ₹50,000"
- * or "$1,000–$3,000". The server only accepts these values.
+ * The form's project types (required). The server only accepts these values. The form has no
+ * budget field on purpose: price is discussed after the call (/services › Pricing note).
  */
-export const budgetRanges = [
-  "[FILL: smallest range]",
-  "[FILL: middle range]",
-  "[FILL: largest range]",
-  "Not sure yet",
-] as const;
+export const projectTypes = ["Web app", "Mobile app", "Backend & payments", "Other"] as const;

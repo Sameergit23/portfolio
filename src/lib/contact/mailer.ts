@@ -13,7 +13,6 @@ function formatMessage(message: ContactMessage): string {
     `Name: ${message.name}`,
     `Email: ${message.email}`,
     `Project type: ${message.projectType}`,
-    `Budget: ${message.budget || "Not given"}`,
     "",
     message.message,
   ].join("\n");
