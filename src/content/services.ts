@@ -12,8 +12,9 @@ export type Service = {
   tools: string[];
 };
 
-// Everything here restates the stack in DESIGN.md (src/content/stack.ts), so it claims
-// nothing new. Edit freely: Home › For clients and /services › What I do both read from here.
+// Everything here restates the stack in DESIGN.md (src/content/stack.ts), plus Cashfree, which
+// takes live payments in ByteHUB. Edit freely: Home › For clients and /services › What I do
+// both read from here.
 // On /services the services are lettered A, B, C in this order.
 export const services: Service[] = [
   {
@@ -44,14 +45,14 @@ export const services: Service[] = [
     slug: "backend-payments",
     name: "Backend & payments",
     summary:
-      "APIs, authentication and real-time features on Node.js, with Stripe or Razorpay for payments.",
+      "APIs, authentication and real-time features on Node.js, with Stripe, Razorpay or Cashfree for payments.",
     detail: "Your data lives in MongoDB or PostgreSQL, whichever fits the product.",
     goodFor: [
       "Sign-up, login and user roles",
       "Payments for Indian and global customers",
       "Chat, notifications and live updates",
     ],
-    tools: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Stripe", "Razorpay"],
+    tools: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Stripe", "Razorpay", "Cashfree"],
   },
 ];
 
@@ -86,5 +87,5 @@ export const workSteps: WorkStep[] = [
 export const pricing = {
   note: "Every project gets a fixed quote after a free 20-minute call.",
   /** Optional, e.g. "Web apps from …". Set it to "" to hide the line. */
-  startingPrice: "[FILL: starting price, optional]",
+  startingPrice: "",
 };
