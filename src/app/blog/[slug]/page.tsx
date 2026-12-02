@@ -9,8 +9,10 @@ import { PlaceholderPage } from "@/components/placeholder-page";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { RevealText } from "@/components/ui/reveal-text";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getAdjacentPosts, getPost, getPostContent, postStaticParams } from "@/content/posts";
 import { getSection } from "@/content/site";
+import { postJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 const section = getSection("/blog");
@@ -53,6 +55,7 @@ async function PostArticle({ params }: { params: Params }) {
 
   return (
     <>
+      <JsonLd data={postJsonLd(post)} />
       <article>
         <Container as="header" className="pt-12 md:pt-16">
           <PostMeta post={post} />

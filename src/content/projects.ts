@@ -2,6 +2,7 @@ import ByteHub, { frontmatter as byteHubFrontmatter } from "./work/bytehub.mdx";
 import Hey, { frontmatter as heyFrontmatter } from "./work/hey.mdx";
 import NexusAi, { frontmatter as nexusAiFrontmatter } from "./work/nexusai.mdx";
 import SaimAus, { frontmatter as saimAusFrontmatter } from "./work/saim-aus.mdx";
+import { isFill } from "./fill";
 
 /** Frontmatter of a case study: the YAML block at the top of src/content/work/<slug>.mdx. */
 export type CaseStudyFrontmatter = {
@@ -44,6 +45,18 @@ export const projects: Project[] = sources.map(({ slug, frontmatter }, index) =>
 }));
 
 export const featuredProjects = projects.filter((project) => project.featured);
+
+/**
+ * True once a case study's frontmatter has no [FILL] left. Unfinished ones stay on the site
+ * but are kept out of search engines (noindex), the sitemap, structured data and llms.txt.
+ */
+export function isComplete(project: Project): boolean {
+  const { title, oneLine, role, year, stack, liveUrl, repoUrl } = project;
+  return ![title, oneLine, role, year, liveUrl, repoUrl, ...stack].some(isFill);
+}
+
+/** Case studies ready for search engines and AI assistants, in display order. */
+export const completeProjects = projects.filter(isComplete);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

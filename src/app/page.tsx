@@ -5,10 +5,11 @@ import { SelectedWork } from "@/components/home/selected-work";
 import { Activity } from "@/components/sections/activity";
 import { CoreStack } from "@/components/sections/core-stack";
 import type { Metadata } from "next";
-import { PersonJsonLd } from "@/components/seo/person-json-ld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { hero } from "@/content/home";
 import { site } from "@/content/site";
 import { getContributionCalendar } from "@/lib/github";
+import { homeJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { sectionNumbers } from "@/lib/section-numbers";
 
@@ -23,7 +24,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <PersonJsonLd />
+      <JsonLd data={homeJsonLd()} />
       <Hero />
       <ProofStrip />
       <SelectedWork number={n.work} />

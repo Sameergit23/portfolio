@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectCta } from "@/components/sections/project-cta";
+import { JsonLd } from "@/components/seo/json-ld";
 import { HowWeWork } from "@/components/services/how-we-work";
 import { PricingNote } from "@/components/services/pricing-note";
 import { Proof } from "@/components/services/proof";
@@ -8,6 +9,7 @@ import { WhatIDo } from "@/components/services/what-i-do";
 import { servicesPage } from "@/content/services";
 import { getSection } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
+import { servicesJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { sectionNumbers } from "@/lib/section-numbers";
 
@@ -23,6 +25,7 @@ export default function ServicesPage() {
 
   return (
     <>
+      <JsonLd data={servicesJsonLd()} />
       <ServicesIntro />
       <WhatIDo number={n.whatIDo} />
       <HowWeWork number={n.howWeWork} />

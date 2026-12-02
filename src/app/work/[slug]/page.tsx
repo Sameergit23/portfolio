@@ -9,8 +9,16 @@ import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { ProjectImage } from "@/components/ui/project-image";
 import { RevealText } from "@/components/ui/reveal-text";
-import { getNextProject, getProject, getProjectContent, projects } from "@/content/projects";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  getNextProject,
+  getProject,
+  getProjectContent,
+  isComplete,
+  projects,
+} from "@/content/projects";
 import { getSection, site } from "@/content/site";
+import { caseStudyJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 const section = getSection("/work");
@@ -27,12 +35,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const project = getProject(slug);
   if (!project) return {};
   // The share image comes from ./opengraph-image.tsx.
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: `${project.title} case study`,
     description: `${project.oneLine}: a case study by ${site.name} on the problem, the approach, the architecture, the hard parts and the result.`,
     path: `/work/${slug}`,
     article: { tags: project.tags },
   });
+  // An unfinished case study (frontmatter still has [FILL]) stays out of search results.
+  return isComplete(project) ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
@@ -53,6 +63,7 @@ async function CaseStudy({ params }: { params: Params }) {
 
   return (
     <>
+      <JsonLd data={caseStudyJsonLd(project)} />
       <article>
         <Container as="header" className="pt-12 md:pt-16">
           <ProjectMeta project={project} />

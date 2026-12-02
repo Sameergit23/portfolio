@@ -16,7 +16,7 @@ The portfolio of Sameer Akhtar, a full-stack developer from Indore, India: case 
 | Motion | Motion (heading reveals, grid lines, menu, page transitions) with CSS fallbacks; reduced motion respected |
 | Contact form | Server Action with zod validation, a honeypot, a rate limit and delivery by Resend |
 | Extras | GitHub contribution grid (GraphQL), ⌘K command palette (cmdk), "Ask about me" AI chat (Vercel AI SDK, any OpenAI-compatible provider) |
-| SEO | Per-page metadata and canonical URLs, Open Graph images and icons drawn with `next/og`, sitemap, robots.txt, RSS feed, Person JSON-LD |
+| SEO | Per-page metadata and canonical URLs, Open Graph images and icons drawn with `next/og`, sitemap, robots.txt, RSS feed, schema.org JSON-LD on every page (`src/lib/json-ld.ts`: Person, WebSite, Article, BlogPosting, FAQPage, Service, breadcrumbs) and `/llms.txt` for AI assistants. A case study whose frontmatter still has `[FILL]` is `noindex` and left out of the sitemap, structured data and llms.txt |
 | Analytics | Vercel Web Analytics and Speed Insights on Vercel, or Umami — all cookieless |
 
 ## Run it locally

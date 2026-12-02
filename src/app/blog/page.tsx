@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PostBrowser } from "@/components/blog/post-browser";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { RevealText } from "@/components/ui/reveal-text";
@@ -7,6 +8,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { notesIndex } from "@/content/notes";
 import { posts, postTags } from "@/content/posts";
 import { formatDate } from "@/lib/dates";
+import { blogJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,6 +30,7 @@ export default function BlogPage() {
 
   return (
     <>
+      <JsonLd data={blogJsonLd(posts)} />
       <Container className="pt-12 pb-section md:pt-16">
         <div className="flex items-baseline justify-between gap-4">
           <p className="type-label">

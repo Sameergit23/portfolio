@@ -26,7 +26,45 @@ export const aboutSections = {
   timeline: { title: "Timeline" },
   recognition: { title: "Recognition" },
   outsideCode: { title: "Outside code" },
+  questions: { title: "Questions" },
 };
+
+export type Question = {
+  question: string;
+  answer: string;
+};
+
+/**
+ * About › Questions: the answers people (and answer engines) look for, from confirmed facts
+ * only. The page also publishes them as schema.org FAQPage data, so keep the two identical by
+ * editing only here.
+ */
+export const questions: Question[] = [
+  {
+    question: "Are you available for a full-time role?",
+    answer:
+      "Yes, from January 2027, when I finish my BCA. I’m open to fresher roles in Delhi NCR, Indore, Bangalore or remote.",
+  },
+  {
+    question: "Do you take freelance projects?",
+    answer:
+      "Yes. I have about 7 hours a day for freelance work: web apps, mobile apps and the backends that run them.",
+  },
+  {
+    question: "How do you price a project?",
+    answer:
+      "Every project gets a fixed quote after a free 20-minute call. I explain the approach and its benefits first, then we agree the price.",
+  },
+  {
+    question: "What do you build with?",
+    answer:
+      "Next.js and TypeScript for the web, React Native for mobile, Node.js and Express for APIs, MongoDB or PostgreSQL for data, and Stripe, Razorpay or Cashfree for payments.",
+  },
+  {
+    question: "How fast do you reply?",
+    answer: "Within 24 hours. The contact page has a form, and my email and links.",
+  },
+];
 
 export type TimelineEntry = {
   /** A year (or month and year), or FILL until it's known. */

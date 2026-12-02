@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { HiringBlock } from "@/components/contact/hiring-block";
 import { ProjectBlock } from "@/components/contact/project-block";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { contactPage } from "@/content/contact";
 import { getSection } from "@/content/site";
+import { contactJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={contactJsonLd(contactPage.description)} />
       <ContactHero />
       {/* Recruiters on the left and the client form on the right from 1024px; stacked below. */}
       <Container className="pb-section">
