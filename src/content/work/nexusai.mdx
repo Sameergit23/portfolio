@@ -1,52 +1,205 @@
 ---
 title: "NexusAI"
-oneLine: "Multi-model AI platform"
-role: "[FILL: your role on NexusAI]"
-year: "[FILL: year you built NexusAI]"
+oneLine: "A team of five AI agents that runs an operation from one plain-English goal"
+role: "Lead developer"
+year: "2026"
 stack:
-  - "[FILL: technologies NexusAI is built with]"
+  - "Python"
+  - "FastAPI"
+  - "Claude API"
+  - "Gemini"
+  - "Next.js"
+  - "TypeScript"
+  - "Leaflet"
+  - "OSRM"
 tags:
   - "AI"
-  - "Multi-model"
-liveUrl: "[FILL: live URL, or leave empty]"
-repoUrl: "[FILL: repository URL, or leave empty]"
+  - "Hackathon"
+liveUrl: ""
+repoUrl: "https://github.com/Sameergit23/NexusAI"
 cover:
   src: ""
   alt: ""
 featured: true
 ---
 
-{/*
-  Facts only (CLAUDE.md). Replace every [FILL: …] note with your own words.
-  Keep the six "##" headings: the page numbers them 01–06.
-  Images: <Figure src="/work/nexusai/name.png" alt="…" width={1600} height={1000} caption="…" />
-*/}
+**At a glance**
+
+- NexusAI takes one goal in plain English, and five AI agents plan, act, send messages and report until it’s done.
+- I was lead developer in a team of four at the FAR AWAY 2026 hackathon, and I built the orchestrator, the integration and the deployment.
+- We built a delivery-routing demo and an HR onboarding demo on the same five agents, between 8 and 12 June 2026.
 
 ## The problem
 
-[FILL: what problem does NexusAI solve, and who is it for?]
+Most AI tools answer questions; they don’t finish jobs. Running a day of deliveries still means a person planning routes, messaging customers and writing the report.
+
+<Cards
+  items={[
+    {
+      title: "Chatbots stop at answers",
+      text: "You still carry the answer into other tools and do the work yourself.",
+    },
+    {
+      title: "Every step waits on a person",
+      text: "Planning, routing, messaging and reporting each need someone to start them.",
+    },
+    {
+      title: "One tool per job",
+      text: "A logistics tool can’t onboard new hires, so every new job means a new tool.",
+    },
+  ]}
+/>
+
+<Callout text="State the outcome you want, and a team of agents runs the whole operation." />
 
 ## My approach
 
-[FILL: which AI models NexusAI brings together, and how someone uses them]
+We built NexusAI in five days for the hackathon’s Agentic and Autonomous Systems track. I led the build and kept four people working to one contract.
+
+<Steps
+  steps={[
+    {
+      title: "Plan",
+      text: "The architecture, the tool contracts, a task file per teammate and a shared AI-assistant prompt.",
+    },
+    {
+      title: "Prototype",
+      text: "I built all five agents and the dashboard end to end.",
+    },
+    {
+      title: "Rebuild",
+      text: "I cleared them, so each teammate rebuilt one part on their own branch.",
+    },
+    {
+      title: "Merge",
+      text: "Pull requests into one contract, plus a second vertical: HR onboarding.",
+    },
+  ]}
+/>
+
+The five agents, and what each one does in the delivery demo:
+
+<Cards
+  items={[
+    {
+      title: "Orchestrator",
+      text: "Decides with Claude which agent to call next, until the goal is verified complete.",
+    },
+    {
+      title: "Planner",
+      text: "Turns addresses into map points with Geopy and groups deliveries into zones with k-means.",
+    },
+    {
+      title: "Route Optimizer",
+      text: "Gets real road routes from OSRM and orders the stops in each zone.",
+    },
+    {
+      title: "Communicator",
+      text: "Claude drafts a personal arrival-time email for each customer, and Resend sends it.",
+    },
+    {
+      title: "Analytics",
+      text: "Reports km, time, CO₂ and cost saved, using fixed per-km estimates.",
+    },
+  ]}
+/>
 
 ## Architecture
 
 <Figure
-  label="Architecture diagram"
-  caption="[FILL: diagram of how a request reaches the different models in NexusAI]"
+  src="/images/work/nexusai/architecture.svg"
+  alt="Architecture diagram: the Next.js and Leaflet dashboard sends the goal to a FastAPI backend and gets updates. The backend runs the Orchestrator, which uses Claude tool calls to run the Planner (Geopy and k-means), the Route Optimizer (OSRM roads), the Communicator (Claude and Resend) and Analytics. Dotted lines show its fallbacks: Gemini 2.5 Flash, then fixed steps with no AI."
+  width={1088}
+  height={686}
+  caption="The dashboard talks to a FastAPI backend, where the Orchestrator calls four agents with Claude and falls back to Gemini or fixed steps."
 />
 
-[FILL: walk through the diagram — the main parts of NexusAI and how they connect]
+{/*
+  Architecture diagram source (Mermaid; black, white and #E4002B only). Exported to
+  public/images/work/nexusai/architecture.svg with @mermaid-js/mermaid-cli 12.2.0 (theme "base",
+  look "classic", htmlLabels off, white background). After changing it, export again and update
+  the Figure's width and height from the SVG's viewBox.
+
+flowchart LR
+  dash["Dashboard<br/>Next.js and Leaflet"] -- "goal, then updates" --> api["FastAPI backend"]
+  api --> orch["Orchestrator<br/>Claude tool use"]
+  orch --> planner["Planner<br/>Geopy and k-means"]
+  orch --> router["Route Optimizer<br/>OSRM roads"]
+  orch --> comms["Communicator<br/>Claude and Resend"]
+  orch --> report["Analytics<br/>savings report"]
+  orch -.-> gemini["Fallback 1<br/>Gemini 2.5 Flash"]
+  orch -.-> fixed["Fallback 2<br/>fixed steps, no AI"]
+  classDef default fill:#FFFFFF,stroke:#000000,color:#000000
+  classDef accent fill:#E4002B,stroke:#E4002B,color:#FFFFFF
+  class orch accent
+  linkStyle default stroke:#000000
+*/}
+
+1. The dashboard sends the goal to the backend and keeps asking it for updates.
+2. The Orchestrator asks Claude which agent to call next, runs it, and reads the result.
+3. It repeats, up to 10 steps, until Claude stops calling tools. That’s how it verifies the goal is complete.
+4. The dashboard shows each agent’s steps, the routes on a map and the final report.
+
+Each agent sits behind a typed contract, so the Orchestrator can retry one without re-running the rest. Runs are kept in memory, and a Supabase database design is ready but not connected.
+
+If Claude fails, the loop switches to Gemini 2.5 Flash. With no AI key at all, fixed steps run the same agents in order.
 
 ## Hard parts and how I solved them
 
-[FILL: the hardest problems you hit building NexusAI, and how you solved each one]
+<Challenge
+  title="Looking up addresses froze the server"
+  problem="While the Planner was looking up addresses, every other request waited, including the dashboard’s updates."
+  cause="Geopy can only do one lookup at a time, and its free map service, Nominatim, allows one a second. So the code paused with time.sleep(1) inside a server built to handle many requests at once."
+  fix="I moved each lookup to a separate thread with asyncio.to_thread, and paused with await asyncio.sleep(1) instead."
+  lesson="In async Python, one call that waits stops everything, so push libraries like that onto a thread."
+/>
+
+<Challenge
+  title="Four people, one contract"
+  problem="When teammates’ HR agents were merged, their code didn’t match the Orchestrator’s contract, and a run could hang."
+  cause="Each agent was built on its own branch, so the differences only showed up after merging."
+  fix="I matched every handler to the contract and the database code. An incomplete HR setup now fails its run cleanly without touching logistics, and an integration test checks routing before and after the merge."
+  lesson="Write the contract first, and make missing pieces fail loudly."
+/>
+
+<Challenge
+  title="Keeping the demo alive without the AI"
+  problem="A live demo can’t depend on one AI provider: billing, rate limits or a bad network would stop the run on stage."
+  cause="The whole loop ran through Claude, so any API error ended the run."
+  fix="It now tries Claude, then Gemini’s free tier, then fixed steps. Emails are simulated when there’s no Resend key."
+  lesson="Every demo needs a path that works with no keys at all."
+/>
 
 ## Result
 
-[FILL: what NexusAI does today, and any results you can back with real numbers]
+We built both demos in five days, from the first commit on 8 June to the last on 12 June 2026, for the Round 1 demo on 13 June. NexusAI performed well at FAR AWAY 2026, and the code is open on GitHub.
+
+<Stats
+  items={[
+    { value: "5", label: "AI agents" },
+    { value: "2", label: "Verticals on one system" },
+    { value: "4", label: "Teammates" },
+    { value: "5", label: "Days to build" },
+  ]}
+/>
+
+What NexusAI does today:
+
+<Checklist
+  items={[
+    "One plain-English goal starts the whole run",
+    "Real road routes from OSRM, drawn on a Leaflet map",
+    "Personal arrival-time emails drafted by Claude and sent with Resend",
+    "A report on km, time, CO₂ and cost saved, from fixed estimates",
+    "HR onboarding on the same five agents",
+    "A live dashboard of every agent’s steps",
+  ]}
+/>
+
+It shows I can lead a team build under a deadline and keep four people’s work on one contract.
 
 ## What I’d do differently
 
-[FILL: what you would change if you built NexusAI again]
+I’d connect the Supabase database from day one, because runs kept in memory are lost on restart. I’d also push live updates to the dashboard, as the design doc planned, instead of having it keep asking.
+
+And I’d build the fallback chain on the first day, not the last one.

@@ -1,52 +1,191 @@
 ---
 title: "Hey"
-oneLine: "Real-time messaging app"
-role: "[FILL: your role on Hey]"
-year: "[FILL: year you built Hey]"
+oneLine: "Real-time messaging app with phone sign-in, presence and read receipts"
+role: "Full-stack developer"
+year: "2026"
 stack:
-  - "[FILL: technologies Hey is built with]"
+  - "Next.js"
+  - "TypeScript"
+  - "Express"
+  - "Socket.IO"
+  - "PostgreSQL"
+  - "Prisma"
+  - "Redis"
+  - "Docker"
 tags:
   - "Real-time"
   - "Messaging"
-liveUrl: "[FILL: live URL, or leave empty]"
-repoUrl: "[FILL: repository URL, or leave empty]"
+liveUrl: ""
+repoUrl: "https://github.com/Sameergit23/Hey"
 cover:
   src: ""
   alt: ""
 featured: false
 ---
 
-{/*
-  Facts only (CLAUDE.md). Replace every [FILL: …] note with your own words.
-  Keep the six "##" headings: the page numbers them 01–06.
-  Images: <Figure src="/work/hey/name.png" alt="…" width={1600} height={1000} caption="…" />
-*/}
+**At a glance**
+
+- Hey is a real-time messaging app with phone sign-in, one-to-one and group chats, typing, online status and read receipts.
+- It’s built in TypeScript, with Next.js, Express, Socket.IO, PostgreSQL and Redis.
+- Chat works end to end. Calls have their screens and call-setup messages, but not the audio and video connection yet.
 
 ## The problem
 
-[FILL: what problem does Hey solve, and who is it for?]
+A chat app looks simple, but real-time messaging hides some of the hardest problems in web development.
+
+<Cards
+  items={[
+    {
+      title: "Every message has a state",
+      text: "Sent, delivered and read must stay in sync for everyone in the chat.",
+    },
+    {
+      title: "Who’s online, right now",
+      text: "Online status and typing change every second, too often to save to the database each time.",
+    },
+    {
+      title: "Sign-in without passwords",
+      text: "Phone codes must expire and limit attempts, yet be testable without paying for SMS.",
+    },
+  ]}
+/>
+
+<Callout text="Hey covers the whole path in one TypeScript codebase: sign-in, chats, messages, presence and calls." />
 
 ## My approach
 
-[FILL: how you built Hey, and how messages reach people in real time]
+I split Hey into a Next.js front end and an Express back end, both in TypeScript, with Socket.IO for everything live. Every message moves through three states:
+
+<Steps
+  steps={[
+    {
+      title: "Sent",
+      text: "Saved with Prisma and broadcast to the chat.",
+    },
+    {
+      title: "Delivered",
+      text: "The recipient’s app confirms it, and everyone’s view updates.",
+    },
+    {
+      title: "Read",
+      text: "Opening the chat marks it read, with a receipt per member.",
+    },
+  ]}
+/>
+
+Four decisions shaped the build:
+
+<Cards
+  items={[
+    {
+      title: "PostgreSQL for the record",
+      text: "16 Prisma data models, including users, chats, members, messages, reactions and receipts.",
+    },
+    {
+      title: "Redis for what changes fast",
+      text: "Online users, typing, codes and cached sessions, each expiring after a set time.",
+    },
+    {
+      title: "A room per chat",
+      text: "Messages, edits, reactions and receipts reach only that chat’s members.",
+    },
+    {
+      title: "Phone codes with a test mode",
+      text: "Twilio sends real codes; in development, a mock mode logs them instead.",
+    },
+  ]}
+/>
 
 ## Architecture
 
 <Figure
-  label="Architecture diagram"
-  caption="[FILL: diagram of how a message travels from sender to receiver in Hey]"
+  src="/images/work/hey/architecture.svg"
+  alt="Architecture diagram: the Next.js app with Zustand stores calls the Express API over REST and keeps a two-way Socket.IO connection, both on one Node.js server. Express and Socket.IO use PostgreSQL through Prisma and Redis for codes, sessions and presence; Express also uses Twilio for phone codes and Cloudinary for uploads."
+  width={890}
+  height={487}
+  caption="The Next.js app talks to one Node.js server over REST and Socket.IO; PostgreSQL keeps the record, Redis the fast-changing state."
 />
 
-[FILL: walk through the diagram — the main parts of Hey and how they connect]
+{/*
+  Architecture diagram source (Mermaid; black, white and #E4002B only). Exported to
+  public/images/work/hey/architecture.svg with @mermaid-js/mermaid-cli 12.2.0 (theme "base",
+  look "classic", htmlLabels off, white background). After changing it, export again and update
+  the Figure's width and height from the SVG's viewBox.
+
+flowchart LR
+  app["Next.js app<br/>Zustand stores"] -->|REST| express
+  app <-->|Socket.IO| sockets
+  subgraph server["Node.js server"]
+    express["Express API<br/>auth, chats, uploads"]
+    sockets["Socket.IO<br/>a room per chat"]
+  end
+  express --> db[("PostgreSQL<br/>Prisma")]
+  sockets --> db
+  express --> redis[("Redis<br/>codes, sessions, presence")]
+  sockets --> redis
+  express --> twilio["Twilio<br/>phone codes"]
+  express --> cloud["Cloudinary<br/>uploads"]
+  classDef default fill:#FFFFFF,stroke:#000000,color:#000000
+  classDef accent fill:#E4002B,stroke:#E4002B,color:#FFFFFF
+  class sockets accent
+  linkStyle default stroke:#000000
+*/}
+
+1. You sign in with a phone code. The server checks it, then issues an access token and a refresh token.
+2. The app opens a Socket.IO connection, signed in with the access token, and joins a room for each chat.
+3. A sent message is saved and broadcast to its room, and delivered and read events update its status for everyone.
+4. Online status and typing are stored in Redis with short expiry times, so they clear themselves.
+
+The server also protects itself, with safety headers (helmet), request limits, input checks (zod) and structured logs (winston). Uploads go through Cloudinary, and Docker Compose runs it locally with PostgreSQL and Redis.
 
 ## Hard parts and how I solved them
 
-[FILL: the hardest problems you hit building Hey, and how you solved each one]
+These are the problems the code solves:
+
+<Cards
+  items={[
+    {
+      title: "Codes that can’t be guessed",
+      text: "They expire after a set time and allow five attempts, and mock mode logs them in development.",
+    },
+    {
+      title: "Online status that clears itself",
+      text: "Online and typing states expire on their own, so a dropped connection doesn’t leave someone online forever.",
+    },
+    {
+      title: "Receipts for every member",
+      text: "Delivered and read events update the message and tell the whole chat, with one receipt per member in group chats.",
+    },
+  ]}
+/>
 
 ## Result
 
-[FILL: what Hey does today, and any results you can back with real numbers]
+Hey is open source on GitHub, with a Docker Compose setup for the back end, PostgreSQL and Redis.
+
+<Stats
+  items={[
+    { value: "16", label: "Data models" },
+    { value: "9", label: "API modules" },
+    { value: "4", label: "Live event groups" },
+  ]}
+/>
+
+What Hey does today:
+
+<Checklist
+  items={[
+    "Phone sign-in with one-time codes, and sessions you can list and end",
+    "One-to-one and group chats with members and admins",
+    "Messages you can edit, delete and react to",
+    "Delivered and read receipts",
+    "Online status and typing indicators",
+    "File uploads through Cloudinary",
+  ]}
+/>
 
 ## What I’d do differently
 
-[FILL: what you would change if you built Hey again]
+I’d support several devices per person: each person is linked to one connection, so opening a second tab replaces the first. I’d also write tests from the start, because Hey has none.
+
+And I’d finish calls with a WebRTC connection, since the call setup is already in place.

@@ -52,7 +52,12 @@ He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Expre
   - Argon2id password hashing, JWT sessions with rotating refresh tokens, roles and permissions, and two-factor sign-in.
   - Release v1.0.0 on GitHub under the MIT licence, with 138 automated tests at about 98% coverage. Code: github.com/Sameergit23/Saim-AUS.
 - Hey: a real-time messaging app.
+  - Phone sign-in with one-time codes, one-to-one and group chats, typing, online status and read receipts. Calls have their screens and call setup, but not the audio and video connection yet.
+  - Built in 2026 in TypeScript with Next.js, Express, Socket.IO, PostgreSQL (Prisma) and Redis. Code: github.com/Sameergit23/Hey.
 - NexusAI: a multi-model AI platform.
+  - Five AI agents (Orchestrator, Planner, Route Optimizer, Communicator, Analytics) that run an operation from one plain-English goal. It uses Claude, falls back to Gemini, and runs fixed steps when no AI is available.
+  - Built in five days (8–12 June 2026) by a team of four at the FAR AWAY 2026 hackathon, Agentic and Autonomous Systems track, with Sameer as lead developer. It performed well there.
+  - Demos: delivery routing with real road routes, and HR onboarding on the same agents. Code: github.com/Sameergit23/NexusAI.
 
 ## Freelance services
 He builds web apps, mobile apps and the backend that runs them, for startups, small businesses and founders.

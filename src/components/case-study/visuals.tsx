@@ -77,7 +77,8 @@ export function Cards({ items }: { items: VisualItem[] }) {
       <ol
         className={cn(
           "grid gap-x-6 gap-y-10 md:grid-cols-2",
-          items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+          // Four sit in one row; three, five or six fill rows of three.
+          items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
         )}
       >
         {items.map(({ title, text }, index) => (
