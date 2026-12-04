@@ -13,7 +13,7 @@ export const hero = {
 /** Proof strip under the hero. Real facts only (DESIGN.md › Who and what). */
 export const proof = [
   { value: "55+", label: "Students taught offline" },
-  { value: "ByteHUB", label: "Founder · EdTech platform" },
+  { value: "ByteHUB", label: "Founder & CEO · EdTech platform" },
   { value: "SIH ’26", label: "Smart India Hackathon" },
   { value: "R&I", label: "Innovation certificate · SAGE University" },
 ];

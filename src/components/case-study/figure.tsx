@@ -15,7 +15,8 @@ type FigureProps = {
 };
 
 /**
- * A full-width image or diagram in a case study or post (use it in MDX as <Figure … />).
+ * A wide image or diagram in a case study or post (use it in MDX as <Figure … />): full width
+ * up to 1024px, then columns 3–12, in line with the section titles.
  * Without a src it renders a 16:9 surface slot, so the layout is ready before the image exists.
  */
 export function Figure({
@@ -32,7 +33,7 @@ export function Figure({
   }
 
   return (
-    <figure className="col-span-full">
+    <figure className="col-span-full lg:col-span-10 lg:col-start-3">
       {src ? (
         <Image
           src={src}

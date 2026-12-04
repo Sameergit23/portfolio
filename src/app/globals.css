@@ -264,6 +264,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Headings wrap into lines of even length, so no word is left alone on the last line. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   :focus-visible {
     @apply focus-ring;
   }

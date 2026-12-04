@@ -56,10 +56,14 @@ export function SectionHeader({
             {aside}
           </p>
         )}
+        {/* The title gives way to the aside when there is one; otherwise it runs to the edge. */}
         <RevealText
           as={Heading}
           text={title}
-          className="col-span-4 row-start-2 type-h2 md:col-span-8 lg:col-span-7 lg:col-start-3 lg:row-start-1"
+          className={cn(
+            "col-span-4 row-start-2 type-h2 md:col-span-8 lg:col-start-3 lg:row-start-1",
+            aside !== null ? "lg:col-span-7" : "lg:col-span-10",
+          )}
         />
       </Grid>
     </div>
