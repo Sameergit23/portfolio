@@ -47,7 +47,7 @@ src/app/         routes: pages, /api/chat, sitemap, robots, RSS, share images, i
 src/components/  UI, grouped by area (shell, home, case-study, blog, chat, command, …)
 src/content/     all copy and data — edit content here, not in components
 src/lib/         helpers: metadata, GitHub API, rate limits, motion tokens, MDX plugins
-public/          static files: resume.pdf, sameer.jpg, project images
+public/          static files: resume.pdf, sameer-akhtar.jpg, project images
 scripts/         the check:* scripts
 ```
 
@@ -66,7 +66,7 @@ All text lives in `src/content`. Search for `[FILL` to find what still needs you
 | Core stack | `src/content/stack.ts` |
 | What the AI chat knows | `src/content/about-me.md` (lines still containing `[FILL]` are left out) |
 
-Files to add to `public/`: `resume.pdf` (until it exists, résumé links lead to /contact), `sameer.jpg` (About portrait, 4:5) and project images.
+Files to add to `public/`: `resume.pdf` (until it exists, résumé links lead to /contact), `sameer-akhtar.jpg` (About portrait, 4:5) and project images.
 
 ### Add a project (case study)
 

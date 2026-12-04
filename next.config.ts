@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   cacheComponents: true,
   partialPrefetching: true,
+  // The portrait was public/sameer.jpg when the site launched; keep that address working.
+  redirects: () => [{ source: "/sameer.jpg", destination: "/sameer-akhtar.jpg", permanent: true }],
   turbopack: {
     rules: {
       "*.css": {

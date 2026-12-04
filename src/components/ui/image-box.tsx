@@ -8,7 +8,7 @@ const RATIO = {
 } as const;
 
 type ImageBoxProps = {
-  /** Image in public/, e.g. "/sameer.jpg". Empty shows the placeholder label instead. */
+  /** Image in public/, e.g. "/sameer-akhtar.jpg". Empty shows the placeholder label instead. */
   src: string;
   alt: string;
   ratio: keyof typeof RATIO;

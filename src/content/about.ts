@@ -12,7 +12,7 @@ export const about = {
    * frame. Rebuild after changing the file.
    */
   portrait: {
-    src: "/sameer.jpg",
+    src: "/sameer-akhtar.jpg",
     alt: "Sameer Akhtar in a dark blazer and white shirt, smiling against a blue sky",
     focus: "top" as "center" | "top",
   },
