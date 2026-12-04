@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { feed } from "@/content/notes";
 import { site } from "@/content/site";
 
-/** The default title: Home's, and the fallback for any page without its own. */
-export const SITE_TITLE = `${site.name} — ${site.role}, ${site.location.city}`;
+/**
+ * The default title: Home's, and the fallback for any page without its own. It's what a search
+ * for the name shows, e.g. "Sameer Akhtar — Founder & CEO of ByteHUB, Indore".
+ */
+export const SITE_TITLE = `${site.name} — ${site.headline}, ${site.location.city}`;
+
+/** Home's search description: who Sameer is, in one sentence. */
+export const SITE_DESCRIPTION = `${site.name} is the founder and CEO of ByteHUB and a ${site.role.toLowerCase()} from ${site.location.long}.`;
 
 /** Lets feed readers find /rss.xml from any page. */
 export const FEED_LINK = { "application/rss+xml": [{ url: "/rss.xml", title: feed.title }] };

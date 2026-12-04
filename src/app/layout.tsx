@@ -11,11 +11,10 @@ import { SkipLink } from "@/components/shell/skip-link";
 import { TopBar } from "@/components/shell/top-bar";
 import { PageTransitionProvider } from "@/components/transition/page-transition";
 import { getCommandData } from "@/content/command-data";
-import { hero } from "@/content/home";
 import { site } from "@/content/site";
 import { getChatConfig } from "@/lib/chat/config";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
-import { FEED_LINK, SITE_TITLE } from "@/lib/metadata";
+import { FEED_LINK, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -29,12 +28,12 @@ export const metadata: Metadata = {
   // Makes canonical, Open Graph and share-image URLs absolute: https://sameerakhtar.com.
   metadataBase: new URL(getSiteUrl()),
   title: { default: SITE_TITLE, template: `%s — ${site.name}` },
-  description: hero.intro,
+  description: SITE_DESCRIPTION,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   alternates: { types: FEED_LINK },
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN", title: SITE_TITLE, description: hero.intro },
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN", title: SITE_TITLE, description: SITE_DESCRIPTION },
   twitter: { card: "summary_large_image" },
 };
 

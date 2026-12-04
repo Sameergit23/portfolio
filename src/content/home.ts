@@ -7,7 +7,7 @@ export const hero = {
    */
   headingLines: ["I build web &", "mobile apps", "end to end"],
   intro:
-    "Full-stack developer from Indore, India. Next.js, React Native and Node — from authentication systems to payment flows. Founder of ByteHUB, where I train and mentor students.",
+    "Full-stack developer from Indore, India. Next.js, React Native and Node — from authentication systems to payment flows. Founder and CEO of ByteHUB, where I train and mentor students.",
 };
 
 /** Proof strip under the hero. Real facts only (DESIGN.md › Who and what). */

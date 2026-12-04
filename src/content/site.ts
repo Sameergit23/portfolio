@@ -24,6 +24,8 @@ export const site = {
   githubUsername,
   name: "Sameer Akhtar",
   role: "Full-stack developer",
+  /** How search results introduce Sameer: the Home title, search description and job title data. */
+  headline: "Founder & CEO of ByteHUB",
   /** The live address: canonical URLs, share images, the sitemap and the feed. */
   url: "https://sameerakhtar.com",
   location: {

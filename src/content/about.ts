@@ -5,7 +5,7 @@
  */
 export const about = {
   description:
-    "Sameer Akhtar is a full-stack developer from Indore, India, a BCA student at SAGE University and the founder of ByteHUB.",
+    "Sameer Akhtar is the founder and CEO of ByteHUB and a full-stack developer from Indore, India, studying for a BCA at SAGE University.",
   /**
    * Shown once this file exists in public/; until then the page shows a "Photo" slot.
    * The slot is 4:5 and crops anything taller; `focus: "top"` keeps the top (the head) in
@@ -13,7 +13,7 @@ export const about = {
    */
   portrait: {
     src: "/sameer.jpg",
-    alt: "Illustrated portrait of Sameer Akhtar",
+    alt: "Sameer Akhtar in a dark blazer and white shirt, smiling against a blue sky",
     focus: "top" as "center" | "top",
   },
 };

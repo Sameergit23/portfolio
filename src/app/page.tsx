@@ -6,15 +6,15 @@ import { Activity } from "@/components/sections/activity";
 import { CoreStack } from "@/components/sections/core-stack";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
-import { hero } from "@/content/home";
 import { site } from "@/content/site";
 import { getContributionCalendar } from "@/lib/github";
 import { homeJsonLd } from "@/lib/json-ld";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, SITE_DESCRIPTION } from "@/lib/metadata";
 import { sectionNumbers } from "@/lib/section-numbers";
 
-// The site's default title (no page title), the hero paragraph as the description.
-export const metadata: Metadata = pageMetadata({ description: hero.intro, path: "/" });
+// The site's default title (no page title) and its one-sentence description, which is what a
+// search for the name shows.
+export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
 
 export default async function HomePage() {
   // Cached for an hour (src/lib/github.ts), so the page stays static and refreshes hourly.

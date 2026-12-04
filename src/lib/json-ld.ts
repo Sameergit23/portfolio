@@ -41,13 +41,19 @@ function skills(): string[] {
 
 function personNode(): Node {
   const certificate = recognition.find(({ title }) => /certificate/i.test(title));
+  const foundedByteHub = completeProjects.some(({ slug }) => slug === "bytehub");
   return {
     "@type": "Person",
     "@id": ids.person(),
     name: site.name,
     url: base(),
-    image: `${base()}${about.portrait.src}`,
-    jobTitle: site.role,
+    image: {
+      "@type": "ImageObject",
+      url: `${base()}${about.portrait.src}`,
+      caption: about.portrait.alt,
+    },
+    jobTitle: [site.headline, site.role],
+    ...(foundedByteHub && { worksFor: ref(ids.bytehub()) }),
     description: about.description,
     address: {
       "@type": "PostalAddress",

@@ -15,7 +15,7 @@
 - Sameer Akhtar is a full-stack developer from Indore, India.
 - He builds web and mobile apps end to end.
 - He is a BCA student at SAGE University, finishing in January 2027.
-- He is the founder of ByteHUB (bytehubnet.com), a training and internship platform for students.
+- He is the founder and CEO of ByteHUB (bytehubnet.com), a training and internship platform for students.
 - He teaches 55+ students offline.
 - He holds a Research & Innovation Certificate from the CMD of SAGE University (2025).
 - He took part in Smart India Hackathon 2026.
@@ -42,7 +42,7 @@ He works with Next.js, React, TypeScript, Tailwind, React Native, Node.js, Expre
 - Stripe · Razorpay: payments for Indian and global customers.
 
 ## Projects
-- ByteHUB: a training and internship platform for students. He is its founder. It is a live product at bytehubnet.com.
+- ByteHUB: a training and internship platform for students. He is its founder and CEO. It is a live product at bytehubnet.com.
   - Live since November 2026; the first cohort starts in mid-January 2027. Applications are open.
   - Live, mentor-led cohorts in Full-Stack, Backend with Node.js, Applied ML, Data Analytics and QA. Students who finish get first access to internships, and applying is free.
   - Every student who finishes gets a certificate with a design for their track; top performers also get goodies, a stipend and a printed certificate.
