@@ -6,6 +6,7 @@ import { completeProjects, type Project } from "@/content/projects";
 import { services, servicesPage } from "@/content/services";
 import { site } from "@/content/site";
 import { stack } from "@/content/stack";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { stackParts } from "@/lib/stack-icons";
 
@@ -150,8 +151,20 @@ function page(type: string, path: string, name: string, extra: Node = {}): Node 
 
 const withoutEmpty = (nodes: (Node | undefined)[]) => nodes.filter((node): node is Node => !!node);
 
+/** Home shows Sameer's portrait beside the heading, so it's the page's main image too. */
 export function homeJsonLd(): JsonLdGraph {
-  return graph(...withoutEmpty([websiteNode(), personNode(), bytehubNode()]));
+  return graph(
+    ...withoutEmpty([
+      page("WebPage", "/", SITE_TITLE, {
+        description: SITE_DESCRIPTION,
+        about: ref(ids.person()),
+        primaryImageOfPage: ref(ids.portrait()),
+      }),
+      websiteNode(),
+      personNode(),
+      bytehubNode(),
+    ]),
+  );
 }
 
 export function aboutJsonLd(): JsonLdGraph {

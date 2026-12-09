@@ -7,17 +7,19 @@ export const about = {
   description:
     "Sameer Akhtar is the founder and CEO of ByteHUB and a full-stack developer from Indore, India, studying for a BCA at SAGE University.",
   /**
-   * Shown once this file exists in public/; until then the page shows a "Photo" slot.
-   * The slot is 4:5 and crops anything taller; `focus: "top"` keeps the top (the head) in
-   * frame. Rebuild after changing the file, and update `width` and `height` to match it: the
-   * structured data and the share image (src/lib/og-image.tsx) use them.
+   * The main photo: About's intro, Home's hero and the default share card. Shown once this file
+   * exists in public/; until then the page shows a "Photo" slot. The slot is 4:5 and crops
+   * anything taller; `focus: "top"` keeps the top (the head) in frame. This file is already
+   * 4:5: a 1000 × 1250 crop around Sameer from the 1500 × 2000 cliff photo he sent. Rebuild
+   * after changing the file, and update `width` and `height` to match it: the structured data
+   * and the share image (src/lib/og-image.tsx) use them.
    */
   portrait: {
-    src: "/sameer-akhtar.jpg",
-    alt: "Sameer Akhtar in a dark blazer and white shirt, smiling against a blue sky",
-    focus: "top" as "center" | "top",
-    width: 784,
-    height: 980,
+    src: "/images/about/sameer-akhtar-portrait-hills.jpg",
+    alt: "Sameer Akhtar in glasses and a black leather jacket, sitting on a cliff edge above layered hills under a pale orange sky",
+    focus: "center" as "center" | "top",
+    width: 1000,
+    height: 1250,
   },
   /**
    * More photos of Sameer, under Outside code. They also go in the sitemap and the structured
@@ -28,12 +30,6 @@ export const about = {
     {
       src: "/images/about/sameer-akhtar-profile.jpg",
       alt: "Sameer Akhtar in glasses and a black leather jacket, seen in profile against a hazy, sunlit sky",
-      width: 1500,
-      height: 2000,
-    },
-    {
-      src: "/images/about/sameer-akhtar-hills.jpg",
-      alt: "Sameer Akhtar in a black leather jacket, sitting on a cliff edge above layered hills under a pale orange sky",
       width: 1500,
       height: 2000,
     },

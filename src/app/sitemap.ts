@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...navigation.map(({ href }) => ({
       url: `${site}${href}`,
+      ...(href === "/" ? imagesOn(about.portrait.src) : {}),
       ...(href === "/about" ? imagesOn(about.portrait.src, ...about.photos.map(({ src }) => src)) : {}),
     })),
     ...completeProjects.map(({ slug, cover }) => ({
