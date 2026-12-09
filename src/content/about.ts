@@ -9,13 +9,35 @@ export const about = {
   /**
    * Shown once this file exists in public/; until then the page shows a "Photo" slot.
    * The slot is 4:5 and crops anything taller; `focus: "top"` keeps the top (the head) in
-   * frame. Rebuild after changing the file.
+   * frame. Rebuild after changing the file, and update `width` and `height` to match it: the
+   * structured data and the share image (src/lib/og-image.tsx) use them.
    */
   portrait: {
     src: "/sameer-akhtar.jpg",
     alt: "Sameer Akhtar in a dark blazer and white shirt, smiling against a blue sky",
     focus: "top" as "center" | "top",
+    width: 784,
+    height: 980,
   },
+  /**
+   * More photos of Sameer, under Outside code. They also go in the sitemap and the structured
+   * data, so searches for his name can find them. Keep `width` and `height` in step with the
+   * files; the boxes crop to 4:5 from the middle.
+   */
+  photos: [
+    {
+      src: "/images/about/sameer-akhtar-profile.jpg",
+      alt: "Sameer Akhtar in glasses and a black leather jacket, seen in profile against a hazy, sunlit sky",
+      width: 1500,
+      height: 2000,
+    },
+    {
+      src: "/images/about/sameer-akhtar-hills.jpg",
+      alt: "Sameer Akhtar in a black leather jacket, sitting on a cliff edge above layered hills under a pale orange sky",
+      width: 1500,
+      height: 2000,
+    },
+  ],
 };
 
 /**

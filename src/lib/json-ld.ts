@@ -24,6 +24,7 @@ const graph = (...nodes: Node[]): JsonLdGraph => ({ "@context": "https://schema.
 const base = () => getSiteUrl();
 const ids = {
   person: () => `${base()}/#person`,
+  portrait: () => `${base()}/#portrait`,
   website: () => `${base()}/#website`,
   bytehub: () => `${base()}/work/bytehub#organization`,
   blog: () => `${base()}/blog#blog`,
@@ -39,6 +40,38 @@ function skills(): string[] {
   return [...new Set(names)];
 }
 
+/**
+ * Sameer's photo, with its size and an @id, so search engines can match the face on the About
+ * page to the Person (Person.image) and to the page (ProfilePage.primaryImageOfPage). His other
+ * photos (About › Outside code) follow it in Person.image.
+ */
+function portraitNode(): Node {
+  const { src, alt, width, height } = about.portrait;
+  return {
+    "@type": "ImageObject",
+    "@id": ids.portrait(),
+    url: `${base()}${src}`,
+    contentUrl: `${base()}${src}`,
+    width,
+    height,
+    caption: alt,
+    name: site.name,
+  };
+}
+
+function photoNodes(): Node[] {
+  return about.photos.map(({ src, alt, width, height }, index) => ({
+    "@type": "ImageObject",
+    "@id": `${base()}/about#photo-${index + 1}`,
+    url: `${base()}${src}`,
+    contentUrl: `${base()}${src}`,
+    width,
+    height,
+    caption: alt,
+    name: site.name,
+  }));
+}
+
 function personNode(): Node {
   const certificate = recognition.find(({ title }) => /certificate/i.test(title));
   const foundedByteHub = completeProjects.some(({ slug }) => slug === "bytehub");
@@ -47,11 +80,7 @@ function personNode(): Node {
     "@id": ids.person(),
     name: site.name,
     url: base(),
-    image: {
-      "@type": "ImageObject",
-      url: `${base()}${about.portrait.src}`,
-      caption: about.portrait.alt,
-    },
+    image: [portraitNode(), ...photoNodes()],
     jobTitle: [site.headline, site.role],
     ...(foundedByteHub && { worksFor: ref(ids.bytehub()) }),
     description: about.description,
@@ -127,7 +156,10 @@ export function homeJsonLd(): JsonLdGraph {
 
 export function aboutJsonLd(): JsonLdGraph {
   return graph(
-    page("ProfilePage", "/about", `About ${site.name}`, { mainEntity: ref(ids.person()) }),
+    page("ProfilePage", "/about", `About ${site.name}`, {
+      mainEntity: ref(ids.person()),
+      primaryImageOfPage: ref(ids.portrait()),
+    }),
     {
       "@type": "FAQPage",
       "@id": `${base()}/about#questions`,

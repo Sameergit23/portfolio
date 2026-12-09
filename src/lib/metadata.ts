@@ -11,6 +11,16 @@ export const SITE_TITLE = `${site.name} — ${site.headline}, ${site.location.ci
 /** Home's search description: who Sameer is, in one sentence. */
 export const SITE_DESCRIPTION = `${site.name} is the founder and CEO of ByteHUB and a ${site.role.toLowerCase()} from ${site.location.long}.`;
 
+/** The alt text of the default share image (src/app/opengraph-image.tsx), which shows Sameer's photo. */
+export const DEFAULT_SHARE_ALT = `${site.name} — ${site.role}, ${site.location.city}, beside his photo`;
+
+/**
+ * The default share image for pages without their own. A page's openGraph replaces the root
+ * layout's, which drops the image from src/app/opengraph-image.tsx, so pages name it here.
+ * Case studies and posts have their own opengraph-image files, which win over this.
+ */
+const DEFAULT_SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: DEFAULT_SHARE_ALT };
+
 /** Lets feed readers find /rss.xml from any page. */
 export const FEED_LINK = { "application/rss+xml": [{ url: "/rss.xml", title: feed.title }] };
 
@@ -28,7 +38,8 @@ type PageMetadata = {
  * Metadata for one page: title, description, canonical URL, Open Graph and Twitter fields.
  * Next.js merges metadata shallowly, so a page that sets openGraph or alternates replaces the
  * layout's; building every page's from here keeps the shared parts (site name, card type,
- * feed link) on all of them. Share images come from the opengraph-image files.
+ * feed link) on all of them. Share images come from the opengraph-image files; pages without
+ * their own name the default one (DEFAULT_SHARE_IMAGE).
  */
 export function pageMetadata({ title, description, path, article }: PageMetadata): Metadata {
   const fullTitle = title ? `${title} — ${site.name}` : SITE_TITLE;
@@ -42,8 +53,13 @@ export function pageMetadata({ title, description, path, article }: PageMetadata
       url: path,
       title: fullTitle,
       description,
-      ...(article ? { type: "article", ...article } : { type: "website" }),
+      ...(article ? { type: "article", ...article } : { type: "website", images: [DEFAULT_SHARE_IMAGE] }),
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      ...(!article && { images: [DEFAULT_SHARE_IMAGE] }),
+    },
   };
 }
