@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { caseStudyComponents } from "@/components/case-study/body-components";
 import { NextProject } from "@/components/case-study/next-project";
 import { ProjectMeta } from "@/components/case-study/project-meta";
-import { PlaceholderPage } from "@/components/placeholder-page";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { ProjectImage } from "@/components/ui/project-image";
@@ -17,11 +15,9 @@ import {
   isComplete,
   projects,
 } from "@/content/projects";
-import { getSection, site } from "@/content/site";
+import { site } from "@/content/site";
 import { caseStudyJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-
-const section = getSection("/work");
 
 type Params = PageProps<"/work/[slug]">["params"];
 
@@ -34,10 +30,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  // The share image comes from ./opengraph-image.tsx.
+  // The share image comes from ./opengraph-image.tsx. The description stays within Google's
+  // ~155-character snippet for every oneLine so far (the longest, NexusAI's, gives 152).
   const metadata = pageMetadata({
     title: `${project.title} case study`,
-    description: `${project.oneLine}: a case study by ${site.name} on the problem, the approach, the architecture, the hard parts and the result.`,
+    description: `${project.oneLine}: a case study by ${site.name} on the problem, the build and the hard parts.`,
     path: `/work/${slug}`,
     article: { tags: project.tags },
   });
@@ -45,17 +42,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return isComplete(project) ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
-export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
-  return (
-    // Reading params suspends; the boundary keeps navigations instant under Cache Components.
-    // Every case study is prerendered, so the fallback only shows on the way to a 404.
-    <Suspense fallback={<PlaceholderPage number={section.number} />}>
-      <CaseStudy params={params} />
-    </Suspense>
-  );
-}
-
-async function CaseStudy({ params }: { params: Params }) {
+// Params are read here, with no <Suspense> around the page: generateStaticParams lists every
+// case study, so the whole article is built into the HTML in reading order. A boundary around
+// this much content made React send its fallback first and the article last, in a hidden block
+// a script moves into place, so crawlers that don't run JavaScript saw an empty page.
+export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   const Content = getProjectContent(slug);

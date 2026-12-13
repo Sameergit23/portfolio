@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { PostCta } from "@/components/blog/post-cta";
 import { postComponents } from "@/components/blog/post-components";
 import { PostMeta } from "@/components/blog/post-meta";
 import { PostNav } from "@/components/blog/post-nav";
-import { PlaceholderPage } from "@/components/placeholder-page";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { RevealText } from "@/components/ui/reveal-text";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getAdjacentPosts, getPost, getPostContent, postStaticParams } from "@/content/posts";
-import { getSection } from "@/content/site";
 import { postJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-
-const section = getSection("/blog");
 
 type Params = PageProps<"/blog/[slug]">["params"];
 
@@ -36,17 +31,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   });
 }
 
-export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
-  return (
-    // Reading params suspends; the boundary keeps navigations instant under Cache Components.
-    // Every post is prerendered, so the fallback only shows on the way to a 404.
-    <Suspense fallback={<PlaceholderPage number={section.number} />}>
-      <PostArticle params={params} />
-    </Suspense>
-  );
-}
-
-async function PostArticle({ params }: { params: Params }) {
+// Params are read here, with no <Suspense> around the page: postStaticParams lists every post,
+// so the whole post is built into the HTML in reading order. A boundary around this much
+// content made React send its fallback first and the post last, in a hidden block a script
+// moves into place, so crawlers that don't run JavaScript saw an empty page.
+export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = getPost(slug);
   const Content = getPostContent(slug);

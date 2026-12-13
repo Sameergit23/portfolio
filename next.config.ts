@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
       destination: "/images/about/sameer-akhtar-portrait-hills.jpg",
       permanent: true,
     })),
+  // Basic security headers on every response: browsers trust each file's stated type, other
+  // sites get only the origin as referrer, and only this site may show its pages in a frame.
+  headers: () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      ],
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {
