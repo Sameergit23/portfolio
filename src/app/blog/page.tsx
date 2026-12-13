@@ -12,7 +12,7 @@ import { blogJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: notesIndex.title,
+  searchTitle: notesIndex.searchTitle,
   description: notesIndex.intro,
   path: "/blog",
 });

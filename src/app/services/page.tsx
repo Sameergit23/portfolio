@@ -7,14 +7,13 @@ import { Proof } from "@/components/services/proof";
 import { ServicesIntro } from "@/components/services/services-intro";
 import { WhatIDo } from "@/components/services/what-i-do";
 import { servicesPage } from "@/content/services";
-import { getSection } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import { servicesJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { sectionNumbers } from "@/lib/section-numbers";
 
 export const metadata: Metadata = pageMetadata({
-  title: getSection("/services").label,
+  searchTitle: servicesPage.searchTitle,
   description: servicesPage.intro,
   path: "/services",
 });

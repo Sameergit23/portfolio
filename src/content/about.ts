@@ -4,6 +4,8 @@
  * ./about/intro.mdx and ./about/outside-code.mdx.
  */
 export const about = {
+  /** The page's title in search results and on share cards: his name, then what the page offers. */
+  searchTitle: "About Sameer Akhtar — Full-stack developer, Indore",
   description:
     "Sameer Akhtar is the founder and CEO of ByteHUB and a full-stack developer from Indore, India, studying for a BCA at SAGE University.",
   /**

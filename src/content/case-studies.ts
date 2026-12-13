@@ -1,6 +1,8 @@
 /** Copy for the /work index. */
 export const workIndex = {
   label: "Projects",
+  /** The page's title in search results and on share cards: his name, then what the page offers. */
+  searchTitle: "Projects & case studies — Sameer Akhtar",
   intro:
     "Each project opens a case study: the problem, how I built it, what was hard, and what I would change.",
 };

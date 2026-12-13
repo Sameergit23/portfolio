@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 const section = getSection("/work");
 
 export const metadata: Metadata = pageMetadata({
-  title: section.label,
+  searchTitle: workIndex.searchTitle,
   description: workIndex.intro,
   path: "/work",
 });

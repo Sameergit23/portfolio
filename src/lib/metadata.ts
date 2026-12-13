@@ -27,6 +27,8 @@ export const FEED_LINK = { "application/rss+xml": [{ url: "/rss.xml", title: fee
 type PageMetadata = {
   /** The page's own title; the root layout's template adds " — Sameer Akhtar". Omit on Home. */
   title?: string;
+  /** The whole title, used as is in place of `title` and the template, e.g. "About Sameer Akhtar — …". */
+  searchTitle?: string;
   description: string;
   /** The canonical path, e.g. "/work/saim-aus". metadataBase makes it absolute. */
   path: string;
@@ -41,10 +43,11 @@ type PageMetadata = {
  * feed link) on all of them. Share images come from the opengraph-image files; pages without
  * their own name the default one (DEFAULT_SHARE_IMAGE).
  */
-export function pageMetadata({ title, description, path, article }: PageMetadata): Metadata {
-  const fullTitle = title ? `${title} — ${site.name}` : SITE_TITLE;
+export function pageMetadata({ title, searchTitle, description, path, article }: PageMetadata): Metadata {
+  const fullTitle = searchTitle ?? (title ? `${title} — ${site.name}` : SITE_TITLE);
+  const pageTitle = searchTitle !== undefined ? { absolute: searchTitle } : title;
   return {
-    ...(title !== undefined && { title }),
+    ...(pageTitle !== undefined && { title: pageTitle }),
     description,
     alternates: { canonical: path, types: FEED_LINK },
     openGraph: {

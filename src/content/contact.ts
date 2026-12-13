@@ -1,6 +1,8 @@
 /** /contact page copy. Facts come from DESIGN.md and the brief; anything unknown is a [FILL]. */
 export const contactPage = {
   heading: "Let’s talk",
+  /** The page's title in search results and on share cards: his name, then what the page offers. */
+  searchTitle: "Contact Sameer Akhtar — Fresher roles & freelance projects",
   description: "Get in touch with Sameer Akhtar about a fresher role or a freelance project.",
   hiring: {
     label: "For recruiters",

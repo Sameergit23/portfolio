@@ -6,12 +6,11 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { contactPage } from "@/content/contact";
-import { getSection } from "@/content/site";
 import { contactJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: getSection("/contact").label,
+  searchTitle: contactPage.searchTitle,
   description: contactPage.description,
   path: "/contact",
 });

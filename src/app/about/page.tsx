@@ -8,14 +8,14 @@ import { Activity } from "@/components/sections/activity";
 import { CoreStack } from "@/components/sections/core-stack";
 import { JsonLd } from "@/components/seo/json-ld";
 import { about } from "@/content/about";
-import { getSection, site } from "@/content/site";
+import { site } from "@/content/site";
 import { getContributionCalendar } from "@/lib/github";
 import { aboutJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { sectionNumbers } from "@/lib/section-numbers";
 
 export const metadata: Metadata = pageMetadata({
-  title: getSection("/about").label,
+  searchTitle: about.searchTitle,
   description: about.description,
   path: "/about",
 });

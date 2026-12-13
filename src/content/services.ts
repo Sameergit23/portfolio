@@ -58,6 +58,8 @@ export const services: Service[] = [
 
 /** /services page copy. */
 export const servicesPage = {
+  /** The page's title in search results and on share cards: his name, then what the page offers. */
+  searchTitle: "Web & mobile app development — Sameer Akhtar, Indore",
   intro:
     "I build web apps, mobile apps and the backend that runs them — for startups, small businesses and founders.",
   /** Section titles in page order. The page numbers them, skipping Proof while it's hidden. */
