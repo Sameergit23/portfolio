@@ -20,11 +20,11 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactJsonLd(contactPage.description)} />
       <ContactHero />
-      {/* Recruiters on the left and the client form on the right from 1024px; stacked below. */}
+      {/* The client form on the left and recruiters on the right from 1024px; stacked below. */}
       <Container className="pb-section">
         <Grid className="items-start gap-y-section">
-          <HiringBlock className="col-span-4 md:col-span-6 lg:col-span-4" />
-          <ProjectBlock className="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6" />
+          <ProjectBlock className="col-span-4 md:col-span-8 lg:col-span-7" />
+          <HiringBlock className="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-9" />
         </Grid>
       </Container>
     </>

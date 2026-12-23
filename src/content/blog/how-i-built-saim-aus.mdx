@@ -1,11 +1,18 @@
 ---
-title: "How I built Saim-AUS"
-description: "How I built Saim-AUS, an open-source authentication service, between 22 and 24 September 2026: the security rules, the architecture and the bugs only real HTTP revealed."
+title: "How I built Saim-AUS, an open-source auth service in Node.js"
+description: "How I built Saim-AUS, an open-source authentication service in Node.js: the security rules, the architecture and the bugs only real HTTP revealed."
 # YYYY-MM-DD. Set it to the day you publish: posts are listed newest first.
 date: "2026-12-02"
+updated: "2026-12-23"
+category: "Backend Development"
 tags:
   - "Open source"
   - "Auth"
+  - "Node.js"
+project: "saim-aus"
+services:
+  - "authentication"
+  - "backend-apis"
 # Drafts show in `npm run dev` only. Set to false to publish.
 draft: false
 ---
@@ -27,7 +34,17 @@ I started with documents, not code: a requirements spec, a threat model and eigh
 
 The service has three layers. Fastify routes and guards handle HTTP. A core layer handles sign-in, tokens, roles and two-factor codes. A storage layer talks to PostgreSQL, or to an in-memory store for development and tests. The core doesn’t import Fastify or the database, so I can test it on its own.
 
-A sign-in moves through it like this:
+<Flow
+  label="How a sign-in moves through Saim-AUS"
+  steps={[
+    { title: "Password", text: "Checked against its Argon2id hash." },
+    { title: "Code", text: "Asked for when two-factor is on." },
+    { title: "Tokens", text: "A 15-minute access token and a refresh token." },
+    { title: "Guards", text: "Check permissions on every protected route." },
+  ]}
+/>
+
+In more detail:
 
 1. The password is checked against an Argon2id hash with a unique salt per user.
 2. If two-factor is on, the authenticator code is checked with otpauth.
@@ -81,11 +98,11 @@ app.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body,
 
 The lesson: run the real server early. In-memory tests skip the HTTP layer, and that’s where these bugs lived.
 
-**Coverage I could trust.** For auth, “it passes some tests” isn’t enough. I added a coverage gate that fails the build below 90%, then wrote tests for every flow. Token expiry runs on a fake clock, so time-based logic is predictable. The suite has 138 tests at about 98% coverage. A dependency scan also fails the build on known vulnerabilities, and that’s how I caught holes in Fastify v4 and moved to v5.
+**Coverage I could trust.** For auth, “it passes some tests” isn’t enough. I added a coverage gate that fails the build below 90%, then wrote tests for every flow. Token expiry runs on a fake clock, so time-based logic is predictable. Version 1.0.0 has 135 tests at about 98% coverage. A dependency scan also fails the build on known vulnerabilities, and that’s how I caught holes in Fastify v4 and moved to v5.
 
 **Two deploys that failed on Render.** Render builds in production mode, which skipped development dependencies, including tsx, the tool that runs the app. Then it misread my quoted start command as one program: `npm run migrate && npm start: not found`. I installed dev dependencies in the Docker build and moved the start command into a named script, `start:prod`.
 
-## What's next
+## What’s next
 
 If I started again, I’d make two changes. I’d run the dependency scan from the very first commit, not only from the hardening phase. And I’d let CI create release tags from main, because my first v1.0.0 tag landed on an old commit from a stale copy of the project.
 

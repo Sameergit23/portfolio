@@ -6,7 +6,20 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { TextLink } from "@/components/ui/text-link";
 import { caseStudySections, getCaseStudySection } from "@/content/case-studies";
 import { Figure } from "./figure";
-import { Callout, Cards, Challenge, Checklist, Gap, Merge, Stats, Steps } from "./visuals";
+import { Flow } from "./flow";
+import { MessageDemo } from "./message-demo";
+import { PhoneDemo } from "./phone-demo";
+import {
+  Callout,
+  Cards,
+  Challenge,
+  Checklist,
+  Exchange,
+  Gap,
+  Merge,
+  Stats,
+  Steps,
+} from "./visuals";
 
 // The MDX body renders straight into a 12-column grid. Prose takes the reading column
 // (src/components/mdx/prose.ts), aligned with the section titles; section headers and
@@ -56,9 +69,9 @@ function Link({ href = "", children }: ComponentPropsWithoutRef<"a">) {
 }
 
 /**
- * Components for case study MDX: Markdown elements, <Figure>, and the visual blocks <Gap>,
- * <Cards>, <Steps>, <Merge>, <Callout>, <Challenge>, <Stats> and <Checklist> (./visuals.tsx).
- * Code is shared with posts.
+ * Components for case study MDX: Markdown elements, <Figure>, the visual blocks <Gap>, <Cards>,
+ * <Steps>, <Merge>, <Callout>, <Challenge>, <Exchange>, <Stats> and <Checklist> (./visuals.tsx),
+ * and the moving ones: <Flow>, <MessageDemo> and <PhoneDemo>. Code is shared with posts.
  */
 export const caseStudyComponents: MDXComponents = {
   h2: SectionHeading,
@@ -79,4 +92,8 @@ export const caseStudyComponents: MDXComponents = {
   Challenge,
   Stats,
   Checklist,
+  Exchange,
+  Flow,
+  MessageDemo,
+  PhoneDemo,
 };

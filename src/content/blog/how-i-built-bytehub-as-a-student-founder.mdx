@@ -1,0 +1,68 @@
+---
+title: "How I built ByteHUB as a student founder"
+description: "I couldn’t find the internship my degree needs, so I built a training and internship platform. What I built first, what broke, and what I’d change."
+date: "2026-12-29"
+category: "Founder Journey"
+tags:
+  - "ByteHUB"
+  - "Startup"
+project: "bytehub"
+services:
+  - "web-apps"
+  - "payments"
+# Draft: Sameer checks every fact, then sets the date and draft: false.
+draft: true
+---
+
+{/*
+  Sources: the ByteHUB case study, ByteHUB's own "Our story" page and its commit history,
+  9 November to 18 December 2026.
+  To confirm before publishing: that ByteHUB is back online, and the January cohort date.
+*/}
+
+In my college, a three-month internship is a core subject. Without one, you fail the main exam. I was one of the students who struggled to find one.
+
+Internships ask for experience, and the usual way to get experience is an internship. That loop is the reason ByteHUB exists.
+
+## One path instead of four tools
+
+A student looking for a first job uses a course site, a job board, a form and a payment link. None of them knows about the others. I wanted one path:
+
+<Steps
+  steps={[
+    { title: "Train", text: "A live, mentor-led cohort that ends with a real project." },
+    { title: "Intern", text: "Students who finish get first access to internships." },
+    { title: "Launch", text: "A certificate that anyone can check online." },
+  ]}
+/>
+
+## The first version
+
+The first commit is from 9 November 2026. In the days that followed, the platform got its core: accounts, internship applications with résumé upload, payments in rupees, and dashboards for students and for our team.
+
+I worked with Claude and other AI tools throughout. They made me faster at research and at writing code. They didn’t decide what a student needs, and they didn’t test a payment on a real phone. That part was on me.
+
+Two early decisions shaped the rest:
+
+- **Only our team posts internships.** Companies send a role through a form, so they don’t need an account, and every listing comes from us.
+- **Free hosting.** The website and API ran on Render’s free plan, with the database and résumés on Supabase’s.
+
+## What broke
+
+**Payments failed on phones.** They worked on my laptop and failed where most students are. The fix took two changes, and the [ByteHUB case study](/work/bytehub) explains both.
+
+**The database fell behind the code.** On 14 November I shipped an admin update before its database migration, and sign-in broke. I rolled it back, ran the migration and shipped it again the same day. Since then the migration always goes first.
+
+**Free hosting has a price.** Render’s free plan puts a server to sleep when nobody uses it, so the first visitor of the day waits. On 18 December the free services were suspended altogether, and I started moving ByteHUB to a server I control.
+
+## Being honest on the page
+
+In mid-November I removed everything the site couldn’t back up yet. Fees and seats stay hidden until enrolment opens. A track without a programme says “Coming soon”.
+
+It makes a young platform look smaller. It also means a student can believe the rest of the page.
+
+## What I’d do differently
+
+I’d pay for an always-on server from day one. I’d test payments on a phone before a laptop. And I’d write the database migration before the code that needs it, every time.
+
+The first cohort is planned for January 2027, starting with full-stack development. The [ByteHUB case study](/work/bytehub) has the recordings and the architecture.

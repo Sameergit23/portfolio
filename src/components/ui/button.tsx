@@ -33,18 +33,19 @@ type ButtonAsButton = ButtonOwnProps &
 
 export type ButtonProps = ButtonAsLink | ButtonAsButton;
 
+// Hover: a block of colour crosses the button (the wipe utilities in globals.css).
 const variantClasses: Record<ButtonTone, Record<ButtonVariant, string>> = {
   default: {
     // Paper text is white in light mode and near-black in dark mode, as DESIGN.md specifies.
-    primary: "bg-accent text-paper hover:bg-ink",
-    secondary: "border border-ink text-ink hover:bg-ink hover:text-paper",
+    primary: "bg-accent text-paper wipe-ink",
+    secondary: "border border-ink text-ink wipe-ink hover:text-paper",
   },
   // On an ink block an ink hover would disappear, so hover inverts to paper instead. In dark
   // mode the footer is surface (#171717), where paper text would vanish: back to the defaults.
   inverse: {
-    primary: "bg-accent text-paper hover:bg-paper hover:text-ink dark:hover:bg-ink dark:hover:text-paper",
+    primary: "bg-accent text-paper wipe-paper hover:text-ink dark:wipe-ink dark:hover:text-paper",
     secondary:
-      "border border-paper text-paper hover:bg-paper hover:text-ink dark:border-ink dark:text-ink dark:hover:bg-ink dark:hover:text-paper",
+      "border border-paper text-paper wipe-paper hover:text-ink dark:border-ink dark:text-ink dark:wipe-ink dark:hover:text-paper",
   },
 };
 
@@ -62,7 +63,7 @@ export function Button({
 }: ButtonProps) {
   const icon = arrow ?? (variant === "primary" ? "right" : false);
   const classes = cn(
-    "inline-flex h-14 items-center justify-center gap-2 px-7 font-sans text-[15px] leading-none font-semibold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-70",
+    "wipe relative inline-flex h-14 items-center justify-center gap-2 px-7 font-sans text-[15px] leading-none font-semibold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-70",
     variantClasses[tone][variant],
     className,
   );

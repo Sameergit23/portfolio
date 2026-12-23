@@ -12,7 +12,7 @@ export function Questions({ number }: { number: string }) {
   const { title } = aboutSections.questions;
 
   return (
-    <section>
+    <section id="questions" className="scroll-mt-4">
       <Container className="pb-section">
         <SectionHeader number={number} title={title} count={questions.length} />
         <RiseInView className="mt-12">

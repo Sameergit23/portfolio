@@ -24,8 +24,10 @@ export const site = {
   githubUsername,
   name: "Sameer Akhtar",
   role: "Full-stack developer",
-  /** How search results introduce Sameer: the Home title, search description and job title data. */
+  /** His first job title, in the hero, the structured data and share cards. */
   headline: "Founder & CEO of ByteHUB",
+  /** Who he is in three labels: the line above Home's heading. */
+  identity: ["Founder & CEO of ByteHUB", "Full-stack developer", "Product builder"],
   /** The live address: canonical URLs, share images, the sitemap and the feed. */
   url: "https://sameerakhtar.com",
   location: {
@@ -39,7 +41,6 @@ export const site = {
   availability: "Open to fresher roles & freelance",
   /** BCA at SAGE University, finishing January 2027 (DESIGN.md). */
   university: "SAGE University",
-  /** Placeholder address from DESIGN.md: replace before launch. */
   email: "hello@sameerakhtar.com",
   resume,
   social: [
@@ -55,23 +56,23 @@ export type NavItem = {
   href: string;
 };
 
-/** Main navigation in menu order; the numbers double as each section's index. */
+/** Main navigation: links in the top bar from 1024px, giant numbered links in the menu below that. */
 export const navigation: readonly NavItem[] = [
   { number: "01", label: "Home", href: "/" },
   { number: "02", label: "Work", href: "/work" },
   { number: "03", label: "About", href: "/about" },
   { number: "04", label: "Services", href: "/services" },
-  { number: "05", label: "Contact", href: "/contact" },
-  { number: "06", label: "Blog", href: "/blog" },
+  { number: "05", label: "Blog", href: "/blog" },
+  { number: "06", label: "Contact", href: "/contact" },
 ];
 
 /**
- * Pages whose own red button already starts a project: /services ends with <ProjectCta />
+ * Pages whose own red button already starts a project: Home and /services end with <ProjectCta />
  * just above the footer, and /contact is the project form (the footer's button would link
  * back to it). The footer leaves out its red "Start a project" on these, so only one primary
  * button shows per screen.
  */
-export const pagesWithOwnCta: readonly string[] = ["/services", "/contact"];
+export const pagesWithOwnCta: readonly string[] = ["/", "/services", "/contact"];
 
 /** The navigation entry for a section, e.g. getSection("/work") → 02 Work. */
 export function getSection(href: string): NavItem {

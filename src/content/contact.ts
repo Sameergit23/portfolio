@@ -12,17 +12,34 @@ export const contactPage = {
   },
   project: {
     label: "For clients",
-    heading: "Have a project?",
+    heading: "Start a project",
+    optional: "Optional, but it helps me answer properly",
+    budgetHint: "Only to understand the scale. It isn’t a price.",
+    privacy:
+      "I use your details only to reply to you. They’re emailed to me and not stored on this website.",
   },
   /** Replaces the form once a message is sent. */
   success: {
     heading: "Message sent",
-    text: "Thanks — I’ll reply within 24 hours.",
+    text: "Thanks. I’ll read it and reply within 24 hours.",
   },
 };
 
+export { projectTypes } from "./services";
+
 /**
- * The form's project types (required). The server only accepts these values. The form has no
- * budget field on purpose: price is discussed after the call (/services › Pricing note).
+ * Budget ranges, to sort enquiries: they aren't prices, and the field is optional. Edit the list
+ * freely; the server only accepts the values written here.
  */
-export const projectTypes = ["Web app", "Mobile app", "Backend & payments", "Other"] as const;
+export const budgets = [
+  "Under ₹10,000",
+  "₹10,000–₹25,000",
+  "₹25,000–₹50,000",
+  "₹50,000–₹1,00,000",
+  "₹1,00,000+",
+  "Let’s discuss",
+] as const;
+
+export const timelines = ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"] as const;
+
+export const sources = ["Google search", "LinkedIn", "GitHub", "Instagram", "Someone told me", "Other"] as const;

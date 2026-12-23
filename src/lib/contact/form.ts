@@ -1,7 +1,17 @@
-// Shapes shared by the contact form (client) and its Server Action. No server code here.
+// Shapes shared by the enquiry form (client) and its Server Action. No server code here.
 
-/** The form's inputs, by name. */
-export const contactFields = ["name", "email", "projectType", "message"] as const;
+/** The form's inputs, by name. The first three are required. */
+export const contactFields = [
+  "name",
+  "email",
+  "message",
+  "company",
+  "projectType",
+  "currentSite",
+  "budget",
+  "timeline",
+  "source",
+] as const;
 
 export type ContactField = (typeof contactFields)[number];
 export type ContactValues = Record<ContactField, string>;
@@ -20,12 +30,12 @@ export type ContactFormState =
 
 export const initialContactState: ContactFormState = { status: "idle" };
 
-export const emptyContactValues: ContactValues = {
-  name: "",
-  email: "",
-  projectType: "",
-  message: "",
-};
+export const emptyContactValues = Object.fromEntries(
+  contactFields.map((field) => [field, ""]),
+) as ContactValues;
 
-/** The hidden honeypot input. People never see it; bots that fill in every field do. */
+/**
+ * The hidden honeypot input. People never see it; bots that fill in every field do. The real
+ * "Existing website" field is called currentSite, so this name stays a good bait.
+ */
 export const HONEYPOT_FIELD = "website";

@@ -7,6 +7,9 @@ export const workIndex = {
     "Each project opens a case study: the problem, how I built it, what was hard, and what I would change.",
 };
 
+/** The line that closes every case study. */
+export const caseStudyCta = "Have a similar project in mind? Let’s discuss how we can build it.";
+
 /**
  * The sections every case study has, in order. In the MDX files each one starts with a
  * "## <title>" heading; the page numbers it from this list.

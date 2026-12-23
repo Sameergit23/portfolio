@@ -10,6 +10,7 @@ import {
   type RefObject,
   type SyntheticEvent,
 } from "react";
+import { SquareLoader } from "@/components/ui/square-loader";
 import { chatCopy } from "@/content/chat";
 import { site } from "@/content/site";
 import { HISTORY_LENGTH, MAX_QUESTION_LENGTH } from "@/lib/chat/limits";
@@ -203,10 +204,12 @@ export function ChatPanel({ open, onClose, launcherRef }: ChatPanelProps) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-11 items-center gap-2 border border-ink px-4 type-label transition-colors hover:bg-ink hover:text-paper"
+            className="wipe relative inline-flex h-11 items-center gap-2 border border-ink px-4 type-label transition-colors hover:text-paper"
           >
             Close<span className="sr-only"> chat</span>
-            <span aria-hidden="true">×</span>
+            <span aria-hidden="true" className="turn-on-hover">
+              ×
+            </span>
           </button>
         </header>
 
@@ -220,7 +223,7 @@ export function ChatPanel({ open, onClose, launcherRef }: ChatPanelProps) {
                     <button
                       type="button"
                       onClick={() => askSuggestion(question)}
-                      className="flex min-h-11 w-full items-center border border-ink px-4 py-2 text-left transition-colors hover:bg-ink hover:text-paper"
+                      className="wipe relative flex min-h-11 w-full items-center border border-ink px-4 py-2 text-left transition-colors hover:text-paper"
                     >
                       {question}
                     </button>
@@ -241,7 +244,10 @@ export function ChatPanel({ open, onClose, launcherRef }: ChatPanelProps) {
                 ) : (
                   <li key={message.id} className="break-words whitespace-pre-wrap">
                     {message.status === "waiting" ? (
-                      <span className="type-label text-muted">{chatCopy.thinking}</span>
+                      <span className="flex items-center gap-3 type-label text-muted">
+                        <SquareLoader />
+                        {chatCopy.thinking}
+                      </span>
                     ) : (
                       withEmailLink(message.content)
                     )}
@@ -257,22 +263,25 @@ export function ChatPanel({ open, onClose, launcherRef }: ChatPanelProps) {
             <label htmlFor="chat-question" className="sr-only">
               {chatCopy.inputLabel}
             </label>
-            <input
-              ref={inputRef}
-              id="chat-question"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              maxLength={MAX_QUESTION_LENGTH}
-              placeholder={chatCopy.placeholder}
-              autoComplete="off"
-              enterKeyHint="send"
-              // 16px keeps phones from zooming in when the field gets focus.
-              className="h-11 min-w-0 flex-1 border border-ink bg-paper px-3 text-[16px] placeholder:text-muted"
-            />
+            {/* As on the contact form: an ink rule draws along the field while it has focus. */}
+            <div className="relative min-w-0 flex-1 draw-line [--line-weight:4px]">
+              <input
+                ref={inputRef}
+                id="chat-question"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                maxLength={MAX_QUESTION_LENGTH}
+                placeholder={chatCopy.placeholder}
+                autoComplete="off"
+                enterKeyHint="send"
+                // 16px keeps phones from zooming in when the field gets focus.
+                className="block h-11 w-full border border-ink bg-paper px-3 text-[16px] placeholder:text-muted"
+              />
+            </div>
             <button
               type="submit"
               disabled={busy || draft.trim() === ""}
-              className="h-11 shrink-0 border border-ink bg-ink px-4 type-label text-paper transition-colors enabled:hover:bg-paper enabled:hover:text-ink disabled:bg-surface disabled:text-muted"
+              className="wipe relative h-11 shrink-0 border border-ink bg-ink px-4 type-label text-paper transition-colors wipe-paper enabled:hover:text-ink disabled:bg-surface disabled:text-muted"
             >
               {chatCopy.send}
             </button>

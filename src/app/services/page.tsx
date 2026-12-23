@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { HowWeWork } from "@/components/sections/how-we-work";
 import { ProjectCta } from "@/components/sections/project-cta";
+import { Testimonials } from "@/components/sections/testimonials";
 import { JsonLd } from "@/components/seo/json-ld";
-import { HowWeWork } from "@/components/services/how-we-work";
 import { PricingNote } from "@/components/services/pricing-note";
-import { Proof } from "@/components/services/proof";
 import { ServicesIntro } from "@/components/services/services-intro";
 import { WhatIDo } from "@/components/services/what-i-do";
 import { servicesPage } from "@/content/services";
@@ -14,12 +14,12 @@ import { sectionNumbers } from "@/lib/section-numbers";
 
 export const metadata: Metadata = pageMetadata({
   searchTitle: servicesPage.searchTitle,
-  description: servicesPage.intro,
+  description: servicesPage.description,
   path: "/services",
 });
 
 export default function ServicesPage() {
-  // Proof hides itself while there are no testimonials, and the numbers after it close up.
+  // Testimonials hide themselves while there are none, and the numbers after them close up.
   const n = sectionNumbers(["whatIDo", "howWeWork", testimonials.length > 0 && "proof", "pricing"]);
 
   return (
@@ -28,7 +28,7 @@ export default function ServicesPage() {
       <ServicesIntro />
       <WhatIDo number={n.whatIDo} />
       <HowWeWork number={n.howWeWork} />
-      <Proof number={n.proof} />
+      <Testimonials number={n.proof} title={servicesPage.sections.proof} />
       <PricingNote number={n.pricing} />
       <ProjectCta heading={servicesPage.ctaHeading} />
     </>

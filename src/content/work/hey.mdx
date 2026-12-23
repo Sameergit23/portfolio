@@ -15,7 +15,25 @@ stack:
 tags:
   - "Real-time"
   - "Messaging"
-liveUrl: ""
+status: "in-progress"
+statusNote: "The server and the screens are written, but they aren’t connected yet."
+problem: "Every chat message has a state that must stay in sync for everyone."
+contribution: "I designed and wrote the server, the data model and the screens."
+result:
+  kind: "progress"
+  text: "16 data models and 9 API modules written, open on GitHub."
+goals:
+  - "Phone sign-in, with no passwords"
+  - "Live messages, receipts and status"
+  - "One-to-one and group chats"
+responsibilities:
+  - "Data model and API"
+  - "Socket.IO events"
+  - "Next.js screens"
+services:
+  - "real-time"
+  - "backend-apis"
+siteUrl: ""
 repoUrl: "https://github.com/Sameergit23/Hey"
 cover:
   src: "/images/work/hey/cover.png"
@@ -23,75 +41,36 @@ cover:
 featured: false
 ---
 
-**At a glance**
-
-- Hey is a real-time messaging app with phone sign-in, one-to-one and group chats, typing, online status and read receipts.
-- It’s built in TypeScript, with Next.js, Express, Socket.IO, PostgreSQL and Redis.
-- Chat works end to end. Calls have their screens and call-setup messages, but not the audio and video connection yet.
-
 ## The problem
 
-A chat app looks simple, but real-time messaging hides some of the hardest problems in web development.
+A chat app looks simple, but every message has a state that must stay in sync for everyone.
 
-<Cards
-  items={[
-    {
-      title: "Every message has a state",
-      text: "Sent, delivered and read must stay in sync for everyone in the chat.",
-    },
-    {
-      title: "Who’s online, right now",
-      text: "Online status and typing change every second, too often to save to the database each time.",
-    },
-    {
-      title: "Sign-in without passwords",
-      text: "Phone codes must expire and limit attempts, yet be testable without paying for SMS.",
-    },
-  ]}
+<MessageDemo
+  text="Free for a call at six?"
+  caption="An animation of how Hey is designed, not a recording."
 />
-
-<Callout text="Hey covers the whole path in one TypeScript codebase: sign-in, chats, messages, presence and calls." />
 
 ## My approach
 
-I split Hey into a Next.js front end and an Express back end, both in TypeScript, with Socket.IO for everything live. Every message moves through three states:
-
-<Steps
-  steps={[
-    {
-      title: "Sent",
-      text: "Saved with Prisma and broadcast to the chat.",
-    },
-    {
-      title: "Delivered",
-      text: "The recipient’s app confirms it, and everyone’s view updates.",
-    },
-    {
-      title: "Read",
-      text: "Opening the chat marks it read, with a receipt per member.",
-    },
-  ]}
-/>
-
-Four decisions shaped the build:
+Each kind of data goes where it fits best.
 
 <Cards
   items={[
     {
       title: "PostgreSQL for the record",
-      text: "16 Prisma data models, including users, chats, members, messages, reactions and receipts.",
+      text: "Users, chats, messages and receipts, in 16 Prisma models.",
     },
     {
       title: "Redis for what changes fast",
-      text: "Online users, typing, codes and cached sessions, each expiring after a set time.",
+      text: "Online status, typing and codes, each with an expiry time.",
     },
     {
       title: "A room per chat",
-      text: "Messages, edits, reactions and receipts reach only that chat’s members.",
+      text: "Socket.IO sends each event only to that chat’s members.",
     },
     {
-      title: "Phone codes with a test mode",
-      text: "Twilio sends real codes; in development, a mock mode logs them instead.",
+      title: "Codes with a test mode",
+      text: "Twilio sends real codes; in development, a mock logs them.",
     },
   ]}
 />
@@ -131,37 +110,38 @@ flowchart LR
   linkStyle default stroke:#000000
 */}
 
-1. You sign in with a phone code. The server checks it, then issues an access token and a refresh token.
-2. The app opens a Socket.IO connection, signed in with the access token, and joins a room for each chat.
-3. A sent message is saved and broadcast to its room, and delivered and read events update its status for everyone.
-4. Online status and typing are stored in Redis with short expiry times, so they clear themselves.
-
-The server also protects itself, with safety headers (helmet), request limits, input checks (zod) and structured logs (winston). Uploads go through Cloudinary, and Docker Compose runs it locally with PostgreSQL and Redis.
+<Flow
+  label="How a message reaches a chat"
+  steps={[
+    { title: "Sign in", text: "A phone code is swapped for an access and a refresh token." },
+    { title: "Connect", text: "Socket.IO checks the token and joins a room for each chat." },
+    { title: "Send", text: "The message is saved, then sent to the room." },
+    { title: "Confirm", text: "Delivered and read events update it for everyone." },
+  ]}
+/>
 
 ## Hard parts and how I solved them
-
-These are the problems the code solves:
 
 <Cards
   items={[
     {
       title: "Codes that can’t be guessed",
-      text: "They expire after a set time and allow five attempts, and mock mode logs them in development.",
+      text: "They expire, and allow five attempts.",
     },
     {
-      title: "Online status that clears itself",
-      text: "Online and typing states expire on their own, so a dropped connection doesn’t leave someone online forever.",
+      title: "Status that clears itself",
+      text: "Redis forgets it after a set time, so a dropped connection can’t leave someone online forever.",
     },
     {
       title: "Receipts for every member",
-      text: "Delivered and read events update the message and tell the whole chat, with one receipt per member in group chats.",
+      text: "In a group, each person gets their own delivered and read receipt.",
     },
   ]}
 />
 
 ## Result
 
-Hey is open source on GitHub, with a Docker Compose setup for the back end, PostgreSQL and Redis.
+Hey is open source on GitHub. The code so far:
 
 <Stats
   items={[
@@ -171,13 +151,11 @@ Hey is open source on GitHub, with a Docker Compose setup for the back end, Post
   ]}
 />
 
-What Hey does today:
-
 <Checklist
   items={[
-    "Phone sign-in with one-time codes, and sessions you can list and end",
+    "Phone sign-in with one-time codes, and sessions you can end",
     "One-to-one and group chats with members and admins",
-    "Messages you can edit, delete and react to",
+    "Messages to edit, delete and react to",
     "Delivered and read receipts",
     "Online status and typing indicators",
     "File uploads through Cloudinary",
@@ -186,6 +164,4 @@ What Hey does today:
 
 ## What I’d do differently
 
-I’d support several devices per person: each person is linked to one connection, so opening a second tab replaces the first. I’d also write tests from the start, because Hey has none.
-
-And I’d finish calls with a WebRTC connection, since the call setup is already in place.
+I’d write tests from the start, because Hey has none. I’d also support several devices per person: today, a second tab replaces the first.

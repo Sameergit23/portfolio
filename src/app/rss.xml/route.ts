@@ -28,7 +28,7 @@ export function GET() {
       `      <guid isPermaLink="true">${url}</guid>`,
       `      <pubDate>${toRfc822(post.date)}</pubDate>`,
       `      <description>${escapeXml(post.description)}</description>`,
-      ...post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
+      ...[post.category, ...post.tags].map((tag) => `      <category>${escapeXml(tag)}</category>`),
       "    </item>",
     ].join("\n");
   });

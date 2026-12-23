@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
+import { CardFilm } from "./card-film";
 import { ImageBox } from "./image-box";
 
 type ProjectImageProps = {
@@ -15,6 +16,8 @@ type ProjectImageProps = {
   showNumber?: boolean;
   /** Load right away, for a cover at the top of a page. */
   eager?: boolean;
+  /** A silent film that plays over the cover while the surrounding card is hovered. */
+  film?: string;
   /** Zoom the screenshot slightly while the surrounding card is hovered or focused. */
   zoomOnHover?: boolean;
   className?: string;
@@ -31,6 +34,7 @@ export function ProjectImage({
   placeholder = "Screenshot",
   showNumber = true,
   eager = false,
+  film,
   zoomOnHover = false,
   className,
 }: ProjectImageProps) {
@@ -47,6 +51,7 @@ export function ProjectImage({
       zoomOnHover={zoomOnHover}
       className={className}
     >
+      {film && <CardFilm src={film} />}
       {showNumber && (
         <span
           aria-hidden="true"

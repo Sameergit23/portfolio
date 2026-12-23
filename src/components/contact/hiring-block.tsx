@@ -11,7 +11,7 @@ export function HiringBlock({ className }: { className?: string }) {
   return (
     <section className={cn("border-t border-ink pt-6", className)}>
       <p className="type-label">{label}</p>
-      <RevealText text={heading} className="mt-8 type-h2" />
+      <RevealText text={heading} className="mt-6 type-h2" />
       <p className="mt-8 type-body-lg">{line}</p>
       {/* Secondary: the form's Send button is this page's one red button. */}
       <Button

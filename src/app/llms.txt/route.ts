@@ -17,7 +17,7 @@ const PAGE_NOTES: Record<string, string> = {
   "/about": about.description,
   "/services": servicesPage.intro,
   "/contact": contactPage.description,
-  "/blog": notesIndex.intro,
+  "/blog": notesIndex.description,
 };
 
 /**
@@ -57,10 +57,10 @@ export function GET() {
       ),
     ),
     "",
-    "## Notes",
+    "## Articles",
     ...(posts.length > 0
       ? posts.map((post) => link(post.title, `/blog/${post.slug}`, `${post.description} (${post.date})`))
-      : ["- No posts yet."]),
+      : ["- No articles yet."]),
     "",
     "## Questions",
     ...questions.flatMap(({ question, answer }) => [`- **${question}** ${answer}`]),

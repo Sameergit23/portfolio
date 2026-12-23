@@ -1,8 +1,10 @@
+import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { RevealText } from "@/components/ui/reveal-text";
 import { TextLink } from "@/components/ui/text-link";
 import { site } from "@/content/site";
+import { Clock } from "./clock";
 import { FooterStartProject } from "./footer-start-project";
 
 const [emailUser, emailDomain] = site.email.split("@");
@@ -46,10 +48,13 @@ export function Footer() {
           </Button>
         </div>
         <div className="mt-section flex flex-col gap-2 border-t border-paper pt-6 md:flex-row md:items-center md:justify-between dark:border-ink">
-          <p className="type-label">
-            © {site.copyrightYear} {site.name} · {site.location.long}
-          </p>
-          <ul className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <p className="type-label">
+              © {site.copyrightYear} {site.name}
+            </p>
+            <Clock />
+          </div>
+          <ul className="flex flex-wrap gap-x-6">
             {site.social.map(({ label, href }) => (
               <li key={href}>
                 <TextLink tone="inverse" href={href} className="inline-flex min-h-11 items-center type-label">
@@ -57,6 +62,17 @@ export function Footer() {
                 </TextLink>
               </li>
             ))}
+            <li>
+              {/* A plain link to the top bar, so it works by keyboard and without JavaScript. */}
+              <TextLink
+                tone="inverse"
+                href="#top"
+                className="inline-flex min-h-11 items-center gap-2 type-label"
+              >
+                Back to top
+                <ArrowIcon direction="up" className="size-3" />
+              </TextLink>
+            </li>
           </ul>
         </div>
       </Container>

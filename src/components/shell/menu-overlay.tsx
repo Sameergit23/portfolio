@@ -2,7 +2,6 @@
 
 import { stagger, useAnimate } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent, type RefObject, type SyntheticEvent } from "react";
 import { ShortcutKeys } from "@/components/command/shortcut-keys";
 import { usePageTransition } from "@/components/transition/page-transition";
@@ -19,6 +18,7 @@ import { trapFocus } from "@/lib/trap-focus";
 import { Clock } from "./clock";
 import type { MenuCloseReason } from "./menu-provider";
 import { ThemeToggle } from "./theme-toggle";
+import { useCurrentPath } from "@/lib/use-current-path";
 
 // DESIGN.md › Motion: the overlay slides down in 600ms and the links rise with a 60ms stagger.
 // After a menu link is followed it exits right instead, in step with the page wipe's second half.
@@ -38,7 +38,7 @@ type MenuOverlayProps = {
  * to the Menu button.
  */
 export function MenuOverlay({ open, closeReason, onClose, triggerRef }: MenuOverlayProps) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const transition = usePageTransition();
   // Live: re-runs the effect below if the OS setting changes while the menu is open.
   const reduceMotion = usePrefersReducedMotion();
@@ -162,10 +162,12 @@ export function MenuOverlay({ open, closeReason, onClose, triggerRef }: MenuOver
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => onClose("dismiss")}
-                className="inline-flex h-11 items-center gap-2 border border-paper px-4 type-label transition-colors hover:bg-paper hover:text-accent"
+                className="wipe relative inline-flex h-11 items-center gap-2 border border-paper px-4 type-label transition-colors wipe-paper hover:text-accent"
               >
                 Close<span className="sr-only"> menu</span>
-                <span aria-hidden="true">×</span>
+                <span aria-hidden="true" className="turn-on-hover">
+                  ×
+                </span>
               </button>
             </div>
           </div>
@@ -185,15 +187,20 @@ export function MenuOverlay({ open, closeReason, onClose, triggerRef }: MenuOver
                         onClick={exact ? handleCurrentPageClick : undefined}
                         // The menu's own exit replaces the page wipe.
                         onNavigate={() => transition?.skipNextTransition()}
-                        className="group flex items-baseline gap-4 md:gap-8"
+                        className="group relative flex items-baseline gap-4 md:gap-8"
                       >
+                        {/* Hover or focus: a 4px rule draws along the bottom of the row. */}
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 draw-line [--line-weight:4px]"
+                        />
                         <span aria-hidden="true" className="w-6 shrink-0 type-label md:w-12">
                           {number}
                         </span>
                         <span className="overflow-clip">
                           <span
                             data-menu-link
-                            className="block font-display text-[length:clamp(48px,7.6vw,116px)] leading-[1.1] font-semibold tracking-[-0.035em] decoration-[length:0.04em] underline-offset-[0.12em] group-hover:underline"
+                            className="block font-display text-[length:clamp(48px,7.6vw,116px)] leading-[1.1] font-semibold tracking-[-0.035em]"
                           >
                             {label}
                           </span>

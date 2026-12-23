@@ -27,7 +27,7 @@ export default function NotFound() {
           trigger="load"
           text={notFoundPage.heading}
           accentStop
-          className="mt-16 type-display lg:mt-24"
+          className="mt-8 type-display lg:mt-10"
         />
         <Grid className="mt-8">
           <p className="col-span-4 type-body-lg md:col-span-6">{notFoundPage.line}</p>

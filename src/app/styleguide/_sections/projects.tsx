@@ -30,8 +30,8 @@ export function ProjectsSection() {
         <div className="col-span-4 lg:col-span-8">
           <p className="type-label text-muted">Hover</p>
           <p className="mt-4">
-            The “Case study” label and its arrow turn accent. The whole card is the link, so the
-            focus ring wraps the card.
+            The “Case study” label turns accent and underlines from the left as its arrow re-enters.
+            The whole card is the link, so the focus ring wraps the card.
           </p>
         </div>
       </Grid>

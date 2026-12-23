@@ -49,7 +49,7 @@ export function AskAboutMe() {
         onTouchStart={preload}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed right-page bottom-6 z-40 inline-flex h-11 items-center border border-ink bg-ink px-4 type-label text-paper transition-colors hover:bg-paper hover:text-ink"
+        className="wipe fixed right-page bottom-6 z-40 inline-flex h-11 items-center border border-ink bg-ink px-4 type-label text-paper transition-colors wipe-paper hover:text-ink"
       >
         {chatCopy.launcher}
       </button>

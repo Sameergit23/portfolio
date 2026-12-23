@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { about } from "@/content/about";
+import { gallery } from "@/content/gallery";
 import { posts } from "@/content/posts";
 import { completeProjects } from "@/content/projects";
 import { navigation } from "@/content/site";
@@ -11,7 +12,8 @@ import { getSiteUrl } from "@/lib/site-url";
  * styleguide are left out. Built with the site.
  *
  * Pages that show a photo list it too (an image sitemap), so Google Images finds the About
- * portrait and the case-study covers: About lists the portrait, each case study its cover.
+ * photos and the covers: Home lists the portrait, About every photo of Sameer, and each case
+ * study and article its cover.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSiteUrl();
@@ -24,12 +26,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...navigation.map(({ href }) => ({
       url: `${site}${href}`,
       ...(href === "/" ? imagesOn(about.portrait.src) : {}),
-      ...(href === "/about" ? imagesOn(about.portrait.src, ...about.photos.map(({ src }) => src)) : {}),
+      ...(href === "/about" ? imagesOn(...[about.portrait, ...about.photos, ...gallery].map(({ src }) => src)) : {}),
     })),
     ...completeProjects.map(({ slug, cover }) => ({
       url: `${site}/work/${slug}`,
       ...imagesOn(cover.src),
     })),
-    ...posts.map(({ slug, date }) => ({ url: `${site}/blog/${slug}`, lastModified: date })),
+    ...posts.map(({ slug, date, updated, project }) => ({
+      url: `${site}/blog/${slug}`,
+      lastModified: updated ?? date,
+      ...imagesOn(project.cover.src),
+    })),
   ];
 }

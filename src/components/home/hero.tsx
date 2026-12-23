@@ -1,3 +1,5 @@
+import { Magnetic } from "@/components/motion/magnetic";
+import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -5,6 +7,7 @@ import { Grid } from "@/components/ui/grid";
 import { GridLines } from "@/components/ui/grid-lines";
 import { ImageBox } from "@/components/ui/image-box";
 import { RevealText } from "@/components/ui/reveal-text";
+import { TextLink } from "@/components/ui/text-link";
 import { about } from "@/content/about";
 import { hero } from "@/content/home";
 import { site } from "@/content/site";
@@ -13,50 +16,65 @@ import { site } from "@/content/site";
 const PHOTO_SIZES = "(min-width: 1440px) 432px, (min-width: 1024px) 30vw, (min-width: 768px) 33vw, 75vw";
 
 /**
- * Home › 01 Index: the column lines behind, availability badge top-right, display heading,
- * intro and both actions. Sameer's portrait (src/content/about.ts › portrait) stands beside
- * the heading from 768px (the last 3 of 8 columns, then 4 of 12) and under the actions on
- * phones, so the page most likely to rank for his name shows his face. Each text block sits
- * on paper so the lines don't run through it.
+ * Home's opening: who Sameer is, what he builds, his portrait and what to do next. The portrait
+ * (src/content/about.ts › portrait) stands beside the heading from 768px and under the actions
+ * on phones. Everything fits a 1440 × 900 screen. Text sits on paper, so the column lines
+ * behind don't run through it.
  */
 export function Hero() {
   return (
     <section className="relative isolate">
       <GridLines />
-      <Container className="pt-12 pb-section md:pt-16">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="bg-paper type-label">{hero.label}</p>
+      <Container className="pt-6 pb-section md:pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 bg-paper type-label">
+            {site.identity.map((label, index) => (
+              <li key={label} className="flex gap-3">
+                {label}
+                {/* After the label, so a line that wraps never starts with one. */}
+                {index < site.identity.length - 1 && (
+                  <span aria-hidden="true" className="text-accent">
+                    /
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
           <Badge className="bg-paper">{site.availability}</Badge>
         </div>
 
         {/* Heading, then intro and actions; the photo spans both rows from 768px. */}
-        <Grid className="mt-16 items-start gap-y-12 lg:mt-24">
-          {/* text-balance only matters on very narrow screens, where a line has to wrap. */}
+        <Grid className="mt-8 items-start gap-y-8 md:mt-10">
           <RevealText
             as="h1"
             trigger="load"
-            text={hero.headingLines}
+            text={[`${hero.name}.`, hero.pitch]}
             accentStop
-            className="col-span-4 max-w-[12.5ch] bg-paper type-display text-balance md:col-span-5 lg:col-span-8"
+            className="col-span-4 bg-paper type-h1 md:col-span-5 lg:col-span-8 lg:pr-6"
           />
 
-          <div className="col-span-4 md:col-span-5 lg:col-span-6">
+          <div className="col-span-4 md:col-span-5 lg:col-span-7">
             <p className="bg-paper type-body-lg">{hero.intro}</p>
 
             {/* Full-width buttons on phones, side by side from 640px. */}
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-              <Button href="/contact" className="w-full sm:w-auto">
-                Start a project
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <Magnetic className="flex sm:inline-flex">
+                <Button href="/contact" className="w-full sm:w-auto">
+                  Start a project
+                </Button>
+              </Magnetic>
+              <Button variant="secondary" href="/work" className="w-full bg-paper sm:w-auto">
+                Explore my work
               </Button>
-              <Button
-                variant="secondary"
+              <TextLink
                 href={site.resume.href}
                 download={site.resume.download || undefined}
-                arrow={site.resume.arrow}
-                className="w-full bg-paper sm:w-auto"
+                className="inline-flex min-h-11 items-center gap-2 self-start bg-paper type-label sm:self-auto sm:px-2"
               >
                 Download résumé
-              </Button>
+                {site.resume.srSuffix && <span className="sr-only">{site.resume.srSuffix}</span>}
+                <ArrowIcon direction={site.resume.arrow} className="size-3" />
+              </TextLink>
             </div>
           </div>
 

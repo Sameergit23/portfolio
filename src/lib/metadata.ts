@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import { feed } from "@/content/notes";
 import { site } from "@/content/site";
 
-/**
- * The default title: Home's, and the fallback for any page without its own. It's what a search
- * for the name shows, e.g. "Sameer Akhtar — Founder & CEO of ByteHUB, Indore".
- */
-export const SITE_TITLE = `${site.name} — ${site.headline}, ${site.location.city}`;
+/** The default title: Home's, and the fallback for any page without its own. A search for his name shows it. */
+export const SITE_TITLE = `${site.name} | Full-Stack Developer & ByteHUB Founder`;
 
-/** Home's search description: who Sameer is, in one sentence. */
-export const SITE_DESCRIPTION = `${site.name} is the founder and CEO of ByteHUB and a ${site.role.toLowerCase()} from ${site.location.long}.`;
+/** Home's search description: who Sameer is, where, and what a visitor can do here. */
+export const SITE_DESCRIPTION = `${site.name} is a full-stack developer in ${site.location.city} and founder of ByteHUB. Explore his web apps, open-source tools and AI projects, or discuss a project.`;
 
 /** The alt text of the default share image (src/app/opengraph-image.tsx), which shows Sameer's photo. */
 export const DEFAULT_SHARE_ALT = `${site.name} — ${site.role}, ${site.location.city}, beside his photo`;
@@ -33,7 +30,7 @@ type PageMetadata = {
   /** The canonical path, e.g. "/work/saim-aus". metadataBase makes it absolute. */
   path: string;
   /** Case studies and posts are articles. */
-  article?: { publishedTime?: string; tags?: string[] };
+  article?: { publishedTime?: string; modifiedTime?: string; section?: string; tags?: string[] };
 };
 
 /**

@@ -1,0 +1,95 @@
+---
+title: "How I built a real-time messaging app with Socket.IO"
+description: "The server behind Hey: a room for each chat, messages saved before they’re sent, and online status that clears itself. With the code, and what’s still missing."
+date: "2027-01-05"
+category: "Full-Stack Development"
+tags:
+  - "Socket.IO"
+  - "Real-time"
+  - "Node.js"
+project: "hey"
+services:
+  - "real-time"
+  - "backend-apis"
+# Draft: Sameer checks every fact, then sets the date and draft: false.
+draft: true
+---
+
+{/*
+  Sources: github.com/Sameergit23/Hey, backend/src/socket and backend/src/modules/presence.
+  The snippets are real, shortened only where they show "…".
+  To confirm before publishing: whether the screens have been connected to the server since.
+*/}
+
+Hey is my open-source messaging app: Next.js for the screens, Express and Socket.IO for the server, PostgreSQL for the record and Redis for everything that changes by the second. The server and the screens are both written, but they aren’t connected yet. So this is about how the server works, not about a finished product.
+
+## Two kinds of data
+
+A chat app holds two very different kinds of data.
+
+- **What must last:** users, chats, messages and receipts. They live in PostgreSQL, in 16 Prisma models.
+- **What’s true right now:** who is online and who is typing. That lives in Redis, with an expiry time.
+
+Writing “Asha is typing” to PostgreSQL every second would be slow and pointless. Keeping messages only in Redis would lose them.
+
+## The path of a message
+
+<Flow
+  label="How a message reaches a chat"
+  steps={[
+    { title: "Sign in", text: "A phone code is swapped for an access token." },
+    { title: "Connect", text: "Socket.IO checks the token before it lets the socket in." },
+    { title: "Save", text: "The message is written to PostgreSQL." },
+    { title: "Send", text: "The saved message goes to everyone in the chat’s room." },
+  ]}
+/>
+
+Every chat has a Socket.IO room, so an event goes to that chat’s members and nobody else. Here’s the handler that sends a message:
+
+```ts
+// backend/src/socket/handlers/message.handlers.ts (trimmed)
+socket.on(SOCKET_EVENTS.MESSAGE_SEND, async (data, callback) => {
+  try {
+    const { chatId, text, type, replyToId, metadata } = data;
+
+    const message = await messageService.createMessage({
+      chatId, senderId: userId, text, type, replyToId, metadata,
+    });
+
+    const io = getIO();
+    io.to(SOCKET_ROOMS.CHAT(chatId)).emit(SOCKET_EVENTS.MESSAGE_RECEIVED, message);
+
+    callback?.({ success: true, message });
+  } catch (error) {
+    // … log it
+    callback?.({ success: false, error: 'Failed to send message' });
+  }
+});
+```
+
+Two details matter here. The message is saved first, so nobody receives something the database doesn’t have. And the sender gets an answer through `callback`, so the app can show “sent” or “failed” instead of guessing.
+
+The sender’s id comes from the socket’s own session, never from the message. Otherwise anyone could send as anyone.
+
+## Online status that clears itself
+
+A phone that loses signal never says goodbye. If “online” is a plain true or false, that person stays online forever. So the server stores it with an expiry:
+
+```ts
+// backend/src/modules/presence/presence.service.ts (trimmed)
+await redis.setex(
+  REDIS_KEYS.USER_PRESENCE(userId),
+  TIMEOUTS.PRESENCE_OFFLINE_THRESHOLD / 1000,
+  'online'
+);
+```
+
+If nothing renews it, Redis forgets it. Typing indicators work the same way.
+
+## What’s still missing
+
+- **Tests.** Hey has none, and I’d write them from the start next time.
+- **Several devices.** The server keeps one socket per person, so a second tab replaces the first.
+- **The last connection.** The screens still show sample data until they’re wired to this server.
+
+The [Hey case study](/work/hey) has the architecture diagram, and the code is on [GitHub](https://github.com/Sameergit23/Hey).

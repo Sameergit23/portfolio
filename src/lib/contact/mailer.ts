@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { Resend } from "resend";
 import type { ContactMessage } from "./schema";
 
@@ -9,13 +10,30 @@ import type { ContactMessage } from "./schema";
 const DEFAULT_FROM = "Portfolio contact form <onboarding@resend.dev>";
 
 function formatMessage(message: ContactMessage): string {
+  // The optional answers, only when given. One line each: a name or company can't add lines.
+  const details = [
+    ["Name", message.name],
+    ["Email", message.email],
+    ["Company", message.company],
+    ["Project type", message.projectType],
+    ["Existing website", message.currentSite],
+    ["Budget", message.budget],
+    ["Timeline", message.timeline],
+    ["Found me through", message.source],
+  ].filter(([, value]) => value !== "");
   return [
-    `Name: ${message.name}`,
-    `Email: ${message.email}`,
-    `Project type: ${message.projectType}`,
+    ...details.map(([label, value]) => `${label}: ${value.replace(/\s+/g, " ")}`),
     "",
     message.message,
   ].join("\n");
+}
+
+/**
+ * The same enquiry always gives the same key, and Resend sends a key once in 24 hours, so a
+ * double click, a retry or a refreshed form can't email the same thing twice.
+ */
+function idempotencyKey(message: ContactMessage): string {
+  return `contact-${createHash("sha256").update(JSON.stringify(message)).digest("hex")}`;
 }
 
 /**
@@ -35,14 +53,17 @@ export async function deliverMessage(message: ContactMessage): Promise<"sent" | 
   }
 
   try {
-    const { error } = await new Resend(apiKey).emails.send({
-      from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
-      to,
-      replyTo: message.email,
-      // Collapse whitespace so a crafted name can't add lines to the subject.
-      subject: `Contact form: ${message.name.replace(/\s+/g, " ")} (${message.projectType})`,
-      text: formatMessage(message),
-    });
+    const { error } = await new Resend(apiKey).emails.send(
+      {
+        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+        to,
+        replyTo: message.email,
+        // Collapse whitespace so a crafted name can't add lines to the subject.
+        subject: `Enquiry: ${message.name.replace(/\s+/g, " ")} (${message.projectType || "no project type"})`,
+        text: formatMessage(message),
+      },
+      { idempotencyKey: idempotencyKey(message) },
+    );
     if (!error) return "sent";
     console.error("[contact] Resend didn't send the message:", error);
   } catch (error) {

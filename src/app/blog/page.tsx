@@ -6,32 +6,24 @@ import { Grid } from "@/components/ui/grid";
 import { RevealText } from "@/components/ui/reveal-text";
 import { TextLink } from "@/components/ui/text-link";
 import { notesIndex } from "@/content/notes";
-import { posts, postTags } from "@/content/posts";
-import { formatDate } from "@/lib/dates";
+import { postCategories, posts } from "@/content/posts";
 import { blogJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { toSummary } from "@/lib/post-summary";
 
 export const metadata: Metadata = pageMetadata({
   searchTitle: notesIndex.searchTitle,
-  description: notesIndex.intro,
+  description: notesIndex.description,
   path: "/blog",
 });
 
 export default function BlogPage() {
   const count = String(posts.length).padStart(2, "0");
-  const summaries = posts.map(({ slug, title, date, tags, readingTime }) => ({
-    slug,
-    title,
-    date,
-    dateLabel: formatDate(date),
-    tags,
-    readingTime,
-  }));
 
   return (
     <>
       <JsonLd data={blogJsonLd(posts)} />
-      <Container className="pt-12 pb-section md:pt-16">
+      <Container className="pt-8 pb-section md:pt-10">
         <div className="flex items-baseline justify-between gap-4">
           <p className="type-label">
             ({count}) {notesIndex.label}
@@ -49,15 +41,15 @@ export default function BlogPage() {
           trigger="load"
           text={notesIndex.title}
           accentStop
-          className="mt-16 type-display lg:mt-24"
+          className="mt-8 type-display lg:mt-10"
         />
         <Grid className="mt-8">
           <p className="col-span-4 type-body-lg md:col-span-6">{notesIndex.intro}</p>
         </Grid>
       </Container>
       <Container className="pb-section">
-        {summaries.length > 0 ? (
-          <PostBrowser posts={summaries} tags={postTags} />
+        {posts.length > 0 ? (
+          <PostBrowser posts={posts.map(toSummary)} categories={postCategories} />
         ) : (
           <p className="border-y border-ink py-6 type-body-lg text-muted">{notesIndex.empty}</p>
         )}

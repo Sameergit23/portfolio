@@ -12,13 +12,13 @@ import { Portrait } from "./portrait";
  */
 export function AboutIntro() {
   return (
-    <Container as="header" className="pt-12 pb-section md:pt-16">
+    <Container as="header" className="pt-8 pb-section md:pt-10">
       <RevealText
         as="h1"
         trigger="load"
         text={getSection("/about").label}
         accentStop
-        className="mt-16 type-display lg:mt-24"
+        className="mt-8 type-display lg:mt-10"
       />
       <Grid className="mt-12 items-start gap-y-8 md:mt-16">
         <Portrait className="col-span-4 md:col-span-3 lg:col-span-4" />

@@ -1,28 +1,36 @@
-/** Home page copy. */
+/** Home page copy. Real facts only (CLAUDE.md). */
 export const hero = {
-  label: "(01) Index",
   /**
-   * The display heading, one entry per line: the breaks drive the line-by-line reveal.
-   * The accent full stop is added by the Hero.
+   * The display heading. The line breaks drive the line-by-line reveal; the Hero adds the
+   * accent full stop after each part.
    */
-  headingLines: ["I build web &", "mobile apps", "end to end"],
+  name: "I’m Sameer Akhtar",
+  pitch: "I build digital products that solve real problems",
   intro:
-    "Full-stack developer from Indore, India. Next.js, React Native and Node — from authentication systems to payment flows. Founder and CEO of ByteHUB, where I train and mentor students.",
+    "Full-stack developer in Indore, India, and founder of ByteHUB. I build web apps, mobile apps, backends and AI features for businesses and founders.",
 };
 
-/** Proof strip under the hero. Real facts only (DESIGN.md › Who and what). */
-export const proof = [
+/** Professional highlights under the hero, each one checkable. */
+export const highlights = [
   { value: "55+", label: "Students taught offline" },
-  { value: "ByteHUB", label: "Founder & CEO · EdTech platform" },
+  { value: "ByteHUB", label: "Founder & CEO" },
   { value: "SIH ’26", label: "Smart India Hackathon" },
-  { value: "R&I", label: "Innovation certificate · SAGE University" },
+  { value: "R&I", label: "Research & Innovation Certificate" },
+  { value: "MIT", label: "Open-source auth service, Saim-AUS" },
 ];
 
-/**
- * Section headers on Home. The page numbers them in order (src/app/page.tsx); Core stack and
- * Activity share their headings with About (src/content/stack.ts, src/content/activity.ts).
- */
+/** Section headers on Home. The page numbers them in order (src/app/page.tsx). */
 export const homeSections = {
-  work: { title: "Selected work", link: { href: "/work", label: "All projects" } },
-  clients: { title: "For clients", link: { href: "/services", label: "All services" } },
+  work: { title: "Featured projects", link: { href: "/work", label: "All projects" } },
+  clients: { title: "Client work", link: { href: "/work#client-work", label: "Details" } },
+  testimonials: { title: "What clients say" },
+  services: { title: "Services", link: { href: "/services", label: "All services" } },
+  process: { title: "How we work" },
+  achievements: { title: "Achievements", link: { href: "/about#gallery", label: "Gallery" } },
+  articles: { title: "Writing", link: { href: "/blog", label: "All articles" } },
+  questions: { title: "Questions", link: { href: "/about#questions", label: "More answers" } },
+  contact: {
+    title: "Start here",
+    text: "Tell me what you want to build. I reply within 24 hours.",
+  },
 };

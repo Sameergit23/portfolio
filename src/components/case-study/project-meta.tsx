@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Grid } from "@/components/ui/grid";
+import { ProjectTags } from "@/components/ui/project-tags";
 import { TextLink } from "@/components/ui/text-link";
 import { StackList } from "@/components/case-study/stack-list";
 import { isFill } from "@/content/fill";
@@ -15,8 +16,9 @@ function MetaItem({ term, children }: { term: string; children: ReactNode }) {
 }
 
 /**
- * Case study meta: Role | Year | Stack | Links, each under a 1px ink rule. Four across from
- * 768px, 2 × 2 on phones. A [FILL] link shows as text, so it never becomes a broken href.
+ * Case study meta: Role | Year and status | Stack | Links, each under a 1px ink rule. Four across
+ * from 1024px, 2 × 2 below. "Live site" shows only while the project is live. A [FILL] link
+ * shows as text, so it never becomes a broken href.
  */
 export function ProjectMeta({ project }: { project: Project }) {
   const links = [
@@ -27,13 +29,16 @@ export function ProjectMeta({ project }: { project: Project }) {
   return (
     <Grid as="dl" className="gap-y-6">
       <MetaItem term="Role">{project.role}</MetaItem>
-      <MetaItem term="Year">{project.year}</MetaItem>
+      <MetaItem term="Year">
+        {project.year}
+        <ProjectTags tags={project.tags.slice(0, 1)} className="mt-3" />
+      </MetaItem>
       <MetaItem term="Stack">
         <StackList items={project.stack} />
       </MetaItem>
       <MetaItem term="Links">
         {links.length === 0 ? (
-          "—"
+          "None public"
         ) : (
           <ul>
             {links.map(({ label, href }) => (

@@ -2,7 +2,7 @@
 
 import { inView, stagger, useAnimate } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { DURATION, EASE, IN_VIEW_MARGIN, RISE, STAGGER } from "@/lib/motion";
+import { DURATION, EASE, IN_VIEW_MARGIN, RISE, STAGGER, STORY_MARGIN } from "@/lib/motion";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 type RiseInViewProps = {
@@ -12,15 +12,24 @@ type RiseInViewProps = {
    * `data-motion="draw"` and start from DRAW_FROM_LEFT or DRAW_FROM_RIGHT (src/lib/motion.ts).
    */
   children: ReactNode;
+  /** Time between items, from STAGGER. Defaults to 80ms. */
+  pace?: number;
+  /** When the group counts as in view. Defaults to 10% clear of the bottom of the viewport. */
+  margin?: typeof IN_VIEW_MARGIN | typeof STORY_MARGIN;
 };
 
 /**
- * Fades its `data-motion` items in and rises them into place, 80ms apart, once, when the
+ * Fades its `data-motion` items in and rises them into place, 80ms apart (or `pace`), once, when the
  * group scrolls into view; `data-motion="draw"` lines draw across over 900ms at the same time.
  * With reduced motion items only fade, over 150ms, and lines simply appear. Values aren't
  * counted up: the text arrives as written.
  */
-export function RiseInView({ className, children }: RiseInViewProps) {
+export function RiseInView({
+  className,
+  children,
+  pace = STAGGER.stat,
+  margin = IN_VIEW_MARGIN,
+}: RiseInViewProps) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const played = useRef(false);
 
@@ -53,14 +62,14 @@ export function RiseInView({ className, children }: RiseInViewProps) {
           animate(
             items,
             { opacity: [0, 1], y: [RISE, 0] },
-            { duration: DURATION.base, ease: EASE, delay: stagger(STAGGER.stat) },
+            { duration: DURATION.base, ease: EASE, delay: stagger(pace) },
           );
         }
       },
-      { margin: IN_VIEW_MARGIN },
+      { margin },
     );
     return stop;
-  }, [animate, scope]);
+  }, [animate, scope, pace, margin]);
 
   return (
     <div ref={scope} className={className}>

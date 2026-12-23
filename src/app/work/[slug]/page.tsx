@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseStudyComponents } from "@/components/case-study/body-components";
+import { Brief } from "@/components/case-study/brief";
+import { DemoVideo } from "@/components/case-study/demo-video";
 import { NextProject } from "@/components/case-study/next-project";
 import { ProjectMeta } from "@/components/case-study/project-meta";
+import { CtaStrip } from "@/components/sections/cta-strip";
+import { RelatedServices } from "@/components/sections/related-services";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { ProjectImage } from "@/components/ui/project-image";
 import { RevealText } from "@/components/ui/reveal-text";
 import { JsonLd } from "@/components/seo/json-ld";
+import { caseStudyCta } from "@/content/case-studies";
 import {
   getNextProject,
   getProject,
@@ -25,6 +31,10 @@ type Params = PageProps<"/work/[slug]">["params"];
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
+
+// Waiting for the params on a visit to an unlisted slug is on purpose (see the note above the
+// page), so Next.js needn't suggest a <Suspense> boundary here while developing.
+export const instant = false;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
@@ -52,31 +62,50 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const Content = getProjectContent(slug);
   if (!project || !Content) notFound();
 
+  // The cover stays the first paint; a project with a film plays it over the top.
+  const cover = (
+    <ProjectImage
+      project={project}
+      ratio="16/10"
+      placeholder="Cover image"
+      showNumber={false}
+      eager
+      sizes="(min-width: 1440px) 1344px, 100vw"
+    />
+  );
+
   return (
     <>
       <JsonLd data={caseStudyJsonLd(project)} />
       <article>
-        <Container as="header" className="pt-12 md:pt-16">
-          <ProjectMeta project={project} />
+        <Container as="header" className="pt-4 md:pt-6">
+          <Breadcrumbs trail={[{ label: "Work", href: "/work" }]} current={project.title} />
           <RevealText
             as="h1"
             trigger="load"
             text={project.title}
             accentStop
-            className="mt-16 type-display lg:mt-24"
+            className="mt-6 type-display"
           />
           <Grid className="mt-8">
-            <p className="col-span-4 type-body-lg md:col-span-6">{project.oneLine}</p>
+            <p className="col-span-4 type-body-lg md:col-span-6">
+              {project.oneLine}
+              {project.statusNote && <span className="mt-2 block text-muted">{project.statusNote}</span>}
+            </p>
           </Grid>
-          <ProjectImage
-            project={project}
-            ratio="16/10"
-            placeholder="Cover image"
-            showNumber={false}
-            eager
-            sizes="(min-width: 1440px) 1344px, 100vw"
-            className="mt-12"
-          />
+          <div className="mt-10">
+            <ProjectMeta project={project} />
+          </div>
+          {project.video ? (
+            <DemoVideo video={project.video} name={project.title} className="mt-12">
+              {cover}
+            </DemoVideo>
+          ) : (
+            <div className="mt-12">{cover}</div>
+          )}
+        </Container>
+        <Container className="pt-section">
+          <Brief project={project} />
         </Container>
         <Container className="pt-section pb-section">
           <Grid className="gap-y-6">
@@ -85,6 +114,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </Grid>
         </Container>
       </article>
+      <RelatedServices slugs={project.services} />
+      <CtaStrip text={caseStudyCta} />
       <NextProject project={getNextProject(slug)} />
     </>
   );

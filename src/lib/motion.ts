@@ -13,6 +13,11 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 export const DURATION = {
   /** Hover and colour changes. CSS: --default-transition-duration. */
   fast: 0.2,
+  /**
+   * Hovers that draw or slide: button and row fills, underlines, the theme block, the arrow. The
+   * easing covers 97% of the way in the first half, so they read as 200ms. CSS: --duration-draw.
+   */
+  draw: 0.4,
   /** Heading lines, the menu slide, proof stats. CSS: --duration-base. */
   base: 0.6,
   /** Grid lines drawing; the whole page wipe. */
@@ -33,6 +38,8 @@ export const STAGGER = {
   gridLine: 0.04,
   /** Proof stats. */
   stat: 0.08,
+  /** Steps that tell a story one after another: Flow, MessageDemo, Exchange. */
+  step: 0.6,
 } as const;
 
 /** The menu links start rising this long after the panel starts sliding down, in seconds. */
@@ -50,3 +57,6 @@ export const DRAW_FROM_RIGHT: CSSProperties = { transform: "scaleX(0)", transfor
 
 /** Things reveal once they're 10% clear of the bottom of the viewport. */
 export const IN_VIEW_MARGIN = "0px 0px -10% 0px";
+
+/** Stories wait until they're well inside the viewport, so they aren't missed. */
+export const STORY_MARGIN = "0px 0px -25% 0px";

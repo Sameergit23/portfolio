@@ -1,0 +1,54 @@
+---
+title: "Lessons from building real-time chat features"
+description: "Six rules I’d follow in any product with live updates, from building the server for my messaging app, Hey."
+date: "2027-02-16"
+category: "Backend Development"
+tags:
+  - "Real-time"
+  - "Redis"
+  - "Socket.IO"
+project: "hey"
+services:
+  - "real-time"
+# Draft: Sameer checks every fact, then sets the date and draft: false.
+draft: true
+---
+
+{/*
+  Sources: github.com/Sameergit23/Hey and the case study. The code walk-through is in
+  "How I built a real-time messaging app with Socket.IO"; this one is about when and why.
+*/}
+
+Live updates look like a small feature. A message appears, a dot turns green. Behind that is a long-lived connection that can drop at any moment. These are the rules I took from building the server for [Hey](/work/hey), my messaging app.
+
+## 1. Save first, then send
+
+Write the message to the database, then tell everyone about it. The other order is faster by a moment, and sooner or later someone sees a message that doesn’t exist after a refresh.
+
+## 2. Give every “right now” an end
+
+Online, typing and recording are only true for a moment. Store each with an expiry, so a dropped connection fixes itself. Waiting for a “goodbye” message doesn’t work, because a phone in a tunnel can’t send one.
+
+## 3. Send to a room, never to everyone
+
+One room per chat means an event reaches the people in it and nobody else. That’s less traffic, and it’s also privacy: a message can’t leak to someone who was never in the room.
+
+## 4. Never trust the sender’s name
+
+A client can write anything into an event. The user’s id has to come from the session the server checked when the socket connected.
+
+## 5. Receipts belong to people, not to messages
+
+“Read” is simple with two people. In a group, each member has read a different part of the chat. Hey keeps a delivered and a read receipt for each member.
+
+## 6. Plan for two devices
+
+Hey keeps one connection per person, so a second tab replaces the first. It was simpler to write, and it’s the first thing I’d change. If people will use your product on a phone and a laptop, store a list of connections from the start.
+
+## Do you need real time at all?
+
+Often you don’t. A dashboard that refreshes every 30 seconds is easier to build, host and fix. I’d use a live connection when people wait for each other: chat, bookings for the last seat, a shared board.
+
+If you’re not sure, start with refreshing. You can add the live part to the one screen that needs it.
+
+For the code behind these rules, read [How I built a real-time messaging app with Socket.IO](/blog/real-time-messaging-app-with-socket-io).

@@ -12,9 +12,9 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default function OpenGraphImage() {
   return shareImage({
-    label: `${site.role} · ${site.location.short}`,
+    label: `${site.headline} · ${site.location.short}`,
     title: site.name,
-    subtitle: hero.headingLines.join(" ").replace(/\s+/g, " ") + ".",
+    subtitle: `${hero.pitch}.`,
     photo: true,
   });
 }

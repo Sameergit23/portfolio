@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { createContext, use, useRef, useState, type ReactNode, type RefObject } from "react";
 import { MenuOverlay } from "./menu-overlay";
+import { useCurrentPath } from "@/lib/use-current-path";
 
 /** Why the menu closed: picks the exit animation. */
 export type MenuCloseReason = "dismiss" | "navigate";
@@ -26,7 +26,7 @@ export function useMenu(): MenuContextValue {
 
 /** Holds the menu's open state, renders the overlay, and closes it after every navigation. */
 export function MenuProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState<{ open: boolean; closeReason: MenuCloseReason }>({
     open: false,

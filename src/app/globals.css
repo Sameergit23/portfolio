@@ -14,6 +14,32 @@
 
 /* Colour tokens — DESIGN.md › Colour tokens.
    Any element with a data-theme attribute re-scopes them for its subtree. */
+/* How far an article has been scrolled (the reading-progress utility): the visitor's own
+   scrolling moves it, so it stays with reduced motion. */
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility reading-progress {
+  display: none;
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: 4px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll();
+  }
+}
+
 @layer base {
   :root,
   [data-theme="light"] {
@@ -183,6 +209,7 @@
    the two together. Only transform and opacity ever animate. */
 @layer base {
   :root {
+    --duration-draw: 400ms; /* DURATION.draw */
     --duration-base: 600ms; /* DURATION.base */
     --duration-reduced: 150ms; /* DURATION.reduced */
     --stagger-line: 80ms; /* STAGGER.line */
@@ -248,6 +275,216 @@
 
   @media (prefers-reduced-motion: reduce) {
     animation: fade-in var(--duration-reduced) var(--ease-standard) both;
+  }
+}
+
+/* Drawn hovers. The movement in each comes from an element on uiverse.io (MIT licence, credited
+   beside it and in README.md), rebuilt with this site's tokens, transforms and easing. */
+
+/* A block of colour crosses a button from the left on hover and leaves to the right. Needs a
+   positioned element; the label changes colour with its own hover: class.
+   After "new-bird-34" by adamgiebl: https://uiverse.io/adamgiebl/new-bird-34
+   wipe-down turns it into a row's top rule growing down over the row, on hover or while the row
+   holds keyboard focus. After "black-pug-29" by Dashrath-Sharma:
+   https://uiverse.io/Dashrath-Sharma/black-pug-29
+   Reduced motion: the colour fades in over 150ms. */
+@utility wipe {
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--wipe, var(--ink));
+    transform: var(--wipe-from, scaleX(0));
+    transform-origin: var(--wipe-exit, right);
+    transition: transform var(--duration-draw) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled)::before {
+      transform: none;
+      transform-origin: var(--wipe-enter, left);
+    }
+  }
+
+  &:has(:focus-visible)::before {
+    transform: none;
+    transform-origin: var(--wipe-enter, left);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transform: none;
+      opacity: 0;
+      transition: opacity var(--duration-reduced) var(--ease-standard);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled)::before {
+        opacity: 1;
+      }
+    }
+
+    &:has(:focus-visible)::before {
+      opacity: 1;
+    }
+  }
+}
+
+@utility wipe-ink {
+  --wipe: var(--ink);
+}
+
+@utility wipe-paper {
+  --wipe: var(--paper);
+}
+
+@utility wipe-down {
+  --wipe-from: scaleY(0);
+  --wipe-enter: top;
+  --wipe-exit: bottom;
+}
+
+/* A line along the bottom of an element that draws from the left: under a label while its
+   `group` is hovered or focused, or along a field while it holds focus. Needs a positioned
+   element; --line-weight and --line-bottom adjust it.
+   After "empty-moose-12" by alexmaracinaru (https://uiverse.io/alexmaracinaru/empty-moose-12)
+   and "mean-goose-92" by VijinV (https://uiverse.io/VijinV/mean-goose-92).
+   Reduced motion: the line fades in over 150ms. */
+@utility draw-line {
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: var(--line-bottom, 0);
+    left: 0;
+    height: var(--line-weight, 1px);
+    background-color: currentColor;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-draw) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .group:hover &::after {
+      transform: none;
+      transform-origin: left;
+    }
+  }
+
+  .group:is(:focus-visible, :has(:focus-visible)) &::after,
+  &:focus-within::after {
+    transform: none;
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transform: none;
+      opacity: 0;
+      transition: opacity var(--duration-reduced) var(--ease-standard);
+    }
+
+    @media (hover: hover) {
+      .group:hover &::after {
+        opacity: 1;
+      }
+    }
+
+    .group:is(:focus-visible, :has(:focus-visible)) &::after,
+    &:focus-within::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Every arrow in a link, button or `group` re-enters along its own direction on hover or
+   keyboard focus: ArrowIcon turns with `rotate`, which applies before this transform, so a
+   down arrow drops and an up-right arrow climbs. Reduced motion: it stays still.
+   After "fresh-tiger-82" by vinodjangid07: https://uiverse.io/vinodjangid07/fresh-tiger-82 */
+@keyframes arrow-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+}
+
+@utility arrow-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      :is(a, button, .group):hover & {
+        animation: arrow-enter var(--duration-draw) var(--ease-standard);
+      }
+    }
+
+    :is(a, button, .group):is(:focus-visible, :has(:focus-visible)) & {
+      animation: arrow-enter var(--duration-draw) var(--ease-standard);
+    }
+  }
+}
+
+/* The + on Menu and the × on Close make a quarter turn while their button is hovered.
+   Reduced motion: they stay still.
+   After "angry-dragonfly-77" by OnCloud125252: https://uiverse.io/OnCloud125252/angry-dragonfly-77 */
+@utility turn-on-hover {
+  display: inline-block;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--duration-draw) var(--ease-standard);
+
+    @media (hover: hover) {
+      :is(a, button):hover & {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}
+
+/* Sliding in from one side by the element's own width: the theme toggle's block, and the two
+   halves of CheckIcon's mask. Reduced motion: a 150ms fade. */
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@utility animate-slide-from-left {
+  animation: slide-from-left var(--duration-draw) var(--ease-standard) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade-in var(--duration-reduced) var(--ease-standard) both;
+  }
+}
+
+@utility animate-slide-from-right {
+  animation: slide-from-right var(--duration-draw) var(--ease-standard) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade-in var(--duration-reduced) var(--ease-standard) both;
+  }
+}
+
+/* SquareLoader: nine squares light up in turn (it sets --item: 0, 1, 2…). Reduced motion: they
+   stay lit, and the words beside them say what's happening. */
+@keyframes square-pulse {
+  from {
+    opacity: 0.15;
+  }
+}
+
+@utility animate-square-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: square-pulse var(--duration-base) var(--ease-standard) infinite alternate both;
+    animation-delay: calc(var(--item, 0) * var(--stagger-item));
   }
 }
 

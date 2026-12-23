@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
 
 // Case studies (src/content/work) and posts (src/content/blog) are MDX files imported as
 // modules, not routed as pages. Each exports its YAML frontmatter as `frontmatter` and its
-// `readingTime` in minutes; fenced code is highlighted at build time. Turbopack needs plugins
+// `readingTime` in minutes, and its "##" headings as `toc`; fenced code is highlighted at build time. Turbopack needs plugins
 // named by string: a package name, or an absolute path for the project's own plugins.
 const ownPlugin = (file: string) => path.join(process.cwd(), "src/lib/mdx", file);
 
@@ -61,6 +61,7 @@ const withMDX = createMDX({
       "remark-frontmatter",
       ["remark-mdx-frontmatter", { name: "frontmatter" }],
       ownPlugin("remark-reading-time.mjs"),
+      ownPlugin("remark-toc.mjs"),
     ],
     rehypePlugins: [ownPlugin("rehype-code.mjs")],
   },

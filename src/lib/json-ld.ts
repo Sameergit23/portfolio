@@ -2,6 +2,7 @@ import { about, questions, recognition } from "@/content/about";
 import { workIndex } from "@/content/case-studies";
 import { feed, notesIndex } from "@/content/notes";
 import type { Post } from "@/content/posts";
+import { gallery } from "@/content/gallery";
 import { completeProjects, type Project } from "@/content/projects";
 import { services, servicesPage } from "@/content/services";
 import { site } from "@/content/site";
@@ -14,7 +15,7 @@ import { stackParts } from "@/lib/stack-icons";
  * schema.org structured data (JSON-LD) for every page type, rendered by <JsonLd>. It helps
  * search engines, answer engines and AI assistants understand who the site is about and what
  * each page is. Facts come only from src/content, so the data never says more than the pages.
- * Every graph repeats the Person and WebSite nodes, so @id references resolve on each page.
+ * Every graph repeats the Person, WebSite and ByteHUB nodes, so @id references resolve on each page.
  */
 
 type Node = Record<string, unknown>;
@@ -73,6 +74,21 @@ function photoNodes(): Node[] {
   }));
 }
 
+/** The gallery's photos on /about: each one shows Sameer at the event in its caption. */
+function galleryNodes(): Node[] {
+  return gallery.map(({ src, alt, width, height, title, detail }, index) => ({
+    "@type": "ImageObject",
+    "@id": `${base()}/about#gallery-${index + 1}`,
+    url: `${base()}${src}`,
+    contentUrl: `${base()}${src}`,
+    width,
+    height,
+    name: `${title}: ${detail}`,
+    caption: alt,
+    about: ref(ids.person()),
+  }));
+}
+
 function personNode(): Node {
   const certificate = recognition.find(({ title }) => /certificate/i.test(title));
   const foundedByteHub = completeProjects.some(({ slug }) => slug === "bytehub");
@@ -82,7 +98,7 @@ function personNode(): Node {
     name: site.name,
     url: base(),
     image: [portraitNode(), ...photoNodes()],
-    jobTitle: [site.headline, site.role],
+    jobTitle: [...site.identity],
     ...(foundedByteHub && { worksFor: ref(ids.bytehub()) }),
     description: about.description,
     address: {
@@ -118,14 +134,17 @@ function bytehubNode(): Node | undefined {
     "@type": "Organization",
     "@id": ids.bytehub(),
     name: bytehub.title,
-    url: bytehub.liveUrl || undefined,
+    // The company's own address, also while its site is down.
+    url: bytehub.siteUrl || undefined,
     description: bytehub.oneLine,
     founder: ref(ids.person()),
     foundingDate: bytehub.year,
   };
 }
 
-function breadcrumbs(...trail: { name: string; path: string }[]): Node {
+/** The trail to a page, from Home down: the same one its breadcrumb links show. */
+function breadcrumbs(...below: { name: string; path: string }[]): Node {
+  const trail = [{ name: "Home", path: "/" }, ...below];
   return {
     "@type": "BreadcrumbList",
     itemListElement: trail.map(({ name, path }, index) => ({
@@ -149,21 +168,21 @@ function page(type: string, path: string, name: string, extra: Node = {}): Node 
   };
 }
 
-const withoutEmpty = (nodes: (Node | undefined)[]) => nodes.filter((node): node is Node => !!node);
+/** The nodes every page repeats: Sameer, this site and, once its case study is complete, ByteHUB. */
+function siteNodes(): Node[] {
+  const bytehub = bytehubNode();
+  return [personNode(), websiteNode(), ...(bytehub ? [bytehub] : [])];
+}
 
 /** Home shows Sameer's portrait beside the heading, so it's the page's main image too. */
 export function homeJsonLd(): JsonLdGraph {
   return graph(
-    ...withoutEmpty([
-      page("WebPage", "/", SITE_TITLE, {
-        description: SITE_DESCRIPTION,
-        about: ref(ids.person()),
-        primaryImageOfPage: ref(ids.portrait()),
-      }),
-      websiteNode(),
-      personNode(),
-      bytehubNode(),
-    ]),
+    page("WebPage", "/", SITE_TITLE, {
+      description: SITE_DESCRIPTION,
+      about: ref(ids.person()),
+      primaryImageOfPage: ref(ids.portrait()),
+    }),
+    ...siteNodes(),
   );
 }
 
@@ -183,8 +202,9 @@ export function aboutJsonLd(): JsonLdGraph {
         acceptedAnswer: { "@type": "Answer", text: answer },
       })),
     },
-    personNode(),
-    websiteNode(),
+    ...galleryNodes(),
+    breadcrumbs({ name: "About", path: "/about" }),
+    ...siteNodes(),
   );
 }
 
@@ -202,20 +222,23 @@ export function workJsonLd(): JsonLdGraph {
         })),
       },
     }),
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: "Work", path: "/work" }),
+    ...siteNodes(),
   );
 }
 
-/** A case study is an Article about the project; the project is source code when it's public. */
+/** A case study is an Article about the project. */
 export function caseStudyJsonLd(project: Project): JsonLdGraph | undefined {
   if (!completeProjects.includes(project)) return undefined;
   const path = `/work/${project.slug}`;
   const subject: Node = {
+    // Code anyone can read is source code. ByteHUB stays a CreativeWork: Google marks a software
+    // application without a price or ratings as an error, and there are none to state.
     "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": `${base()}${path}#project`,
     name: project.title,
     description: project.oneLine,
-    url: project.liveUrl || project.repoUrl || undefined,
+    url: project.siteUrl || project.repoUrl || undefined,
     ...(project.repoUrl && { codeRepository: project.repoUrl }),
     creator: ref(ids.person()),
     dateCreated: project.year,
@@ -236,13 +259,8 @@ export function caseStudyJsonLd(project: Project): JsonLdGraph | undefined {
       keywords: [...project.tags, ...project.stack].join(", "),
       inLanguage: "en-IN",
     },
-    breadcrumbs(
-      { name: "Home", path: "/" },
-      { name: "Work", path: "/work" },
-      { name: project.title, path },
-    ),
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: "Work", path: "/work" }, { name: project.title, path }),
+    ...siteNodes(),
   );
 }
 
@@ -260,10 +278,11 @@ export function blogJsonLd(posts: Post[]): JsonLdGraph {
         headline: post.title,
         url: `${base()}/blog/${post.slug}`,
         datePublished: post.date,
+        dateModified: post.updated ?? post.date,
       })),
     },
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: notesIndex.title, path: "/blog" }),
+    ...siteNodes(),
   );
 }
 
@@ -276,40 +295,36 @@ export function postJsonLd(post: Post): JsonLdGraph {
       headline: post.title,
       description: post.description,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated ?? post.date,
       url: `${base()}${path}`,
       mainEntityOfPage: `${base()}${path}`,
       image: `${base()}${path}/opengraph-image`,
       author: ref(ids.person()),
       publisher: ref(ids.person()),
-      isPartOf: ref(ids.blog()),
-      keywords: post.tags.join(", "),
+      isPartOf: { "@type": "Blog", "@id": ids.blog(), name: feed.title, url: `${base()}/blog` },
+      articleSection: post.category,
+      keywords: [post.category, ...post.tags].join(", "),
       inLanguage: "en-IN",
     },
-    breadcrumbs(
-      { name: "Home", path: "/" },
-      { name: notesIndex.title, path: "/blog" },
-      { name: post.title, path },
-    ),
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: notesIndex.title, path: "/blog" }, { name: post.title, path }),
+    ...siteNodes(),
   );
 }
 
 export function servicesJsonLd(): JsonLdGraph {
   return graph(
-    page("WebPage", "/services", `Services by ${site.name}`, { description: servicesPage.intro }),
+    page("WebPage", "/services", `Services by ${site.name}`, { description: servicesPage.description }),
     ...services.map((service) => ({
       "@type": "Service",
       "@id": `${base()}/services#${service.slug}`,
       name: service.name,
       serviceType: service.name,
-      description: `${service.summary} ${service.detail}`,
+      description: `${service.summary} ${service.problem}`,
       provider: ref(ids.person()),
       url: `${base()}/services#${service.slug}`,
     })),
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: "Services", path: "/services" }),
+    ...siteNodes(),
   );
 }
 
@@ -319,7 +334,7 @@ export function contactJsonLd(description: string): JsonLdGraph {
       description,
       mainEntity: ref(ids.person()),
     }),
-    personNode(),
-    websiteNode(),
+    breadcrumbs({ name: "Contact", path: "/contact" }),
+    ...siteNodes(),
   );
 }

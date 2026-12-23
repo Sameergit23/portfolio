@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClientWork } from "@/components/sections/client-work";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { ProjectRow } from "@/components/ui/project-row";
@@ -25,7 +26,7 @@ export default function WorkPage() {
   return (
     <>
       <JsonLd data={workJsonLd()} />
-      <Container className="pt-12 pb-section md:pt-16">
+      <Container className="pt-8 pb-section md:pt-10">
         <p className="type-label">
           ({count}) {workIndex.label}
         </p>
@@ -34,7 +35,7 @@ export default function WorkPage() {
           trigger="load"
           text={section.label}
           accentStop
-          className="mt-16 type-display lg:mt-24"
+          className="mt-8 type-display lg:mt-10"
         />
         <Grid className="mt-8">
           <p className="col-span-4 type-body-lg md:col-span-6">{workIndex.intro}</p>
@@ -49,6 +50,7 @@ export default function WorkPage() {
           ))}
         </WorkBrowser>
       </Container>
+      <ClientWork number="01" />
     </>
   );
 }

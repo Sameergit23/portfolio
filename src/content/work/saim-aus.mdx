@@ -13,50 +13,62 @@ stack:
   - "Docker"
   - "Vitest"
 tags:
-  - "Open source"
   - "Auth"
-liveUrl: ""
+status: "open-source"
+statusNote: ""
+problem: "Every project rebuilds login, and one mistake can expose every account."
+contribution: "I designed, built, tested and documented it alone, in three days."
+result:
+  kind: "tested"
+  text: "v1.0.0 passes 135 automated tests at 98% coverage."
+goals:
+  - "One sign-in service any project can host"
+  - "Proven libraries for all security code"
+  - "Tests that block a bad release"
+responsibilities:
+  - "Threat model and design decisions"
+  - "The service, its API and its docs"
+  - "Tests, Docker and releases"
+services:
+  - "authentication"
+  - "backend-apis"
+siteUrl: ""
 repoUrl: "https://github.com/Sameergit23/Saim-AUS"
 cover:
   src: "/images/work/saim-aus/cover.png"
   alt: "Saim-AUS architecture diagram: your app and an admin call the service over HTTPS, and its HTTP layer, core and storage layer connect to PostgreSQL, an in-memory store and SMTP email. Labelled open source, MIT licence, v1.0.0, github.com/Sameergit23/Saim-AUS"
+video:
+  src: "/videos/work/saim-aus.mp4"
+  smallSrc: "/videos/work/saim-aus-small.mp4"
+  label: "Saim-AUS in its Swagger API docs: registering a user, verifying the email, logging in, then calling the profile endpoint with the access token"
+  caption: "Recorded on my computer in the app’s demo mode, with data in memory. Played at 1.5× speed."
 featured: true
 ---
 
-**At a glance**
-
-- Saim-AUS is a free, open-source authentication and authorization service that any project can host and plug into.
-- I built it alone between 22 and 24 September 2026, in TypeScript with Fastify, PostgreSQL, Argon2id and JWTs.
-- Release v1.0.0 has 138 automated tests at about 98% coverage, under the MIT licence.
-
 ## The problem
 
-Almost every app needs user accounts, and most developers build login from scratch each time. It’s one of the easiest places to make a mistake that matters.
+Most developers build login from scratch each time, and one mistake can expose every account.
 
 <Cards
   items={[
     {
       title: "Weak password storage",
-      text: "Fast hashes make stolen password data cheap to crack.",
+      text: "Fast hashes make stolen passwords cheap to crack.",
     },
     {
       title: "Broken sessions",
-      text: "Without rotation, a copied token keeps working, and nobody notices the theft.",
+      text: "A copied token keeps working, and nobody notices.",
     },
     {
       title: "Missing access control",
-      text: "If checks don’t deny by default, users can reach actions they shouldn’t.",
+      text: "Users reach actions they shouldn’t.",
     },
   ]}
 />
 
-<Callout text="One mistake can expose every account, and the same mistakes get repeated in every new project." />
-
-I wanted to solve it once, properly: a free, open-source service that any project can host and plug in.
-
 ## My approach
 
-I treated Saim-AUS as a security product from day one. One service replaces the login code every project rewrites.
+Solve it once, properly, as a service every project can share.
 
 <Merge
   from={["Login in app 1", "Login in app 2", "Login in app 3"]}
@@ -64,53 +76,28 @@ I treated Saim-AUS as a security product from day one. One service replaces the 
   features={["Argon2id passwords", "Rotating refresh tokens", "Roles and permissions", "Two-factor sign-in"]}
 />
 
-I followed the software development life cycle in order, in four phases:
-
 <Steps
   steps={[
     {
       title: "Plan",
-      text: "A requirements spec, a threat model and eight architecture decision records, before any code.",
+      text: "Requirements, a threat model and eight decision records, before any code.",
     },
     {
       title: "Build",
-      text: "Core sign-in, then roles and permissions, in a layer that doesn’t depend on Fastify or the database.",
+      text: "Sign-in, roles and permissions, apart from Fastify and the database.",
     },
     {
       title: "Harden",
-      text: "Account lockout, CSRF protection, security headers, signing-key rotation and a dependency scan.",
+      text: "Lockout, CSRF protection, key rotation and a dependency scan.",
     },
     {
       title: "Prove",
-      text: "138 tests behind a 90% coverage gate, then Swagger docs, Docker and v1.0.0.",
+      text: "135 tests behind a 90% coverage gate, then docs and Docker.",
     },
   ]}
 />
 
-My rule was never to hand-roll security-critical code:
-
-<Cards
-  items={[
-    {
-      title: "Argon2id",
-      text: "Hashes passwords. It’s slow and memory-heavy by design, so stolen hashes are expensive to crack.",
-    },
-    {
-      title: "jose",
-      text: "Signs and verifies the JWTs, and refuses insecure token tricks.",
-    },
-    {
-      title: "otpauth",
-      text: "Generates two-factor codes with the standard authenticator-app algorithm.",
-    },
-    {
-      title: "Fastify + PostgreSQL",
-      text: "Fastify checks incoming data against a schema. PostgreSQL fits users, roles and permissions.",
-    },
-  ]}
-/>
-
-Two-factor sign-in and real email came last.
+I never hand-roll security-critical code: Argon2id hashes passwords, jose signs the tokens, and otpauth makes the two-factor codes.
 
 ## Architecture
 
@@ -144,73 +131,95 @@ flowchart LR
   linkStyle default stroke:#000000
 */}
 
-1. A user signs up. Saim-AUS hashes the password with Argon2id and emails a verification link.
-2. At login it checks the password, plus the authenticator code if two-factor is on. It returns a 15-minute access token and sets a refresh token in a secure cookie.
-3. Your app sends the access token with each request. Guards check the user’s permissions and deny by default.
-4. When the access token expires, the refresh token is swapped for a new pair. Reusing an old refresh token revokes its whole family.
+<Flow
+  label="How a user signs in"
+  steps={[
+    { title: "Sign up", text: "The password is hashed with Argon2id, and a verification link goes out." },
+    { title: "Log in", text: "Password, plus an authenticator code if two-factor is on." },
+    { title: "Use", text: "A 15-minute access token goes with each request. Denied by default." },
+    { title: "Refresh", text: "The refresh token is swapped for a new pair, and the old one is used up." },
+  ]}
+/>
 
-Saim-AUS is headless: it has no screens, and your app supplies the UI. PostgreSQL stores users, roles, permissions, hashed refresh tokens and an audit log. An in-memory store runs the whole service for development and tests, with no database to install.
+That last step is what catches a thief. If someone copies token A and uses it after you:
 
-It ships as a Docker image. One Render blueprint creates the database, generates the secret keys, runs the migrations and adds a health check.
+<Exchange
+  rows={[
+    {
+      who: "Your app",
+      call: "POST /auth/refresh",
+      sends: "with token A",
+      status: "200",
+      means: "You get token B. A is used up.",
+    },
+    {
+      who: "A thief",
+      call: "POST /auth/refresh",
+      sends: "with a copy of token A",
+      status: "401",
+      means: "Reuse spotted, so every refresh token from that sign-in is cancelled.",
+    },
+    {
+      who: "Your app",
+      call: "POST /auth/refresh",
+      sends: "with token B",
+      status: "401",
+      means: "You sign in again, and the thief is locked out.",
+    },
+  ]}
+  caption="Status codes from the real service, run on my computer."
+/>
 
 ## Hard parts and how I solved them
 
 <Challenge
   title="Bugs my tests couldn’t see"
   problem="My in-memory tests passed, but the app failed real requests over HTTP."
+  fix="An empty JSON body now counts as no body, and bad input gets the right 4xx code."
   cause="Browsers often send a JSON content type even with an empty body, so refresh and logout calls were rejected. Malformed requests also returned 500, blaming the server for the client’s mistake."
-  fix="I added a parser that treats an empty JSON body as no body, and mapped bad input to the right 4xx codes."
   lesson="Run the real server early, because in-memory tests skip the HTTP layer."
 />
 
 <Challenge
   title="The v1.0.0 tag pointed at old code"
-  problem="My first release tag, v1.0.0, landed on a very old commit. That release would have shipped only a fraction of the features."
-  cause="I tagged from an out-of-date second copy of the project, and a tag decides exactly which code a release contains."
+  problem="My first release tag landed on a very old commit, with only a fraction of the features."
   fix="I deleted the tag and re-created it on the correct, latest commit."
+  cause="I tagged from an out-of-date second copy of the project, and a tag decides exactly which code a release contains."
   lesson="Tag from the up-to-date folder, and check what a tag points to before trusting it."
 />
 
 <Challenge
   title="Two failed deploys on Render"
-  problem="My first two Render deploys failed."
-  cause={"Render builds in production mode, which skipped development dependencies, including tsx, the tool that runs the app. Then Render read my quoted start command as one program name: “npm run migrate && npm start: not found”."}
-  fix="I made the Docker build install development dependencies anyway. Then I moved the start command into a named script, start:prod, and called it by that name."
+  problem="The app never started. Render skipped a tool it needs, then misread my start command."
+  fix="The Docker build now installs the tools it needs, and one named script starts the app."
+  cause={"Render builds in production mode, which skipped development dependencies, including tsx, the tool that runs the app. Then Render read my quoted start command as one program name: “npm run migrate && npm start: not found”. I moved it into a script, start:prod."}
   lesson="Keep deployment commands simple, because each platform parses them differently."
 />
 
 ## Result
 
-Saim-AUS v1.0.0 is on GitHub under the MIT licence, so anyone can use it, including in commercial projects.
-
 <Stats
   items={[
-    { value: "138", label: "Automated tests" },
+    { value: "135", label: "Automated tests in v1.0.0" },
     { value: "~98%", label: "Test coverage" },
     { value: "90%", label: "Coverage CI requires" },
     { value: "8", label: "Decision records" },
   ]}
 />
 
-What Saim-AUS does today:
-
 <Checklist
   items={[
     "Sign-up with email verification, login, logout and password reset",
-    "Argon2id password hashing and account lockout after repeated failures",
-    "15-minute access tokens and rotating refresh tokens with theft detection",
-    "Roles and permissions, denied by default, with an admin API",
-    "Two-factor sign-in with an authenticator app and recovery codes",
+    "Account lockout after repeated failures",
+    "Rotating refresh tokens with theft detection",
+    "Roles and permissions, with an admin API",
+    "Two-factor sign-in with recovery codes",
     "CSRF protection, security headers and signing-key rotation",
   ]}
 />
 
-It ships with a requirements spec, a threat model, deployment guides, Swagger API docs and a Docker image. It shows I can design security-critical software, test it properly and document every decision.
-
-I wrote up the build in more depth, with code, in [How I built Saim-AUS](/blog/how-i-built-saim-aus).
+The longer story, with code, is in [How I built Saim-AUS](/blog/how-i-built-saim-aus).
 
 ## What I’d do differently
 
-I’d run the dependency scan from the first commit. It only arrived in the hardening phase, where it flagged known holes in Fastify v4 and forced an upgrade to v5.
-
-I’d also let CI create release tags from main, so no stale local copy can tag the wrong commit. Both changes move a manual check into automation, where it can’t be forgotten.
+I’d run the dependency scan from the first commit, because it arrived late and forced an upgrade to Fastify v5. I’d also let CI create release tags, so no stale copy can tag the wrong commit.

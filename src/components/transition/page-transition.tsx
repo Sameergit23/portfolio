@@ -1,7 +1,7 @@
 "use client";
 
 import { useAnimate } from "motion/react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   createContext,
   use,
@@ -12,6 +12,7 @@ import {
 } from "react";
 import { DURATION, EASE } from "@/lib/motion";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
+import { useCurrentPath } from "@/lib/use-current-path";
 
 /** DESIGN.md › Motion: the wipe is 900ms, half to cover the old page and half to uncover the new. */
 const HALF = DURATION.slow / 2;
@@ -40,7 +41,7 @@ export function usePageTransition(): PageTransition | null {
  */
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const phase = useRef<Phase>("idle");
   const skipNext = useRef(false);

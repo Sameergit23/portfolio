@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import {
   createContext,
   use,
@@ -18,6 +17,7 @@ import {
 import { useMenu } from "@/components/shell/menu-provider";
 import { lockScroll } from "@/lib/scroll-lock";
 import type { PaletteCommandsProps } from "./palette-commands";
+import { useCurrentPath } from "@/lib/use-current-path";
 
 export type PaletteProject = {
   slug: string;
@@ -120,7 +120,7 @@ type CommandPaletteProviderProps = {
  */
 export function CommandPaletteProvider({ projects, posts, children }: CommandPaletteProviderProps) {
   const menu = useMenu();
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const [open, setOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
   const [ask, setAsk] = useState<{ openChat: () => void } | null>(null);

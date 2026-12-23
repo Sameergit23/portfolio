@@ -5,15 +5,15 @@ import { ProjectForm } from "./project-form";
 
 const HEADING_ID = "project-form-heading";
 
-/** /contact › for clients: the "Have a project?" heading, which also names the form. */
+/** /contact › for clients: the "Start a project" heading, which also names the form. */
 export function ProjectBlock({ className }: { className?: string }) {
   const { label, heading } = contactPage.project;
 
   return (
     <section className={cn("border-t border-ink pt-6", className)}>
       <p className="type-label">{label}</p>
-      <RevealText id={HEADING_ID} text={heading} className="mt-8 type-h2" />
-      <ProjectForm labelledBy={HEADING_ID} className="mt-12" />
+      <RevealText id={HEADING_ID} text={heading} className="mt-6 type-h2" />
+      <ProjectForm labelledBy={HEADING_ID} className="mt-8" />
     </section>
   );
 }

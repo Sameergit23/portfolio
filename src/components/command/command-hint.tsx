@@ -17,7 +17,7 @@ export function CommandHint({ className }: { className?: string }) {
       aria-haspopup="dialog"
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
-        "h-11 items-center border border-ink px-2 font-mono text-[11px] leading-none font-medium tracking-[0.06em] uppercase transition-colors hover:bg-ink hover:text-paper",
+        "wipe relative h-11 items-center border border-ink px-2 font-mono text-[11px] leading-none font-medium tracking-[0.06em] uppercase transition-colors hover:text-paper",
         className,
       )}
     >

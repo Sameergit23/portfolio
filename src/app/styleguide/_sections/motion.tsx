@@ -23,9 +23,13 @@ export function MotionSection() {
           { term: "ease-standard", detail: <code>cubic-bezier(0.22, 1, 0.36, 1)</code> },
           {
             term: "Durations",
-            detail: `fast ${ms(DURATION.fast)} · base ${ms(DURATION.base)} · slow ${ms(DURATION.slow)} · reduced ${ms(DURATION.reduced)}`,
+            detail: `fast ${ms(DURATION.fast)} · draw ${ms(DURATION.draw)} · base ${ms(DURATION.base)} · slow ${ms(DURATION.slow)} · reduced ${ms(DURATION.reduced)}`,
           },
           { term: "Hover", detail: `${ms(DURATION.fast)} colour change; row arrows slide 4px, card images zoom to 1.03` },
+          {
+            term: "Drawn hover",
+            detail: `${ms(DURATION.draw)} · buttons fill from the left, rows from their top rule, “Case study” underlines, arrows re-enter, + and × turn`,
+          },
           {
             term: "Heading reveal",
             detail: (
@@ -41,6 +45,14 @@ export function MotionSection() {
             detail: `Draw top to bottom over ${ms(DURATION.slow)}, ${ms(STAGGER.gridLine)} apart, on the first page load only`,
           },
           { term: "Proof stats", detail: `Fade and rise once in view, ${ms(STAGGER.stat)} apart` },
+          {
+            term: "Case study film",
+            detail: "Plays over its still cover while on screen, loops, always has Pause; no autoplay with reduced motion or data saving",
+          },
+          {
+            term: "Case study story",
+            detail: `Flow, MessageDemo, Exchange · ${ms(STAGGER.step)} a step, once in view, under five seconds`,
+          },
           { term: "Page change", detail: `Accent wipe, ${ms(DURATION.slow)} in all` },
           {
             term: "Menu",

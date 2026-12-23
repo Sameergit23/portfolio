@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import Script from "next/script";
+import { ClickTracker } from "@/components/analytics/click-tracker";
 import { VercelAnalytics } from "@/components/analytics/vercel-analytics";
 import { AskAboutMe } from "@/components/chat/ask-about-me";
 import { CommandPaletteProvider } from "@/components/command/command-palette";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </PageTransitionProvider>
           </MotionProvider>
         </ThemeProvider>
+        {(umamiWebsiteId || onVercel) && <ClickTracker />}
         {umamiWebsiteId ? (
           // data-domains: only the live site is counted, not local or preview visits.
           <Script

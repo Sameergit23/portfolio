@@ -1,0 +1,74 @@
+---
+title: "How we built a five-agent AI system in five days"
+description: "Four people, one contract and five AI agents that turn a sentence into a delivery plan. How NexusAI works, how it survives an AI outage, and what broke."
+date: "2027-01-19"
+category: "Artificial Intelligence"
+tags:
+  - "AI agents"
+  - "Python"
+  - "Hackathon"
+project: "nexusai"
+services:
+  - "ai-features"
+# Draft: Sameer checks every fact, then sets the date and draft: false.
+draft: true
+---
+
+{/*
+  Sources: github.com/Sameergit23/NexusAI (backend/agents, docs/ARCHITECTURE.md) and the case study.
+  To confirm before publishing: that the teammates are happy to be mentioned, by name or not.
+*/}
+
+At the FAR AWAY 2026 hackathon, four of us built NexusAI between 8 and 12 June. You type a goal in plain English, such as “deliver 10 packages across Pune with 2 vehicles”. Five agents plan it, route it, message the customers and report what it saved. I was the lead developer.
+
+It’s a prototype. It ran a full demo, but no business runs on it.
+
+## Five agents, one job each
+
+<Flow
+  label="What the five agents do"
+  steps={[
+    { title: "Orchestrator", text: "Reads the goal and decides which agent runs next." },
+    { title: "Planner", text: "Finds the addresses and groups them into zones." },
+    { title: "Optimizer", text: "Orders the stops on real roads." },
+    { title: "Communicator", text: "Writes each customer an arrival time." },
+    { title: "Analytics", text: "Adds up distance, time, CO₂ and cost." },
+  ]}
+/>
+
+Only two of them need a language model: the Orchestrator, to decide, and the Communicator, to write. The Planner uses a map lookup and k-means clustering. The Optimizer uses OSRM, an open-source routing engine. Analytics is arithmetic. Work that can be exact doesn’t need a model.
+
+## The model calls tools, not the other way round
+
+The Orchestrator gives the model four tools and a goal. The model picks one, our code runs it, and the result goes back so the model can choose again. Its instructions fix the order that matters: plan first, report last. A limit of 10 steps stops a run that goes in circles.
+
+## A demo that can’t depend on one API
+
+A rate limit or a bad network can end a live demo. So the Orchestrator has three ways to finish:
+
+<Steps
+  steps={[
+    { title: "Claude", text: "Runs the agents by calling tools." },
+    { title: "Gemini", text: "Takes over if Claude fails." },
+    { title: "Fixed steps", text: "The same agents, in order, with no AI at all." },
+  ]}
+/>
+
+The last one needs no API keys. Emails work the same way: without a key, they’re simulated.
+
+## What broke
+
+**One slow lookup froze everything.** The address library waits for each answer, and its free map service allows one request a second. The code paused with `time.sleep(1)` inside an async server, so every other request waited too. Moving the lookup to a thread fixed it:
+
+```python
+# backend/agents/planner.py (trimmed)
+location = await asyncio.to_thread(geolocator.geocode, delivery["address"])
+```
+
+**Four branches, four versions of the truth.** Each of us rebuilt a part on our own branch, and merged code didn’t always match what the Orchestrator expected. An integration test now checks the routing between agents.
+
+## What I’d keep, and what I’d change
+
+I’d keep the written contract: every tool’s input and output, agreed before anyone writes an agent. I’d build the fallback on the first day instead of the last, and I’d connect the database early, because runs kept in memory disappear on a restart.
+
+The [NexusAI case study](/work/nexusai) has a recording of a full run, and the code is on [GitHub](https://github.com/Sameergit23/NexusAI).

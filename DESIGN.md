@@ -4,9 +4,11 @@
 - Sameer Akhtar, full-stack developer from Indore, India. BCA student at SAGE University (finishing Jan 2027).
 - Builds web and mobile apps: Next.js, React, TypeScript, Tailwind, React Native, Node.js, Express, MongoDB, PostgreSQL, Stripe, Razorpay.
 - Founder of ByteHUB (bytehubnet.com), a training and internship platform for students. Teaches 55+ students offline. Research & Innovation Certificate from the CMD of SAGE University. Smart India Hackathon 2026 participant.
-- Audience: recruiters (fresher roles) AND freelance clients, equally. Every page ends with two actions: "Start a project" (primary) and "Download résumé" (secondary).
-- Hero line: "I build web & mobile apps end to end."
-- Links: github.com/Sameergit23, linkedin.com/in/saim23, email hello@sameerakhtar.com (placeholder).
+- Identity, in this order everywhere: Founder & CEO of ByteHUB, full-stack developer, product builder.
+- Audience: freelance clients first, and recruiters (fresher roles). Every page ends with two actions: "Start a project" (primary) and "Download résumé" (secondary).
+- Hero line: "I'm Sameer Akhtar. I build digital products that solve real problems."
+- Teaching offline (55+ students) and ByteHUB's cohorts are separate: never add their numbers together.
+- Links: github.com/Sameergit23, linkedin.com/in/saim23, email hello@sameerakhtar.com.
 
 ## Style rules
 - International Typographic Style. One grid, one type family system, one accent colour.
@@ -54,26 +56,48 @@
 - Tag: 1px border, mono 11px uppercase, 5px 9px padding. Filled tag (ink bg) for "Live product".
 - Section header: 1px ink top rule, mono number in accent, h2 title, mono count on the right like "(04)".
 - Project row: number | name (Inter Tight 28-44px) | one-line description | tags + arrow. Hover: row inverts to ink bg, number and arrow turn accent.
-- Project card: 16:10 surface image box with 1px border and mono number top-left, then name, "Case study →", one line, tags.
-- Proof stat: big Inter Tight number (56px) + mono label. Only real numbers.
+- Project card: 16:10 surface image box with 1px border and mono number top-left, then name and status tag, the problem in one sentence, three ruled rows (My part, the result, Stack) and links: Case study, Live site (only while it's live), GitHub (only when public).
+- Result label: every result says what kind of evidence it is: Production result, Tested result, Prototype demo or Progress so far.
+- Highlight: big Inter Tight value (56px) + mono label. Only real numbers.
+- Disclosure: a line with a + that turns into a ×, on a native <details>. For questions and service details.
+- Filter toggle: tag type at 44px tall, ink when pressed. Shows only with two or more choices.
+- Gallery: 16:10 photos two across, a "View" chip bottom-right, a title and one line under each. The lightbox is a full paper screen: counter and Close on top, caption and arrows below.
+- Breadcrumbs: mono label, "Home / Work / ByteHUB", at the top of case studies and articles. Phones leave out the last part: the heading is right below.
+- Article cover: 16:10 with a 1px border, from 768px. Phones go straight to the text.
+- Contents list: beside an article from 1024px (it stays in view), folded above it below that.
+- Reading progress: a 4px accent line along the top of an article, moved only by scrolling.
+- CTA strip: one h3 line between 1px rules with an arrow, closing a case study or article. Not red.
 - Footer: ink block, display line "Let's build something.", email, both buttons, GitHub/LinkedIn, © line.
 
 ## Layout and navigation
-- Top bar on every page: name + "Full-stack developer" (links home) | "Indore, IN — HH:MM IST" live clock | "Résumé ↓" + Menu button.
-- Full-screen menu: accent bg, white text, giant numbered links 01 Home, 02 Work, 03 About, 04 Services, 05 Contact, 06 Blog; side column with badge, email, socials. Close button + Esc closes.
+- Top bar on every page: name + "Full-stack developer" (links home). From 1024px: links to Home, Work, About, Services, Blog, Contact and Résumé ↓ (the current page underlined), then search and Light/Dark. Below that: the clock (from 768px) and the Menu button.
+- Full-screen menu (below 1024px): accent bg, white text, giant numbered links 01 Home, 02 Work, 03 About, 04 Services, 05 Blog, 06 Contact; side column with badge, email, socials. Close button + Esc closes.
+- Home, in order: hero, highlights, featured projects, the story behind ByteHUB, client work, testimonials (hidden while there are none), services, how we work, achievements, writing, questions, start here.
+- The "Indore, IN — HH:MM IST" clock also sits beside the © in the footer, with "Back to top".
+- Section numbers close up when a section has nothing to show.
 - Routes: / , /work , /work/[slug] , /about , /services , /contact , /blog , /blog/[slug].
 
 ## Motion
 - Easing: cubic-bezier(0.22, 1, 0.36, 1) for everything. Precise, never bouncy.
-- Hover 200ms. Heading reveal 600ms, line by line from a mask, 80ms stagger.
+- Hover 200ms. Hovers that draw or slide run 400ms: this easing is 97% done halfway, so they read as 200ms.
+- Drawn hovers: a button fills with its hover colour from the left, a project or post row fills down from its top rule, "Case study" underlines from the left, arrows re-enter along their own direction, + and × make a quarter turn.
+- Drawn states: an ink rule along the focused field, the Light/Dark block slides across, the check on "Copied" draws itself, nine 4px squares pulse beside "Sending…" and "Thinking…".
+- Project cards play the project's film over the cover while a mouse is on the card (no touch, reduced motion or data saving).
+- Home's "Start a project" leans up to 6px towards a mouse pointer. One button on the site does this.
+- Project cards and photos rise in as they scroll into view, like the ruled lists.
+- Case study films: silent 16:10 recordings (and one phone film) that play over the cover while on screen, loop, and always have a Pause button; a 4px accent line shows how far along they are. Captions say how each was made. No autoplay with reduced motion or data saving.
+- Case study stories: in Flow a 12px accent square travels from step to step, 600ms a step, and lands on the accent one; MessageDemo and Exchange tell theirs at the same pace. They play once, under five seconds, with a Replay button where something moves.
+- Case study text stays short: a step or card is one sentence, and the cause and lesson of a hard part sit behind "The full story".
+- Heading reveal 600ms, line by line from a mask, 80ms stagger.
 - Page change: solid accent block wipes across, 900ms total. Grid lines draw top to bottom on first load.
 - Menu: overlay slides down 600ms, links rise in order with 60ms stagger.
 - prefers-reduced-motion: opacity fades only, 150ms.
 
 ## Content: projects
-| no | slug     | name     | one line                                   | tags                 |
-| 01 | bytehub  | ByteHUB  | Training & internship platform for students | Founder, Live product |
-| 02 | saim-aus | Saim-AUS | Open-source authentication system           | Open source, Auth     |
-| 03 | hey      | Hey      | Real-time messaging app                     | Real-time, Messaging  |
-| 04 | nexusai  | NexusAI  | Multi-model AI platform                     | AI, Multi-model       |
+| no | slug     | name     | one line                                    | status, then tags             |
+| 01 | bytehub  | ByteHUB  | Training & internship platform for students | Launched 2026, Founder, EdTech |
+| 02 | saim-aus | Saim-AUS | Open-source authentication service          | Open source, Auth              |
+| 03 | hey      | Hey      | Real-time messaging app                     | In progress, Real-time, Messaging |
+| 04 | nexusai  | NexusAI  | Five AI agents that run an operation        | Prototype, AI, Hackathon       |
+ByteHUB's status goes back to "live" (Live product, with a Live site link) once bytehubnet.com is up.
 Featured on Home: ByteHUB, Saim-AUS, NexusAI.

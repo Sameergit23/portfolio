@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 
 const noSubscribe = () => () => {};
@@ -17,13 +17,15 @@ type ThemeToggleProps = {
 // wait for hydration, when the stored choice is known in React.
 const SEGMENTS = {
   default: {
-    light: "bg-ink text-paper dark:bg-transparent dark:text-ink",
-    dark: "text-ink dark:bg-ink dark:text-paper",
+    light: "text-paper dark:text-ink",
+    dark: "text-ink dark:text-paper",
+    block: "bg-ink",
     border: "border-ink",
   },
   inverse: {
-    light: "bg-paper text-accent dark:bg-transparent dark:text-paper",
-    dark: "text-paper dark:bg-paper dark:text-accent",
+    light: "text-accent dark:text-paper",
+    dark: "text-paper dark:text-accent",
+    block: "bg-paper",
     border: "border-paper",
   },
 } as const;
@@ -35,28 +37,48 @@ const THEMES = [
 
 /**
  * Light | Dark segmented control: mono 11px uppercase, 1px border, 44px tall like the Menu
- * button. Choosing a part stores it (next-themes); until then the site follows the OS.
+ * button. One filled block sits under the selected part and slides across when the other is
+ * chosen. Choosing a part stores it (next-themes); until then the site follows the OS.
+ *
+ * The block after "heavy-dragonfly-92" by Pradeepsaranbishnoi (MIT):
+ * https://uiverse.io/Pradeepsaranbishnoi/heavy-dragonfly-92
  */
 export function ThemeToggle({ tone = "default", className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  // Set by the first switch made here, so the block doesn't slide in on page load. It's an
+  // animation rather than a transition because next-themes turns transitions off while it swaps
+  // the colours (disableTransitionOnChange in the root layout).
+  const [switched, setSwitched] = useState(false);
   const styles = SEGMENTS[tone];
+
+  const choose = (value: string) => {
+    if (value !== resolvedTheme) setSwitched(true);
+    setTheme(value);
+  };
 
   return (
     <div
       role="group"
       aria-label="Colour theme"
-      className={cn("inline-flex h-11 border", styles.border, className)}
+      className={cn("relative isolate inline-grid h-11 grid-cols-2 border", styles.border, className)}
     >
-      {THEMES.map(({ value, label }, index) => (
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-y-0 left-0 -z-10 w-1/2 dark:translate-x-full",
+          switched && "animate-slide-from-right dark:animate-slide-from-left",
+          styles.block,
+        )}
+      />
+      {THEMES.map(({ value, label }) => (
         <button
           key={value}
           type="button"
           aria-pressed={hydrated ? resolvedTheme === value : undefined}
-          onClick={() => setTheme(value)}
+          onClick={() => choose(value)}
           className={cn(
-            "inline-flex h-full items-center px-3 font-mono text-[11px] leading-none font-medium tracking-[0.06em] uppercase underline-offset-4 hover:underline",
-            index > 0 && cn("border-l", styles.border),
+            "inline-flex h-full items-center justify-center px-3 font-mono text-[11px] leading-none font-medium tracking-[0.06em] uppercase underline-offset-4 hover:underline",
             styles[value],
           )}
         >

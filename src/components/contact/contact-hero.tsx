@@ -4,7 +4,7 @@ import { RevealText } from "@/components/ui/reveal-text";
 import { TextLink } from "@/components/ui/text-link";
 import { contactPage } from "@/content/contact";
 import { site } from "@/content/site";
-import { getBookingUrl } from "@/lib/booking";
+import { getBookingUrl, getWhatsAppUrl } from "@/lib/booking";
 import { CopyButton } from "./copy-button";
 
 type DirectOption = {
@@ -18,25 +18,29 @@ type DirectOption = {
 
 /**
  * /contact top: the display heading, the email as a huge link with a Copy button beside it,
- * then a row of direct options. "Book a call" shows only when NEXT_PUBLIC_BOOKING_URL is set.
+ * then a row of direct options. The call and WhatsApp links show only once they're set up (.env.example).
  */
 export function ContactHero() {
   const [emailUser, emailDomain] = site.email.split("@");
   const bookingUrl = getBookingUrl();
+  const whatsAppUrl = getWhatsAppUrl();
   const options: DirectOption[] = [
+    ...(bookingUrl
+      ? [{ label: "Book a free 20-minute call", href: bookingUrl, arrow: "up-right" as const }]
+      : []),
+    ...(whatsAppUrl ? [{ label: "WhatsApp", href: whatsAppUrl, arrow: "up-right" as const }] : []),
     ...site.social.map(({ label, href }) => ({ label, href, arrow: "up-right" as const })),
     { label: "Résumé", ...site.resume },
-    ...(bookingUrl ? [{ label: "Book a call", href: bookingUrl, arrow: "up-right" as const }] : []),
   ];
 
   return (
-    <Container as="header" className="pt-12 pb-section md:pt-16">
+    <Container as="header" className="pt-8 pb-section md:pt-10">
       <RevealText
         as="h1"
         trigger="load"
         text={contactPage.heading}
         accentStop
-        className="mt-16 type-display lg:mt-24"
+        className="mt-8 type-display lg:mt-10"
       />
       {/* On phones the address wraps after the @ and the button drops below it. */}
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-10">

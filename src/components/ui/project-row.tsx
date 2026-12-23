@@ -6,11 +6,11 @@ import { Grid } from "./grid";
 import { ProjectTags } from "./project-tags";
 
 // The row is "engaged" while hovered or while its link has keyboard focus (DESIGN.md hover,
-// extended to the keyboard): it inverts to ink. The arrow turns accent; the number turns paper
+// extended to the keyboard): it inverts to ink, the
+// top rule growing down over it (wipe-down in globals.css). The arrow turns accent; the number turns paper
 // like the rest of the text, because accent text on ink is under 4.5:1 in both themes (4.1 and
 // 3.2). The arrow is an icon, which only needs 3:1.
-const ROW_ENGAGED =
-  "hover:bg-ink hover:text-paper has-[:focus-visible]:bg-ink has-[:focus-visible]:text-paper";
+const ROW_ENGAGED = "wipe wipe-down hover:text-paper has-[:focus-visible]:text-paper";
 const TO_ACCENT = "group-hover:text-accent group-has-[:focus-visible]:text-accent";
 const TO_PAPER = "group-hover:text-paper group-has-[:focus-visible]:text-paper";
 

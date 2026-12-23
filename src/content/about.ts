@@ -45,6 +45,7 @@ export const about = {
 export const aboutSections = {
   timeline: { title: "Timeline" },
   recognition: { title: "Recognition" },
+  gallery: { title: "Gallery" },
   outsideCode: { title: "Outside code" },
   questions: { title: "Questions" },
 };
@@ -76,6 +77,11 @@ export const questions: Question[] = [
       "Every project gets a fixed quote after a free 20-minute call. I explain the approach and its benefits first, then we agree the price.",
   },
   {
+    question: "What do I get at the end?",
+    answer:
+      "A working product on your own domain, its code, and a handover that explains how to run it. You see a demo every week on the way there.",
+  },
+  {
     question: "What do you build with?",
     answer:
       "Next.js and TypeScript for the web, React Native for mobile, Node.js and Express for APIs, MongoDB or PostgreSQL for data, and Stripe, Razorpay or Cashfree for payments.",
@@ -86,6 +92,20 @@ export const questions: Question[] = [
   },
 ];
 
+/** Home › Questions: what a client asks first, in this order. */
+const CLIENT_QUESTIONS = [
+  "Do you take freelance projects?",
+  "How do you price a project?",
+  "What do I get at the end?",
+  "How fast do you reply?",
+];
+
+export const homeQuestions = CLIENT_QUESTIONS.map((wanted) => {
+  const found = questions.find(({ question }) => question === wanted);
+  if (!found) throw new Error(`src/content/about.ts has no question "${wanted}".`);
+  return found;
+});
+
 export type TimelineEntry = {
   /** A year (or month and year), or FILL until it's known. */
   year: string;
@@ -95,10 +115,13 @@ export type TimelineEntry = {
 /** About › 01 Timeline, newest first. */
 export const timeline: TimelineEntry[] = [
   { year: "Jan 2027", event: "Graduating with a BCA from SAGE University" },
+  { year: "Nov 2026", event: "Launched ByteHUB’s website" },
+  { year: "Sep 2026", event: "Released Saim-AUS, an open-source authentication service" },
+  { year: "Jun 2026", event: "Lead developer of NexusAI at the FAR AWAY 2026 hackathon" },
   { year: "2026", event: "Smart India Hackathon 2026" },
   { year: "2026", event: "Founded ByteHUB" },
   { year: "2025", event: "Research & Innovation Certificate from the CMD of SAGE University" },
-  { year: "2024", event: "Freelance web development on Upwork" },
+  { year: "2024", event: "Freelance web development on Upwork, May to December" },
   { year: "Jun 2024", event: "Started BCA at SAGE University" },
 ];
 

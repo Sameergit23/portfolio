@@ -16,6 +16,11 @@ export function getCommandData(): { projects: PaletteProject[]; posts: PalettePo
     // Drafts are already left out of production builds (src/content/posts.ts).
     posts: posts
       .slice(0, LATEST_POSTS)
-      .map(({ slug, title, date, tags }) => ({ slug, title, date: formatDate(date), tags })),
+      .map(({ slug, title, date, category, tags }) => ({
+        slug,
+        title,
+        date: formatDate(date),
+        tags: [category, ...tags],
+      })),
   };
 }
