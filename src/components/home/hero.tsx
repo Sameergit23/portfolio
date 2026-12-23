@@ -1,5 +1,6 @@
 import { Magnetic } from "@/components/motion/magnetic";
 import { HeroPortrait } from "@/components/portrait/hero-portrait";
+import { PortraitPreload } from "@/components/portrait/portrait-preload";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ export function Hero() {
   return (
     // Clipped at the sides only: the portrait's objects may reach past the page's edge as they move.
     <section className="relative isolate overflow-x-clip">
+      <PortraitPreload />
       <GridLines />
       <Container className="pt-6 pb-section md:pt-8">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

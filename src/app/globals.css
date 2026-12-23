@@ -80,6 +80,8 @@
     /* The 3D portrait's shadows (portrait.css), the only ones on the site. */
     --shade: rgb(10 10 10 / 0.26);
     --portrait-contact: 0.42;
+    /* Its paper until the picture of it arrives: the picture's own tone, in both themes. */
+    --portrait-paper: #e4002b;
   }
 
   [data-theme="dark"] {

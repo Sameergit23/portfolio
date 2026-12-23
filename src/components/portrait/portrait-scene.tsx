@@ -5,10 +5,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { heroPortrait } from "@/content/home";
 import { FlipCard } from "./flip-card";
 import { FloatingObjects, FloatingShadows } from "./floating-objects";
+import { PORTRAIT_SIZES } from "./portrait-sizes";
 import { useParallax } from "./use-parallax";
-
-/** How wide the frame renders: 4 of 12 columns from 1024px, 3 of 8 from 768px, up to 416px below. */
-const SIZES = "(min-width: 1440px) 452px, (min-width: 1024px) 32vw, (min-width: 768px) 33vw, min(92vw, 436px)";
 
 type PortraitSceneProps = {
   flipped: boolean;
@@ -44,7 +42,8 @@ const neverChanges = () => () => {};
  */
 export function PortraitScene({ flipped, onFlip, original, wantsOriginal, motion, moving }: PortraitSceneProps) {
   const scene = useRef<HTMLDivElement>(null);
-  const [onScreen, setOnScreen] = useState(true);
+  // Still until it's seen: on phones it starts below the first screen.
+  const [onScreen, setOnScreen] = useState(false);
   const [lit, setLit] = useState(false);
   const [originalLoaded, setOriginalLoaded] = useState(false);
   const lowPowered = useSyncExternalStore(neverChanges, isLowPowered, () => false);
@@ -83,13 +82,23 @@ export function PortraitScene({ flipped, onFlip, original, wantsOriginal, motion
             <>
               <div className="portrait-paper border border-ink">
                 <div className="portrait-sheet">
-                  <Image src={heroPortrait.paper.red} alt="" fill sizes={SIZES} loading="eager" className="object-cover" />
+                  {/* The paper and the portrait are lazy, so on phones they start after the text's styles
+                      but, for the portrait, before the scripts. Larger screens preload them
+                      (portrait-preload.tsx). */}
+                  <Image
+                    src={heroPortrait.paper.red}
+                    alt=""
+                    fill
+                    sizes={PORTRAIT_SIZES}
+                    loading="lazy"
+                    className="object-cover"
+                  />
                   {wantsOriginal && (
                     <Image
                       src={heroPortrait.paper.original}
                       alt=""
                       fill
-                      sizes={SIZES}
+                      sizes={PORTRAIT_SIZES}
                       loading="eager"
                       onLoad={() => setOriginalLoaded(true)}
                       data-loaded={originalLoaded}
@@ -108,8 +117,8 @@ export function PortraitScene({ flipped, onFlip, original, wantsOriginal, motion
                     alt={heroPortrait.alt}
                     width={heroPortrait.width}
                     height={heroPortrait.height}
-                    sizes={SIZES}
-                    loading="eager"
+                    sizes={PORTRAIT_SIZES}
+                    loading="lazy"
                     fetchPriority="high"
                     className="relative h-auto w-full"
                   />

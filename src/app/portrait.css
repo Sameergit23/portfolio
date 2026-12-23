@@ -86,6 +86,7 @@
   .portrait-sheet {
     position: absolute;
     inset: -2.3cqw;
+    background: var(--portrait-paper);
     transform: translate(calc(var(--px) * -0.7cqw), calc(var(--py) * -0.5cqw));
     will-change: transform;
     animation: portrait-paper-in var(--duration-base) var(--ease-standard) both;
@@ -313,6 +314,17 @@
     .portrait-object,
     .portrait-scene[data-flipped="true"] .portrait-object {
       transition: opacity var(--duration-reduced) var(--ease-standard);
+    }
+  }
+
+  /* Phones: the portrait starts below the first screen, where an entrance would play unseen. */
+  @media (width < 48rem) {
+    .portrait-sheet,
+    .portrait-figure,
+    .portrait-cast,
+    .portrait-drop,
+    .portrait-object > * {
+      animation: none;
     }
   }
 }

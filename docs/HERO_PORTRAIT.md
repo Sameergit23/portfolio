@@ -26,6 +26,7 @@ A different photo needs its own cutout with the same 736 x 978 framing, or new n
 
 - **Mouse:** the card follows the pointer anywhere in the hero. A click flips it, Escape flips it back.
 - **Touch:** a tap flips it, a sideways drag tilts it, an up or down drag scrolls the page.
+- **Phones:** it starts below the first screen, so its pictures load after the text's styles, there is no entrance, and floating starts when it comes into view. Larger screens load the two main pictures early (`portrait-preload.tsx`).
 - **Keyboard and screen readers:** the Flip portrait button does the same as a click. Only the side that faces the visitor is read.
 - **Reduced motion:** no tilt and no floating unless the visitor presses Play. The flip is a short fade.
 - **No JavaScript:** the finished picture, without controls.
