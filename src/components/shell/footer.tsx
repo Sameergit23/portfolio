@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { RevealText } from "@/components/ui/reveal-text";
 import { TextLink } from "@/components/ui/text-link";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { Clock } from "./clock";
 import { FooterStartProject } from "./footer-start-project";
 
@@ -17,11 +18,16 @@ const [emailUser, emailDomain] = site.email.split("@");
 export const FOOTER_BLOCK =
   "bg-ink text-paper focus-ring-paper dark:border-t dark:border-ink dark:bg-surface dark:text-ink dark:[--focus-ring:var(--ink)]";
 
+type FooterProps = {
+  /** "Ask about me" floats in the bottom right corner, so the last row ends above it. */
+  roomForChat?: boolean;
+};
+
 /** DESIGN.md footer: the closing line, email, both actions and social links. */
-export function Footer() {
+export function Footer({ roomForChat = false }: FooterProps) {
   return (
     <footer className={FOOTER_BLOCK}>
-      <Container className="pt-section pb-8">
+      <Container className={cn("pt-section", roomForChat ? "pb-24" : "pb-8")}>
         <p className="type-label">Contact</p>
         {/* The full stop sits on a dark block in both themes, so it takes the dark theme's accent:
             #E4002B on ink is only 4.1:1. Two lines, so they reveal one after the other. */}

@@ -62,6 +62,7 @@
 - Disclosure: a line with a + that turns into a ×, on a native <details>. For questions and service details.
 - Filter toggle: tag type at 44px tall, ink when pressed. Shows only with two or more choices.
 - Gallery: 16:10 photos two across, a "View" chip bottom-right, a title and one line under each. The lightbox is a full paper screen: counter and Close on top, caption and arrows below.
+- "Ask about me" button (only with an AI key): fixed bottom right, 44px, ink with a paper outline so it shows on the footer too. The footer's last row ends above it.
 - Breadcrumbs: mono label, "Home / Work / ByteHUB", at the top of case studies and articles. Phones leave out the last part: the heading is right below.
 - Article cover: 16:10 with a 1px border, from 768px. Phones go straight to the text.
 - Contents list: beside an article from 1024px (it stays in view), folded above it below that.

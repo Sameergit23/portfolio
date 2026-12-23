@@ -1,6 +1,6 @@
 # Test report
 
-Run on 23 December 2026 against the production build on this computer (`npm run build`, then `npm run start` on port 3100). Nothing here was measured on the live site unless it says so. The project has no automated test suite; browser checks were scripted in Chrome for this report. The form and no-JavaScript checks ran before the last layout fix (article covers on phones), which doesn't touch them.
+Run on 23 December 2026 against the production build on this computer (`npm run build`, then `npm run start` on port 3100), and then on the live site after it was released the same day (see "On the live site"). The project has no automated test suite; browser checks were scripted in Chrome for this report. The form and no-JavaScript checks ran before the last layout fix (article covers on phones), which doesn't touch them.
 
 ## Results
 
@@ -18,7 +18,20 @@ Run on 23 December 2026 against the production build on this computer (`npm run 
 | Titles, descriptions, headings, canonicals, structured data links | 11 pages, no problems |
 | Without JavaScript, and with reduced motion | 12 pages each: all text shows, no film plays by itself |
 
-## Lighthouse
+## On the live site
+
+| Check | Result |
+| --- | --- |
+| React error #418 on Home | Gone, in all seven set-ups that showed it before |
+| Console errors on eight other pages | None |
+| Links | 153 addresses, all work |
+| Menus, keyboard, theme, gallery, films, article tools | 28 of 29. "Back to top" was covered by the chat button |
+| Titles, descriptions, headings, structured data | No problems |
+| Drafts and unknown addresses | 404 |
+| Lighthouse on phones | Home 96, About 94, article 96, Contact 99. 100 for everything else |
+| Lighthouse on desktop, Home | 100 in every category |
+
+## Lighthouse on this computer
 
 Performance / Accessibility / Best practices / SEO
 
@@ -38,11 +51,10 @@ The earlier baseline was 100 for performance, accessibility and SEO, and 96 for 
 
 ## React error #418
 
-- **On the live site (the old version):** it appears on every load, in all seven set-ups tried.
-- **In the new version:** it doesn't appear in any of them, but this was a local test.
+- **The old version, live:** it appeared on every load, in all seven set-ups tried.
+- **The new version, live:** it doesn't appear in any of them.
 - **Cause, confirmed in the live page's own HTML:** when Vercel refreshes the saved Home page, it renders it as `/index`. The menu then marks no page as current, while the browser marks Home, and React reports the difference.
 - **Fix:** the menu treats `/index` as `/`, and Home no longer needs refreshing.
-- **Still to do:** look once more after going live.
 
 ## The enquiry form
 
@@ -67,17 +79,17 @@ Sent through a stand-in for the email service, so no real email was sent.
 | Sending with no connection lost the text | It's checked before sending |
 | "Degree → First job" was too wide at 320px | Smaller gaps on the narrowest phones |
 | Article covers cost phones about 9 points | Phones go straight to the text |
+| The "Ask about me" button covered "Back to top", and was hard to see on the footer. It only shows with an AI key, so only the live site had it | The footer leaves room for it, and it has a light outline |
 | An article's structured data pointed at a blog that wasn't on the page | It now carries the blog's name and address |
 
 ## Good to know
 
-- **An address that doesn't exist** can answer 200 the first time and 404 after that. The page says "not found" and asks search engines not to list it. The version live today does the same on this computer.
+- **An address that doesn't exist** can answer 200 the first time and 404 after that. The page says "not found" and asks search engines not to list it. The version before did the same on this computer.
 - **Other sites, checked today:** `bytehubnet.com` answers 503, `portfolio-theta-snowy-14.vercel.app` 404, and the old GitHub Pages portfolio 200.
 
 ## Not tested
 
-- The new version on Vercel, because it isn't live
-- Real email delivery from the new form: send yourself one enquiry after going live
+- Real email delivery from the new form: send yourself one enquiry
 - Safari, Firefox, and real phones. Everything here ran in Chrome
 - A person using a screen reader. The labels and order were checked by tools only
 - The WhatsApp and booking links, because neither is set up

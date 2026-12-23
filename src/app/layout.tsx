@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <main id="main" tabIndex={-1} className="flex-1 focus:outline-hidden">
                     {children}
                   </main>
-                  <Footer />
+                  <Footer roomForChat={chatEnabled} />
                   {/* Also adds "Ask about me" to the command palette while it's mounted. */}
                   {chatEnabled && <AskAboutMe />}
                 </CommandPaletteProvider>

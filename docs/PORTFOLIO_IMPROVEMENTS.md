@@ -38,7 +38,7 @@ December 2026. The site keeps its black, white and red Swiss-grid design, its fr
 | ByteHUB answers 503 | Its hosting suspended the free services on 18 December. That needs fixing on ByteHUB's side. This site no longer sends people to it |
 | Old portfolio on GitHub Pages | Still online. The page to put there is in [SEO_CHECKLIST.md](SEO_CHECKLIST.md) |
 | A repository links to a dead Vercel address | The exact change is in [SEO_CHECKLIST.md](SEO_CHECKLIST.md) |
-| React error #418 on Home | Cause found and fixed: Vercel refreshed the saved Home page under the address `/index`, so the menu marked a different page than the browser did. It's on every load of the live site today, and gone in local tests of the new version. **Check it once more after going live** |
+| React error #418 on Home | Cause found and fixed: Vercel refreshed the saved Home page under the address `/index`, so the menu marked a different page than the browser did. It appeared on every load of the live site before, and is gone since the release |
 | Saim-AUS test counts | 135 everywhere, checked against version 1.0.0. That project's own README still says 119 on line 51 |
 
 ## Main files
@@ -59,11 +59,10 @@ No packages were added.
 
 ## Going live
 
-Nothing is live until you say yes. The `next-site` branch deploys to production by itself, so a push is a release.
+First released on 23 December 2026. The `next-site` branch deploys to production by itself, so a push is a release.
 
 **Before**
 
-- [ ] Confirm the two gallery photos may be published ([REQUIRED_ASSETS.md](REQUIRED_ASSETS.md), part 1)
 - [ ] `npm run lint`, `npx tsc --noEmit` and `npm run build` pass
 - [ ] Check Vercel's plan: its terms keep the free plan for personal or non-commercial use, and this site offers paid services. Read vercel.com/legal/terms and decide
 
