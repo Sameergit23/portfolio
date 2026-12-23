@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   cacheComponents: true,
   partialPrefetching: true,
+  // Every build reads all its sources again. With this cache on, a deployment reused an old
+  // globals.css and Home went live without its portrait styles (scripts/check-css.mjs guards it).
+  experimental: { turbopackFileSystemCacheForBuild: false },
   // Earlier main photos (public/sameer.jpg at launch, then public/sameer-akhtar.jpg, and the
   // uncropped cliff photo) lead to today's (src/content/about.ts › portrait), so saved and
   // indexed links still show Sameer.
