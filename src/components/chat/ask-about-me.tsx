@@ -11,7 +11,7 @@ const ChatPanel = lazy(() => import("./chat-panel").then((mod) => ({ default: mo
 /**
  * "Ask about me": the fixed button bottom right that opens the chat panel (ChatPanel), and the
  * same action in the command palette. Mounted by the root layout only when the AI provider is
- * configured.
+ * configured. It steps aside while the portrait's controls pass behind it (portrait-controls.tsx).
  */
 export function AskAboutMe() {
   const { registerAsk } = useCommandPalette();
@@ -49,7 +49,7 @@ export function AskAboutMe() {
         onTouchStart={preload}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="wipe fixed right-page bottom-6 z-40 inline-flex h-11 items-center border border-paper bg-ink px-4 type-label text-paper transition-colors wipe-paper hover:border-ink hover:text-ink"
+        className="wipe fixed right-page bottom-6 z-40 inline-flex h-11 items-center border border-paper bg-ink px-4 type-label text-paper transition-[color,border-color,opacity,visibility] wipe-paper hover:border-ink hover:text-ink in-data-corner-taken:invisible in-data-corner-taken:opacity-0"
       >
         {chatCopy.launcher}
       </button>

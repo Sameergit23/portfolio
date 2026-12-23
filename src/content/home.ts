@@ -10,6 +10,27 @@ export const hero = {
     "Full-stack developer in Indore, India, and founder of ByteHUB. I build web apps, mobile apps, backends and AI features for businesses and founders.",
 };
 
+/**
+ * The 3D portrait beside the heading (src/components/portrait). The picture is a cutout of the
+ * photo Sameer sent, 736 x 978; the paper behind it is that photo's own, in brand red and in its
+ * original yellow. How the files were made: docs/HERO_PORTRAIT.md.
+ */
+export const heroPortrait = {
+  src: "/images/home/sameer-akhtar-portrait.webp",
+  alt: "Sameer Akhtar in rectangular sunglasses and a light zip-up jacket, a black-and-white portrait with a white outline and two hand-drawn sparkles",
+  width: 736,
+  height: 978,
+  paper: { red: "/images/home/paper-red.webp", original: "/images/home/paper-original.webp" },
+  /** The other side of the card. The full stop after the title is drawn in the accent. */
+  back: {
+    label: "Behind the build",
+    title: "It started with an internship",
+    text: "Finding the right opportunities inspired me to build ByteHUB, a platform where students can learn practical skills, build real projects and apply for internships.",
+    name: "Sameer Akhtar",
+    role: "Founder & CEO, ByteHUB",
+  },
+};
+
 /** Professional highlights under the hero, each one checkable. */
 export const highlights = [
   { value: "55+", label: "Students taught offline" },

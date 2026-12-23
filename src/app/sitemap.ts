@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { about } from "@/content/about";
 import { gallery } from "@/content/gallery";
+import { heroPortrait } from "@/content/home";
 import { posts } from "@/content/posts";
 import { completeProjects } from "@/content/projects";
 import { navigation } from "@/content/site";
@@ -12,7 +13,7 @@ import { getSiteUrl } from "@/lib/site-url";
  * styleguide are left out. Built with the site.
  *
  * Pages that show a photo list it too (an image sitemap), so Google Images finds the About
- * photos and the covers: Home lists the portrait, About every photo of Sameer, and each case
+ * photos and the covers: Home lists its portrait, About every photo of Sameer, and each case
  * study and article its cover.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...navigation.map(({ href }) => ({
       url: `${site}${href}`,
-      ...(href === "/" ? imagesOn(about.portrait.src) : {}),
+      ...(href === "/" ? imagesOn(heroPortrait.src) : {}),
       ...(href === "/about" ? imagesOn(...[about.portrait, ...about.photos, ...gallery].map(({ src }) => src)) : {}),
     })),
     ...completeProjects.map(({ slug, cover }) => ({

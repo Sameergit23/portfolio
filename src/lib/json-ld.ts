@@ -3,6 +3,7 @@ import { workIndex } from "@/content/case-studies";
 import { feed, notesIndex } from "@/content/notes";
 import type { Post } from "@/content/posts";
 import { gallery } from "@/content/gallery";
+import { heroPortrait } from "@/content/home";
 import { completeProjects, type Project } from "@/content/projects";
 import { services, servicesPage } from "@/content/services";
 import { site } from "@/content/site";
@@ -27,6 +28,7 @@ const base = () => getSiteUrl();
 const ids = {
   person: () => `${base()}/#person`,
   portrait: () => `${base()}/#portrait`,
+  heroPortrait: () => `${base()}/#hero-portrait`,
   website: () => `${base()}/#website`,
   bytehub: () => `${base()}/work/bytehub#organization`,
   blog: () => `${base()}/blog#blog`,
@@ -52,6 +54,21 @@ function portraitNode(): Node {
   return {
     "@type": "ImageObject",
     "@id": ids.portrait(),
+    url: `${base()}${src}`,
+    contentUrl: `${base()}${src}`,
+    width,
+    height,
+    caption: alt,
+    name: site.name,
+  };
+}
+
+/** The black-and-white portrait on Home (heroPortrait), facing the camera. */
+function heroPortraitNode(): Node {
+  const { src, alt, width, height } = heroPortrait;
+  return {
+    "@type": "ImageObject",
+    "@id": ids.heroPortrait(),
     url: `${base()}${src}`,
     contentUrl: `${base()}${src}`,
     width,
@@ -97,7 +114,7 @@ function personNode(): Node {
     "@id": ids.person(),
     name: site.name,
     url: base(),
-    image: [portraitNode(), ...photoNodes()],
+    image: [portraitNode(), heroPortraitNode(), ...photoNodes()],
     jobTitle: [...site.identity],
     ...(foundedByteHub && { worksFor: ref(ids.bytehub()) }),
     description: about.description,
@@ -174,13 +191,13 @@ function siteNodes(): Node[] {
   return [personNode(), websiteNode(), ...(bytehub ? [bytehub] : [])];
 }
 
-/** Home shows Sameer's portrait beside the heading, so it's the page's main image too. */
+/** Home shows Sameer's 3D portrait beside the heading, so it's the page's main image too. */
 export function homeJsonLd(): JsonLdGraph {
   return graph(
     page("WebPage", "/", SITE_TITLE, {
       description: SITE_DESCRIPTION,
       about: ref(ids.person()),
-      primaryImageOfPage: ref(ids.portrait()),
+      primaryImageOfPage: ref(ids.heroPortrait()),
     }),
     ...siteNodes(),
   );

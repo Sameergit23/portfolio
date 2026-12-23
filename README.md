@@ -60,6 +60,7 @@ All text lives in `src/content`. Search for `[FILL` to find what still needs you
 | --- | --- |
 | Name, email, domain, socials, location | `src/content/site.ts` |
 | Home copy, highlights and section titles | `src/content/home.ts` |
+| The 3D portrait on Home: its words, pictures and motion | `docs/HERO_PORTRAIT.md` says where |
 | The story behind ByteHUB (Home and About) | `src/content/story.ts` |
 | Client work (`published: false` keeps an entry hidden) | `src/content/client-work.ts` |
 | Gallery photos, captions and categories | `src/content/gallery.ts` |

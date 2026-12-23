@@ -10,6 +10,10 @@ export const fontDisplay = Inter_Tight({
   subsets: ["latin"],
   weight: ["500", "600"],
   display: "swap",
+  // The automatic fallback is 4% too narrow for these weights, so headings wrapped differently
+  // until the font arrived. This one is measured on the site's own headings (globals.css).
+  adjustFontFallback: false,
+  fallback: ["Heading Fallback", "Arial", "sans-serif"],
   variable: "--font-display",
 });
 
@@ -26,5 +30,9 @@ export const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  // Every letter of Courier New is exactly as wide as JetBrains Mono's, so labels wrap the same
+  // before and after the font arrives.
+  adjustFontFallback: false,
+  fallback: ["Courier New", "monospace"],
   variable: "--font-mono",
 });

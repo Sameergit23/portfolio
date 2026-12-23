@@ -9,7 +9,8 @@ export const about = {
   description:
     "Sameer Akhtar is the founder and CEO of ByteHUB and a full-stack developer from Indore, India, studying for a BCA at SAGE University.",
   /**
-   * The main photo: About's intro, Home's hero and the default share card. Shown once this file
+   * The main photo: About's intro, the end of articles and the default share card (Home has its
+   * own portrait: ./home.ts › heroPortrait). Shown once this file
    * exists in public/; until then the page shows a "Photo" slot. The slot is 4:5 and crops
    * anything taller; `focus: "top"` keeps the top (the head) in frame. This file is already
    * 4:5: a 1000 × 1250 crop around Sameer from the 1500 × 2000 cliff photo he sent. Rebuild

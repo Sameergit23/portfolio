@@ -1,0 +1,349 @@
+/*
+ * The 3D portrait on Home (src/components/portrait). Imported by globals.css.
+ *
+ * Everything is sized in cqw, hundredths of the frame's width, so the scene keeps its
+ * proportions from a 240px frame to a 432px one. --px and --py say where the pointer is, from
+ * -1 to 1 (use-parallax.ts); each layer turns them into its own movement. The light sits where
+ * the pointer is, so shadows fall the other way. Only transforms and opacity ever move.
+ */
+@layer components {
+  .portrait-scene {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    perspective: 1200px;
+    cursor: pointer;
+    /* A sideways drag tilts the portrait; an up or down one scrolls the page as usual. */
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .portrait-tilt,
+  .portrait-card,
+  .portrait-face {
+    position: absolute;
+    inset: 0;
+  }
+
+  .portrait-tilt,
+  .portrait-card {
+    transform-style: preserve-3d;
+  }
+
+  .portrait-tilt {
+    transform: rotateX(calc(var(--py) * -8deg)) rotateY(calc(var(--px) * 10deg));
+    will-change: transform;
+  }
+
+  /* The flip. A face also hides itself halfway round, so screen readers get one side at a time. */
+  .portrait-card {
+    transition: transform var(--duration-flip) var(--ease-flip);
+  }
+
+  .portrait-face {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: visibility 0s linear calc(var(--duration-flip) / 2);
+  }
+
+  .portrait-front {
+    transform: translateZ(1px);
+  }
+
+  .portrait-back {
+    transform: rotateY(180deg) translateZ(1px);
+    visibility: hidden;
+  }
+
+  .portrait-scene[data-flipped="true"] {
+    .portrait-card {
+      transform: rotateY(180deg);
+    }
+    .portrait-front {
+      visibility: hidden;
+    }
+    .portrait-back {
+      visibility: visible;
+    }
+  }
+
+  /* The shadow the whole card throws on the page. */
+  .portrait-ground {
+    position: absolute;
+    inset: 3cqw;
+    box-shadow: 0 5cqw 8cqw var(--shade);
+    transform: translate(calc(var(--px) * -2.4cqw), calc(var(--py) * -1.6cqw));
+  }
+
+  /* Furthest back: the paper, clipped to the frame. It slides up into view first. */
+  .portrait-paper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .portrait-sheet {
+    position: absolute;
+    inset: -2.3cqw;
+    transform: translate(calc(var(--px) * -0.7cqw), calc(var(--py) * -0.5cqw));
+    will-change: transform;
+    animation: portrait-paper-in var(--duration-base) var(--ease-standard) both;
+  }
+
+  /* The yellow paper fades in over the red one. */
+  .portrait-sheet-original {
+    opacity: 0;
+    transition: opacity var(--duration-draw) var(--ease-standard);
+  }
+
+  .portrait-scene[data-paper="original"] .portrait-sheet-original[data-loaded="true"] {
+    opacity: 1;
+  }
+
+  /* Light sliding over the paper only, never over his face. */
+  .portrait-sheen {
+    position: absolute;
+    inset: 0 -60%;
+    background: linear-gradient(105deg, transparent 32%, var(--glint) 50%, transparent 68%);
+    transform: translateX(calc(var(--px) * 34%));
+    opacity: calc(0.35 + 0.65 * max(var(--px), 0 - var(--px)));
+  }
+
+  /* The cutout's box: open above the frame for the head, closed at the frame's other sides. */
+  .portrait-window {
+    position: absolute;
+    inset: -14cqw 1px 1px;
+    overflow: hidden;
+  }
+
+  /* His picture is 736 × 978 for a frame that shows 704 of its width: 104.5cqw, 2.3 over at each side. */
+  .portrait-figure,
+  .portrait-cast {
+    position: absolute;
+    left: calc(-2.3cqw - 1px);
+    width: 104.5cqw;
+  }
+
+  .portrait-figure {
+    top: 1.8cqw;
+    transform: translate(calc(var(--px) * 1.5cqw), calc(var(--py) * 1cqw));
+    will-change: transform;
+    animation: portrait-rise 700ms var(--ease-standard) 100ms both;
+  }
+
+  /* Two shadows from one soft silhouette: a close one that outlines the sticker, above the frame
+     too, and a longer one on the paper. */
+  .portrait-contact,
+  .portrait-cast {
+    background: url("/images/home/portrait-shadow.webp") center / 100% 100% no-repeat;
+  }
+
+  .portrait-contact {
+    position: absolute;
+    inset: 0;
+    opacity: var(--portrait-contact);
+    transform: translate(calc(var(--px) * -0.5cqw), calc(0.7cqw + var(--py) * -0.4cqw));
+  }
+
+  .portrait-cast {
+    top: -12.2cqw;
+    aspect-ratio: 736 / 978;
+    opacity: 0.55;
+    transform: translate(calc(var(--px) * -3.4cqw), calc(3cqw + var(--py) * -2.4cqw)) scale(1.02);
+    animation: fade-in var(--duration-draw) var(--ease-standard) 300ms both;
+  }
+
+  /* The three objects, each at its own depth. --reach is how far it follows the pointer. */
+  .portrait-object,
+  .portrait-drop {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: var(--size);
+    pointer-events: none;
+  }
+
+  .portrait-ring {
+    --shadow: url("/images/home/ring-shadow.webp");
+    --left: -7cqw;
+    --top: 7cqw;
+    --size: 25cqw;
+    --depth: 34px;
+    --reach: -1.6cqw;
+    --delay: 380ms;
+    --float: 7s;
+  }
+
+  .portrait-asterisk {
+    --shadow: url("/images/home/asterisk-shadow.webp");
+    --left: 82cqw;
+    --top: 40cqw;
+    --size: 22.5cqw;
+    --depth: 50px;
+    --reach: 2.4cqw;
+    --delay: 480ms;
+    --float: 8.5s;
+  }
+
+  .portrait-keycap {
+    --shadow: url("/images/home/keycap-shadow.webp");
+    --left: -4cqw;
+    --top: 90cqw;
+    --size: 29cqw;
+    --depth: 72px;
+    --reach: 3.4cqw;
+    --delay: 580ms;
+    --float: 6s;
+  }
+
+  .portrait-object {
+    transform: translate3d(calc(var(--px) * var(--reach)), calc(var(--py) * var(--reach) * 0.7), var(--depth));
+    will-change: transform;
+    transition: opacity var(--duration-draw) var(--ease-standard) calc(var(--duration-flip) - 250ms);
+  }
+
+  .portrait-object > * {
+    display: block;
+    animation: portrait-object-in 500ms var(--ease-standard) var(--delay) both;
+  }
+
+  .portrait-object-float {
+    position: relative;
+    display: block;
+    animation: portrait-float var(--float) ease-in-out calc(var(--float) * -0.5) infinite alternate;
+  }
+
+  /* The same object lit from the right, blended in as the pointer moves right. */
+  .portrait-object-lit {
+    position: absolute;
+    inset: 0;
+    opacity: max(0, var(--px));
+  }
+
+  /* Its shadow on the card, clipped to the frame. */
+  .portrait-drop {
+    background: var(--shadow) center / 100% 100% no-repeat;
+    opacity: 0.5;
+    transform: translate(calc(var(--px) * -2.6cqw), calc(3.4cqw + var(--py) * -2cqw)) scale(1.48);
+    animation: fade-in var(--duration-draw) var(--ease-standard) calc(var(--delay) + 200ms) both;
+  }
+
+  .portrait-scene[data-flipped="true"] .portrait-object {
+    opacity: 0;
+    transition: opacity var(--default-transition-duration) var(--ease-standard);
+  }
+
+  /* Paused by its button, or off screen: everything stays where it is. */
+  .portrait-scene[data-still="true"] .portrait-object-float {
+    animation-play-state: paused;
+  }
+
+  /* Type on the back, scaled with the card. */
+  .portrait-back-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 8cqw, 34px);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .portrait-back-text {
+    font-size: clamp(13px, 4.5cqw, 17px);
+    line-height: 1.5;
+  }
+
+  /* Without JavaScript there's no Pause button, so nothing moves. */
+  @media (scripting: none) {
+    .portrait-object-float {
+      animation: none;
+    }
+    .portrait-scene {
+      cursor: auto;
+    }
+    .portrait-controls {
+      display: none;
+    }
+  }
+
+  /* Reduced motion: fades only. The objects float again only if the visitor presses Play. */
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-sheet,
+    .portrait-figure,
+    .portrait-cast,
+    .portrait-drop,
+    .portrait-object > * {
+      animation: fade-in var(--duration-reduced) var(--ease-standard) both;
+    }
+
+    .portrait-scene:not([data-motion="on"]) .portrait-object-float {
+      animation: none;
+    }
+
+    /* Flip: the two sides swap in a fade instead of turning. */
+    .portrait-card,
+    .portrait-scene[data-flipped="true"] .portrait-card {
+      transform: none;
+      transition: none;
+    }
+
+    .portrait-face {
+      -webkit-backface-visibility: visible;
+      backface-visibility: visible;
+      transition:
+        opacity var(--duration-reduced) var(--ease-standard),
+        visibility 0s linear var(--duration-reduced);
+    }
+
+    .portrait-back {
+      transform: translateZ(2px);
+      opacity: 0;
+    }
+
+    .portrait-scene[data-flipped="true"] {
+      .portrait-front {
+        opacity: 0;
+      }
+      .portrait-back {
+        opacity: 1;
+        transition-delay: 0s;
+      }
+    }
+
+    .portrait-object,
+    .portrait-scene[data-flipped="true"] .portrait-object {
+      transition: opacity var(--duration-reduced) var(--ease-standard);
+    }
+  }
+}
+
+/* As in globals.css, the keyframes only set the starting frame. They animate translate and
+   scale, which leaves transform to the pointer. */
+@keyframes portrait-paper-in {
+  from {
+    translate: 0 102%;
+  }
+}
+
+@keyframes portrait-rise {
+  from {
+    translate: 0 8cqw;
+  }
+}
+
+@keyframes portrait-object-in {
+  from {
+    opacity: 0;
+    translate: 0 6cqw;
+    scale: 0.7;
+  }
+}
+
+@keyframes portrait-float {
+  from {
+    transform: perspective(60cqw) translateY(-5%) rotateY(-13deg) rotate(-5deg);
+  }
+  to {
+    transform: perspective(60cqw) translateY(5%) rotateY(13deg) rotate(6deg);
+  }
+}

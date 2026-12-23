@@ -1,9 +1,32 @@
 @import "tailwindcss";
+@import "./portrait.css";
 
 /*
  * Design foundation. Source of truth: DESIGN.md.
  * Raw hex values live only in this file; components use the utilities defined here.
  */
+
+/* What headings use until Inter Tight arrives (src/lib/fonts.ts): Arial, stretched to the same
+   width at each weight so the lines break in the same places, with Inter Tight's height. */
+@font-face {
+  font-family: "Heading Fallback";
+  font-weight: 500;
+  src: local("Arial");
+  size-adjust: 98.5%;
+  ascent-override: 98.4%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Heading Fallback";
+  font-weight: 600;
+  src: local("Arial");
+  size-adjust: 100.6%;
+  ascent-override: 96.3%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
 
 /* Dark mode follows next-themes, which sets data-theme="light" | "dark" on <html>. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -54,6 +77,9 @@
        the 4.5 minimum, so in light mode they're ink in JetBrains Mono's heavier 500 weight. */
     --code-keyword: var(--ink);
     --code-keyword-weight: 500;
+    /* The 3D portrait's shadows (portrait.css), the only ones on the site. */
+    --shade: rgb(10 10 10 / 0.26);
+    --portrait-contact: 0.42;
   }
 
   [data-theme="dark"] {
@@ -66,6 +92,8 @@
     --grid-line: #262626;
     --code-keyword: var(--accent); /* 5.1:1 on surface */
     --code-keyword-weight: 400;
+    --shade: rgb(0 0 0 / 0.7);
+    --portrait-contact: 0.6;
   }
 
   /* Until next-themes sets data-theme (its script is the first thing in <body>), follow the OS,
@@ -82,6 +110,8 @@
       --grid-line: #262626;
       --code-keyword: var(--accent);
       --code-keyword-weight: 400;
+      --shade: rgb(0 0 0 / 0.7);
+      --portrait-contact: 0.6;
     }
   }
 
@@ -212,6 +242,11 @@
     --duration-draw: 400ms; /* DURATION.draw */
     --duration-base: 600ms; /* DURATION.base */
     --duration-reduced: 150ms; /* DURATION.reduced */
+    /* The 3D portrait turning over: slow at both ends, so the turn itself is seen. CSS only. */
+    --duration-flip: 800ms;
+    --ease-flip: cubic-bezier(0.65, 0, 0.35, 1);
+    /* Light passing over its paper. */
+    --glint: rgb(255 255 255 / 0.2);
     --stagger-line: 80ms; /* STAGGER.line */
     --stagger-item: 60ms; /* STAGGER.item */
   }

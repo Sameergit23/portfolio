@@ -1,29 +1,26 @@
 import { Magnetic } from "@/components/motion/magnetic";
+import { HeroPortrait } from "@/components/portrait/hero-portrait";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Grid } from "@/components/ui/grid";
 import { GridLines } from "@/components/ui/grid-lines";
-import { ImageBox } from "@/components/ui/image-box";
 import { RevealText } from "@/components/ui/reveal-text";
 import { TextLink } from "@/components/ui/text-link";
-import { about } from "@/content/about";
 import { hero } from "@/content/home";
 import { site } from "@/content/site";
 
-/** How wide the photo renders: 4 of 12 columns from 1024px, 3 of 8 from 768px, 3 of 4 below. */
-const PHOTO_SIZES = "(min-width: 1440px) 432px, (min-width: 1024px) 30vw, (min-width: 768px) 33vw, 75vw";
-
 /**
- * Home's opening: who Sameer is, what he builds, his portrait and what to do next. The portrait
- * (src/content/about.ts › portrait) stands beside the heading from 768px and under the actions
- * on phones. Everything fits a 1440 × 900 screen. Text sits on paper, so the column lines
+ * Home's opening: who Sameer is, what he builds, his portrait and what to do next. The 3D
+ * portrait (src/content/home.ts › heroPortrait) stands beside the heading from 768px and under
+ * the actions on phones. Everything fits a 1440 × 900 screen. Text sits on paper, so the column lines
  * behind don't run through it.
  */
 export function Hero() {
   return (
-    <section className="relative isolate">
+    // Clipped at the sides only: the portrait's objects may reach past the page's edge as they move.
+    <section className="relative isolate overflow-x-clip">
       <GridLines />
       <Container className="pt-6 pb-section md:pt-8">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -44,7 +41,7 @@ export function Hero() {
         </div>
 
         {/* Heading, then intro and actions; the photo spans both rows from 768px. */}
-        <Grid className="mt-8 items-start gap-y-8 md:mt-10">
+        <Grid className="mt-8 items-start gap-y-8 md:mt-10 md:grid-rows-[auto_1fr]">
           <RevealText
             as="h1"
             trigger="load"
@@ -78,16 +75,8 @@ export function Hero() {
             </div>
           </div>
 
-          <ImageBox
-            src={about.portrait.src}
-            alt={about.portrait.alt}
-            ratio="4/5"
-            sizes={PHOTO_SIZES}
-            placeholder="Photo"
-            focus={about.portrait.focus}
-            eager
-            className="col-span-3 md:col-span-3 md:col-start-6 md:row-span-2 md:row-start-1 lg:col-span-4 lg:col-start-9"
-          />
+          {/* Room above for the head, which rises out of the frame, and beside it for the objects. */}
+          <HeroPortrait className="col-span-4 mx-3 mt-6 max-w-[26rem] xs:mx-8 md:col-span-3 md:col-start-6 md:row-span-2 md:row-start-1 md:mr-0 md:ml-5 md:max-w-none lg:col-span-4 lg:col-start-9 lg:ml-0" />
         </Grid>
       </Container>
     </section>

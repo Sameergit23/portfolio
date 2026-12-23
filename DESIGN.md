@@ -13,6 +13,7 @@
 ## Style rules
 - International Typographic Style. One grid, one type family system, one accent colour.
 - Radius 0 everywhere. No shadows. No gradients. No emoji. Depth comes from 1px rules and black/white inversion.
+- One exception: Home's 3D portrait is a real object, so it has soft shadows and one light passing over its paper. Nothing else on the site does.
 - Text flush left, ragged right. Sections are numbered 01, 02, 03 in mono.
 - The 12 column lines are drawn on the page (grid-line colour) behind the hero.
 - Red is used once or twice per screen: the primary button, a section number, a full stop at the end of a big heading.
@@ -58,11 +59,13 @@
 - Project row: number | name (Inter Tight 28-44px) | one-line description | tags + arrow. Hover: row inverts to ink bg, number and arrow turn accent.
 - Project card: 16:10 surface image box with 1px border and mono number top-left, then name and status tag, the problem in one sentence, three ruled rows (My part, the result, Stack) and links: Case study, Live site (only while it's live), GitHub (only when public).
 - Result label: every result says what kind of evidence it is: Production result, Tested result, Prototype demo or Progress so far.
+- 3D portrait (Home only): a 4:5 card with a 1px border. Sameer's black-and-white cutout with its white outline and sparkles stands on crumpled paper in brand red (#E4002B in both themes), his head rising out of the top. Around it: a chrome ring, a silver asterisk and a black </> keycap, never over his face, the text or the buttons. The back is near-black with white type in both themes.
+- Portrait controls: three joined 44px mono cells as wide as the frame: Flip portrait, Original (the yellow paper), Pause. Ink while on. Two rows under 324px.
 - Highlight: big Inter Tight value (56px) + mono label. Only real numbers.
 - Disclosure: a line with a + that turns into a ×, on a native <details>. For questions and service details.
 - Filter toggle: tag type at 44px tall, ink when pressed. Shows only with two or more choices.
 - Gallery: 16:10 photos two across, a "View" chip bottom-right, a title and one line under each. The lightbox is a full paper screen: counter and Close on top, caption and arrows below.
-- "Ask about me" button (only with an AI key): fixed bottom right, 44px, ink with a paper outline so it shows on the footer too. The footer's last row ends above it.
+- "Ask about me" button (only with an AI key): fixed bottom right, 44px, ink with a paper outline so it shows on the footer too. The footer's last row ends above it, and it steps aside while the portrait's controls pass behind it.
 - Breadcrumbs: mono label, "Home / Work / ByteHUB", at the top of case studies and articles. Phones leave out the last part: the heading is right below.
 - Article cover: 16:10 with a 1px border, from 768px. Phones go straight to the text.
 - Contents list: beside an article from 1024px (it stays in view), folded above it below that.
@@ -83,6 +86,7 @@
 - Hover 200ms. Hovers that draw or slide run 400ms: this easing is 97% done halfway, so they read as 200ms.
 - Drawn hovers: a button fills with its hover colour from the left, a project or post row fills down from its top rule, "Case study" underlines from the left, arrows re-enter along their own direction, + and × make a quarter turn.
 - Drawn states: an ink rule along the focused field, the Light/Dark block slides across, the check on "Copied" draws itself, nine 4px squares pulse beside "Sending…" and "Thinking…".
+- 3D portrait: turns up to 10° sideways and 8° up or down towards the pointer, 1200px perspective; the paper moves least, the keycap most, and shadows fall away from the pointer. The objects float slowly (6 to 8.5s a turn). It flips in 800ms with cubic-bezier(0.65, 0, 0.35, 1), the only other easing, so the turn is seen. On load: paper, Sameer, then the objects, done in 1.1s without holding back the text. Off screen or paused, nothing runs.
 - Project cards play the project's film over the cover while a mouse is on the card (no touch, reduced motion or data saving).
 - Home's "Start a project" leans up to 6px towards a mouse pointer. One button on the site does this.
 - Project cards and photos rise in as they scroll into view, like the ruled lists.
