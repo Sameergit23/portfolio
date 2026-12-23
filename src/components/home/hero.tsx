@@ -53,7 +53,7 @@ export function Hero() {
           />
 
           <div className="col-span-4 md:col-span-5 lg:col-span-7">
-            <p className="bg-paper type-body-lg">{hero.intro}</p>
+            <p className="bg-paper type-body-lg text-balance">{hero.intro}</p>
 
             {/* Full-width buttons on phones, side by side from 640px. */}
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">

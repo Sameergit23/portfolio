@@ -5,9 +5,9 @@ export const hero = {
    * accent full stop after each part.
    */
   name: "I’m Sameer Akhtar",
-  pitch: "I build digital products that solve real problems",
+  pitch: "I turn ideas into scalable digital products",
   intro:
-    "Full-stack developer in Indore, India, and founder of ByteHUB. I build web apps, mobile apps, backends and AI features for businesses and founders.",
+    "Founder & CEO of ByteHUB and full-stack developer based in Indore, India. I help startups and businesses build websites, applications and AI-powered solutions.",
 };
 
 /**

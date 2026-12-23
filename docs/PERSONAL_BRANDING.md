@@ -2,7 +2,7 @@
 
 ## The position
 
-**Sameer Akhtar: founder of ByteHUB and full-stack developer in Indore, who builds digital products that solve real problems.**
+**Sameer Akhtar: founder of ByteHUB and full-stack developer in Indore, who turns ideas into scalable digital products.**
 
 Three words, always in this order: **Founder. Developer. Builder.**
 

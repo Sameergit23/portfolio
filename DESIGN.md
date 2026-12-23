@@ -6,7 +6,7 @@
 - Founder of ByteHUB (bytehubnet.com), a training and internship platform for students. Teaches 55+ students offline. Research & Innovation Certificate from the CMD of SAGE University. Smart India Hackathon 2026 participant.
 - Identity, in this order everywhere: Founder & CEO of ByteHUB, full-stack developer, product builder.
 - Audience: freelance clients first, and recruiters (fresher roles). Every page ends with two actions: "Start a project" (primary) and "Download résumé" (secondary).
-- Hero line: "I'm Sameer Akhtar. I build digital products that solve real problems."
+- Hero line: "I'm Sameer Akhtar. I turn ideas into scalable digital products."
 - Teaching offline (55+ students) and ByteHUB's cohorts are separate: never add their numbers together.
 - Links: github.com/Sameergit23, linkedin.com/in/saim23, email hello@sameerakhtar.com.
 
